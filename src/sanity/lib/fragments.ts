@@ -17,3 +17,14 @@ export const LINK_QUERY = groq`
 		}
 	}
 `
+
+// @sanity-typegen-ignore
+export const MENU_ITEM_FRAGMENT = groq`
+	_id,
+	title,
+	description,
+	options,
+	badge,
+	image{ ..., asset-> },
+	'category': category->{ title, 'slug': slug.current, menu }
+`

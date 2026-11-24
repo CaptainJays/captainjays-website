@@ -1,5 +1,6 @@
 import { VisualEditing } from 'next-sanity/visual-editing'
-import { Geist, Geist_Mono } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Bebas_Neue, Inter } from 'next/font/google'
 import { draftMode } from 'next/headers'
 import { NuqsAdapter } from 'nuqs/adapters/next/app'
 import { Suspense } from 'react'
@@ -10,10 +11,33 @@ import Announcement, { DynamicAnnouncement } from '@/ui/announcement'
 import DraftModeBanner from '@/ui/draft-mode-banner'
 import Footer, { DynamicFooter } from '@/ui/footer'
 import Header, { DynamicHeader } from '@/ui/header'
+import { OrganizationSchema } from '@/ui/schema'
 import '@/app.css'
 
-const fontSans = Geist({ subsets: ['latin'] })
-const fontMono = Geist_Mono({ subsets: ['latin'] })
+const fontSans = Inter({
+	subsets: ['latin'],
+	variable: '--font-inter',
+	display: 'swap',
+})
+const fontDisplay = Bebas_Neue({
+	subsets: ['latin'],
+	weight: '400',
+	variable: '--font-bebas',
+	display: 'swap',
+})
+
+export const metadata: Metadata = {
+	metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'https://captainjays.net'),
+	title: {
+		template: "%s | Captain Jay's Fish & Chicken",
+		default: "Captain Jay's Fish & Chicken | Home of You Buy, We Fry®",
+	},
+	applicationName: "Captain Jay's",
+}
+
+export const viewport: Viewport = {
+	themeColor: '#0b2545',
+}
 
 export default async function RootLayout({
 	children,
@@ -26,9 +50,14 @@ export default async function RootLayout({
 	const showDrafts = isDraftMode || dev
 
 	return (
-		<html lang="en" data-scroll-behavior="smooth">
+		<html
+			lang="en"
+			data-scroll-behavior="smooth"
+			className={`${fontSans.variable} ${fontDisplay.variable}`}
+		>
 			<NuqsAdapter>
-				<body className="bg-background text-foreground antialiased">
+				<body className="bg-background text-foreground font-sans antialiased">
+					<OrganizationSchema />
 					<a href="#main-content" className="skip-link">
 						Skip to main content
 					</a>

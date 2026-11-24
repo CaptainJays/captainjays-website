@@ -1,0 +1,135 @@
+.root {
+	isolation: isolate;
+	background: var(--color-navy);
+}
+
+.stage {
+	display: grid;
+	min-height: min(calc(100svh - var(--announcement-height, 0px)), 54rem);
+
+	@media (width >= 48rem) {
+		min-height: min(calc(100svh - var(--announcement-height, 0px)), 50rem);
+	}
+}
+
+.slide {
+	grid-area: 1 / 1;
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		opacity 900ms var(--ease-out-expo),
+		visibility 900ms;
+
+	& :is(h1, h2, p, .cta-list) {
+		opacity: 0;
+		translate: 0 1.25rem;
+		transition:
+			opacity 700ms var(--ease-out-expo),
+			translate 900ms var(--ease-out-expo);
+	}
+
+	& picture img {
+		scale: 1.06;
+		transition: scale 7s var(--ease-out-expo);
+	}
+
+	&[data-active='true'] {
+		opacity: 1;
+		visibility: visible;
+
+		& :is(h1, h2, p, .cta-list) {
+			opacity: 1;
+			translate: 0;
+		}
+
+		& :is(h1, h2) {
+			transition-delay: 120ms;
+		}
+
+		& p {
+			transition-delay: 220ms;
+		}
+
+		& .cta-list {
+			transition-delay: 320ms;
+		}
+
+		& picture img {
+			scale: 1;
+		}
+	}
+
+	/* first paint: never hide the LCP slide behind a transition */
+	&:first-child[data-active='true'] :is(h1, h2, p, .cta-list) {
+		transition-delay: 0ms;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&,
+		& :is(h1, h2, p, .cta-list),
+		& picture img {
+			transition: none;
+			translate: 0;
+			scale: 1;
+		}
+	}
+}
+
+.fill {
+	transform: scaleX(0);
+}
+
+.done {
+	transform: scaleX(1);
+}
+
+.active {
+	animation: fill var(--duration, 6s) linear forwards;
+}
+
+@keyframes fill {
+	from {
+		transform: scaleX(0);
+	}
+	to {
+		transform: scaleX(1);
+	}
+}
+
+.darkControls {
+	color: var(--color-navy);
+
+	& .control {
+		color: var(--color-navy);
+		background: rgb(11 37 69 / 0.08);
+
+		&:hover {
+			background: rgb(11 37 69 / 0.16);
+		}
+	}
+}
+
+.control {
+	display: grid;
+	place-items: center;
+	inline-size: 2.75rem;
+	block-size: 2.75rem;
+	border-radius: 999px;
+	color: inherit;
+	background: rgb(255 255 255 / 0.14);
+	backdrop-filter: blur(8px);
+	cursor: pointer;
+	transition: background-color 200ms var(--ease-out-expo);
+
+	&:hover {
+		background: rgb(255 255 255 / 0.28);
+	}
+
+	& svg {
+		inline-size: 1.1rem;
+		block-size: 1.1rem;
+	}
+}

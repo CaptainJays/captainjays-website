@@ -7,6 +7,7 @@ export default defineType({
 	groups: [
 		{ name: 'branding', default: true },
 		{ name: 'navigation' },
+		{ name: 'business' },
 		{ name: 'info' },
 	],
 	fields: [
@@ -67,6 +68,60 @@ export default defineType({
 			type: 'reference',
 			to: [{ type: 'navigation' }],
 			group: 'navigation',
+		}),
+		defineField({
+			name: 'orderUrl',
+			title: 'Order Now URL',
+			description: 'Default online ordering link (store picker)',
+			type: 'url',
+			initialValue: 'https://captainjays.orderexperience.net/locations',
+			group: 'business',
+		}),
+		defineField({
+			name: 'phone',
+			title: 'Main phone',
+			type: 'string',
+			group: 'business',
+		}),
+		defineField({
+			name: 'email',
+			title: 'Support email',
+			type: 'string',
+			group: 'business',
+		}),
+		defineField({
+			name: 'shopUrl',
+			title: 'Shopify store URL',
+			type: 'url',
+			group: 'business',
+		}),
+		defineField({
+			name: 'appStoreUrl',
+			title: 'App Store URL',
+			type: 'url',
+			group: 'business',
+		}),
+		defineField({
+			name: 'googlePlayUrl',
+			title: 'Google Play URL',
+			type: 'url',
+			group: 'business',
+		}),
+		defineField({
+			name: 'newsletter',
+			title: 'Footer newsletter strip',
+			type: 'object',
+			group: 'business',
+			fields: [
+				defineField({ name: 'heading', type: 'string' }),
+				defineField({ name: 'text', type: 'string' }),
+				defineField({
+					name: 'endpoint',
+					description:
+						'Where the email is POSTed (e.g. Klaviyo, Mailchimp or Formspree form URL). Leave empty to show app download buttons instead.',
+					type: 'url',
+				}),
+			],
 		}),
 		defineField({
 			name: 'copyright',

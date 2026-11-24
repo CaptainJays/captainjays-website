@@ -1,6 +1,11 @@
 import { groq } from 'next-sanity'
 import { BREADCRUMBS_QUERY } from '@/modules/breadcrumbs/query'
 import { CARD_LIST_QUERY } from '@/modules/card-list/query'
+import { HERO_CAROUSEL_QUERY } from '@/modules/hero.carousel/query'
+import { MENU_SHOWCASE_QUERY } from '@/modules/menu-showcase/query'
+import { PROMO_CARDS_QUERY } from '@/modules/promo-cards/query'
+import { STORE_FINDER_QUERY } from '@/modules/store-finder/query'
+import { TICKER_QUERY } from '@/modules/ticker/query'
 import { FORM_MODULE_QUERY } from '@/modules/form-module/query'
 import { IMAGE_GALLERY_QUERY } from '@/modules/image-gallery/query'
 import { LOGO_LIST_QUERY } from '@/modules/logo-list/query'
@@ -128,6 +133,11 @@ export const MODULES_QUERY = groq`
 	${PROSE_QUERY},
 	${QUOTE_LIST_QUERY},
 	${TABBED_CONTENT_QUERY},
+	${HERO_CAROUSEL_QUERY},
+	${MENU_SHOWCASE_QUERY},
+	${PROMO_CARDS_QUERY},
+	${STORE_FINDER_QUERY},
+	${TICKER_QUERY},
 `
 
 /* queries */

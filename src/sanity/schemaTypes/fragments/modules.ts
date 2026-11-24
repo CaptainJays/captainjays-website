@@ -24,6 +24,12 @@ export default ({ of = [] }: { of?: Array<{ type: string }> } = {}) =>
 			{ type: 'stat-list' },
 			{ type: 'step-list' },
 			{ type: 'tabbed-content' },
+			{ type: 'feature-split' },
+			{ type: 'hero.carousel' },
+			{ type: 'menu-showcase' },
+			{ type: 'promo-cards' },
+			{ type: 'store-finder' },
+			{ type: 'ticker' },
 			...of,
 		],
 		options: {
@@ -37,6 +43,18 @@ export default ({ of = [] }: { of?: Array<{ type: string }> } = {}) =>
 					{ name: 'list' },
 				],
 				groups: [
+					{
+						name: "captain jay's",
+						of: [
+							'hero.carousel',
+							'ticker',
+							'menu-showcase',
+							'feature-split',
+							'store-finder',
+							'promo-cards',
+							'blog-post-list',
+						],
+					},
 					{
 						name: 'content',
 						of: [

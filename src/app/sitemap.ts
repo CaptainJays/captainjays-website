@@ -30,6 +30,21 @@ export default async function (): Promise<MetadataRoute.Sitemap> {
 				'url': $baseUrl + '/' + $blogDir + '/' + metadata.slug.current,
 				'lastModified': coalesce(publishDate, _updatedAt),
 				'priority': 0.4
+			},
+			'menus': [
+				{ 'url': $baseUrl + '/menu/fried', 'priority': 0.9, 'lastModified': *[_type in ['menu.category', 'menu.item']]|order(_updatedAt desc)[0]._updatedAt },
+				{ 'url': $baseUrl + '/menu/fresh', 'priority': 0.9, 'lastModified': *[_type in ['menu.category', 'menu.item']]|order(_updatedAt desc)[0]._updatedAt }
+			],
+			'categories': *[_type == 'menu.category' && defined(slug.current)]{
+				'url': $baseUrl + '/menu/' + menu + '/' + slug.current,
+				'lastModified': _updatedAt,
+				'priority': 0.7
+			},
+			'locationsIndex': [{ 'url': $baseUrl + '/locations', 'priority': 0.9 }],
+			'locations': *[_type == 'location' && defined(slug.current)]{
+				'url': $baseUrl + '/locations/' + slug.current,
+				'lastModified': _updatedAt,
+				'priority': 0.8
 			}
 		}`,
 		params: {
@@ -37,10 +52,7 @@ export default async function (): Promise<MetadataRoute.Sitemap> {
 			blogDir: ROUTES.blog,
 		},
 		perspective: 'published',
-	})) as {
-		pages: MetadataRoute.Sitemap
-		posts: MetadataRoute.Sitemap
-	}
+	})) as Record<string, MetadataRoute.Sitemap>
 
 	return Object.values(data).flat()
 }

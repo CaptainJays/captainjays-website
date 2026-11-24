@@ -1,4 +1,3 @@
-import pkg from '@@/package.json'
 import type { Metadata } from 'next'
 import { groq } from 'next-sanity'
 import { draftMode } from 'next/headers'
@@ -74,7 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const { title, description, image, noIndex } = page?.metadata ?? {}
 
 	return {
-		title,
+		title: slug?.length ? title : title && { absolute: title },
 		description,
 		openGraph: {
 			type: 'website',
@@ -95,6 +94,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 			index: noIndex ? false : undefined,
 		},
 		alternates: {
+			canonical: slug?.length ? `/${slug.join('/')}` : '/',
 			types: {
 				'application/rss+xml': `/${ROUTES.blog}/rss.xml`,
 				// Only advertise the .md route when a curated markdown copy exists
@@ -103,7 +103,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 				}),
 			},
 		},
-		generator: `SanityPress v${pkg.version}`,
 	}
 }
 

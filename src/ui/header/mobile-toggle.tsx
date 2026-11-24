@@ -2,7 +2,7 @@ import { VscChromeClose, VscMenu } from 'react-icons/vsc'
 
 export default function () {
 	return (
-		<label className="has-focus-visible:focus-ring text-xl md:hidden">
+		<label className="has-focus-visible:focus-ring grid size-11 cursor-pointer place-items-center rounded-full text-xl hover:bg-navy/6 lg:hidden">
 			<input
 				id="header-open"
 				type="checkbox"

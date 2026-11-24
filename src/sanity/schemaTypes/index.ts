@@ -20,13 +20,22 @@ import searchModule from '@/modules/search-module/schema'
 import statList from '@/modules/stat-list/schema'
 import stepList from '@/modules/step-list/schema'
 import tabbedContent from '@/modules/tabbed-content/schema'
+import featureSplit from '@/modules/feature-split/schema'
+import heroCarousel from '@/modules/hero.carousel/schema'
+import menuShowcase from '@/modules/menu-showcase/schema'
+import promoCards from '@/modules/promo-cards/schema'
+import storeFinder from '@/modules/store-finder/schema'
+import ticker from '@/modules/ticker/schema'
 // documents
 import announcement from './documents/announcement'
 import blogCategory from './documents/blog.category'
 import blogPost from './documents/blog.post'
 import form from './documents/form'
 import globalModule from './documents/global-module'
+import location from './documents/location'
 import logo from './documents/logo'
+import menuCategory from './documents/menu.category'
+import menuItem from './documents/menu.item'
 import navigation from './documents/navigation'
 import page from './documents/page'
 import person from './documents/person'
@@ -54,6 +63,9 @@ export const schema: SchemaPluginOptions = {
 		blogPost,
 		redirect,
 		form,
+		location,
+		menuCategory,
+		menuItem,
 		// references
 		announcement,
 		blogCategory,
@@ -93,6 +105,12 @@ export const schema: SchemaPluginOptions = {
 		statList,
 		stepList,
 		tabbedContent,
+		featureSplit,
+		heroCarousel,
+		menuShowcase,
+		promoCards,
+		storeFinder,
+		ticker,
 	],
 
 	templates: (templates) =>

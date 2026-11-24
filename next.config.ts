@@ -44,6 +44,11 @@ const nextConfig: NextConfig = {
 
 		return [
 			{ source: '/index', destination: '/', permanent: true },
+			{ source: '/menu', destination: '/menu/fried', permanent: false },
+			// legacy captainjays.net URLs
+			{ source: '/captain-jays-fish-chicken-story', destination: '/about', permanent: true },
+			{ source: '/talk-to-us', destination: '/contact', permanent: true },
+			{ source: '/store-locator', destination: '/locations', permanent: true },
 			...sanityRedirects,
 		]
 	},

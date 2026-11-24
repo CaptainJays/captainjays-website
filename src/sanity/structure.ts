@@ -21,6 +21,28 @@ export default structureTool({
 				S.documentTypeListItem('page').title('Pages').icon(DocumentIcon),
 				pageDirectoriesListItem(S, context),
 
+				S.divider().title('Restaurant'),
+				S.listItem()
+					.title('Fried Menu')
+					.child(
+						S.documentList()
+							.title('Fried Menu — categories')
+							.apiVersion(apiVersion)
+							.filter('_type == "menu.category" && menu == "fried"')
+							.defaultOrdering([{ field: 'sortOrder', direction: 'asc' }]),
+					),
+				S.listItem()
+					.title('Fresh Market Menu')
+					.child(
+						S.documentList()
+							.title('Fresh Market — categories')
+							.apiVersion(apiVersion)
+							.filter('_type == "menu.category" && menu == "fresh"')
+							.defaultOrdering([{ field: 'sortOrder', direction: 'asc' }]),
+					),
+				S.documentTypeListItem('menu.item').title('All menu items'),
+				S.documentTypeListItem('location').title('Locations'),
+
 				S.divider().title('Blog'),
 				S.documentTypeListItem('blog.post').title('Posts'),
 				S.documentTypeListItem('blog.category').title('Categories'),

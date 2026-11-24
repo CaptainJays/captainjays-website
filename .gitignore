@@ -51,3 +51,9 @@ dist/
 
 # unlighthouse
 .unlighthouse/
+
+# playwright mcp artifacts
+/.playwright-mcp/
+
+# private research (CAVA clone, screenshots, plans) - never publish
+/docs/research/

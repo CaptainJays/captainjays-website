@@ -8,7 +8,13 @@ import Breadcrumbs from '@/modules/breadcrumbs'
 import Callout from '@/modules/callout'
 import CardList from '@/modules/card-list'
 import CustomHTML from '@/modules/custom-html'
+import FeatureSplit from '@/modules/feature-split'
 import FormModule from '@/modules/form-module'
+import HeroCarousel from '@/modules/hero.carousel'
+import MenuShowcase from '@/modules/menu-showcase'
+import PromoCards from '@/modules/promo-cards'
+import StoreFinder from '@/modules/store-finder'
+import Ticker from '@/modules/ticker'
 import HeroCover from '@/modules/hero.cover'
 import HeroSplit from '@/modules/hero.split'
 import ImageGallery from '@/modules/image-gallery'
@@ -48,6 +54,12 @@ const MODULES_MAP = {
 	'stat-list': StatList,
 	'step-list': StepList,
 	'tabbed-content': TabbedContent,
+	'feature-split': FeatureSplit,
+	'hero.carousel': HeroCarousel,
+	'menu-showcase': MenuShowcase,
+	'promo-cards': PromoCards,
+	'store-finder': StoreFinder,
+	ticker: Ticker,
 } as const
 
 export default function ({

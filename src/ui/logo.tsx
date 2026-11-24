@@ -24,7 +24,7 @@ export default async function ({
 			{logo ? (
 				<Img
 					image={logo}
-					width={100}
+					width={240}
 					className="inline-block h-full w-auto object-contain"
 					alt={site?.title ?? ''}
 				/>

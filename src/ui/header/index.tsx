@@ -1,17 +1,17 @@
-import { PortableText } from 'next-sanity'
+import { stegaClean } from 'next-sanity'
+import { VscChevronDown } from 'react-icons/vsc'
+import { orderUrl } from '@/lib/brand'
 import { cn } from '@/lib/utils'
-import CustomHTML from '@/modules/custom-html'
 import {
 	getDynamicFetchOptions,
 	type DynamicFetchOptions,
 } from '@/sanity/lib/live'
 import { getSite } from '@/sanity/lib/queries'
-import type { Cta } from '@/sanity/types'
-import CTAList from '@/ui/cta-list'
+import type { Cta, LinkList } from '@/sanity/types'
+import HoverDetails from '@/ui/details/hover-details'
 import Logo from '@/ui/logo'
-import css from './header.module.css'
+import SanityLink, { type SanityLinkType } from '@/ui/sanity-link'
 import MobileToggle from './mobile-toggle'
-import Navigation from './navigation'
 import Wrapper from './wrapper'
 
 export async function DynamicHeader() {
@@ -23,60 +23,109 @@ export default async function Header(props: DynamicFetchOptions) {
 	return <CachedHeader {...props} />
 }
 
+type NavItem = (SanityLinkType | (LinkList & { _type: 'link.list' })) & {
+	_key: string
+}
+
 async function CachedHeader({ perspective, stega }: DynamicFetchOptions) {
 	'use cache'
 	const site = await getSite({ perspective, stega })
-	const blurb = site?.header?.blurb
+	const items = (site?.header?.items ?? []) as NavItem[]
+	const ctas = (site?.ctas ?? []) as (Cta & { _key: string })[]
+	const fallbackCta = { label: 'Order now', type: 'external', external: orderUrl(site) }
+
+	const primary = ctas[0]?.link ?? fallbackCta
 
 	return (
-		<Wrapper className="layout-header bg-background/80 max-md:header-open:bg-background max-md:header-open:shadow-xl md:has-[nav>details:open]:bg-background sticky top-0 z-10 backdrop-blur-[2px] transition-colors">
-			<div
-				className={cn(
-					css.root,
-					'section grid items-center gap-x-4 py-0 max-md:max-h-svh max-md:overflow-y-auto',
-				)}
-			>
-				<div className="max-md:header-open:bg-background sticky top-0 z-1 flex items-center justify-between gap-4 py-4 [grid-area:top]">
-					<Logo
-						className="max-w-max grow has-[img]:-my-2 has-[img]:h-[2lh]"
-						perspective={perspective}
-						stega={stega}
-					/>
+		<Wrapper className="layout-header pointer-events-none sticky top-0 z-30 px-3 pt-3 md:px-5 md:pt-4">
+			<div className="pointer-events-auto relative z-2 mx-auto flex h-16 max-w-7xl items-center gap-2 rounded-full bg-white/95 pr-2 pl-5 text-navy shadow-[0_10px_30px_-12px_rgb(7_26_51/0.35)] ring-1 ring-navy/5 backdrop-blur-md md:h-[4.25rem] md:gap-4 md:pl-6">
+				<Logo
+					className="h-11 shrink-0 md:h-12 [&_img]:h-full [&_img]:w-auto"
+					perspective={perspective}
+					stega={stega}
+				/>
+
+				<nav aria-label="Main" className="hidden grow items-center justify-center gap-1 lg:flex">
+					{items.map((item) =>
+						item._type === 'link.list' ? (
+							<DesktopDropdown key={item._key} item={item as LinkList & { _key: string }} />
+						) : (
+							<SanityLink
+								key={item._key}
+								link={item as SanityLinkType}
+								className="rounded-full px-3.5 py-2 text-[0.8rem] font-extrabold tracking-[0.06em] uppercase transition-colors hover:bg-navy/6"
+							/>
+						),
+					)}
+				</nav>
+
+				<div className="ml-auto flex items-center gap-2 lg:ml-0">
+					<SanityLink link={primary as SanityLinkType} className="action min-h-11 px-5 max-[380px]:px-4" />
 					<MobileToggle />
 				</div>
+			</div>
 
-				<div
-					id="mobile-menu"
-					className={cn(
-						css.menu,
-						'max-md:header-open:pb-4 [grid-area:menu] md:contents',
-					)}
-				>
-					<div className="md:contents">
-						<Navigation perspective={perspective} stega={stega} />
-
-						<div className="flex items-center gap-[.5em_1em] [grid-area:ctas] max-md:flex-col">
-							{blurb && (
-								<div className="prose">
-									<PortableText
-										value={blurb}
-										components={{
-											types: {
-												'custom-html': ({ value }) => <CustomHTML {...value} />,
-											},
-										}}
-									/>
-								</div>
-							)}
-
-							<CTAList
-								ctas={site?.ctas as Cta[]}
-								className="max-sm:w-full max-sm:*:w-full"
+			{/* mobile + tablet sheet */}
+			<div
+				id="mobile-menu"
+				className="bg-navy on-dark header-not-open:invisible header-not-open:opacity-0 header-not-open:-translate-y-4 pointer-events-auto fixed inset-0 z-1 overflow-y-auto px-6 pt-28 pb-10 text-white transition-[opacity,translate,visibility] duration-300 lg:hidden"
+			>
+				<nav aria-label="Main (mobile)" className="mx-auto flex max-w-md flex-col">
+					{items.map((item) =>
+						item._type === 'link.list' ? (
+							<div key={item._key} className="border-b border-white/15 py-3">
+								<p className="technical text-white/60">
+									{stegaClean((item as LinkList).link?.label) || 'Menu'}
+								</p>
+								<ul className="mt-1">
+									{(item as LinkList).links?.map((link, i) => (
+										<li key={i}>
+											<SanityLink
+												link={link as SanityLinkType}
+												className="h2 block py-1.5 text-white hover:text-gold"
+											/>
+										</li>
+									))}
+								</ul>
+							</div>
+						) : (
+							<SanityLink
+								key={item._key}
+								link={item as SanityLinkType}
+								className="h2 block border-b border-white/15 py-4 text-white hover:text-gold"
 							/>
-						</div>
-					</div>
-				</div>
+						),
+					)}
+					<SanityLink link={primary as SanityLinkType} className="action mt-8 w-full" />
+				</nav>
 			</div>
 		</Wrapper>
+	)
+}
+
+function DesktopDropdown({ item }: { item: LinkList & { _key: string } }) {
+	return (
+		<HoverDetails
+			name="header"
+			className={cn('group/dd relative [&::details-content]:overflow-visible')}
+			closeAfterNavigate
+		>
+			<summary className="flex list-none items-center gap-1 rounded-full px-3.5 py-2 text-[0.8rem] font-extrabold tracking-[0.06em] uppercase transition-colors hover:bg-navy/6 [&::-webkit-details-marker]:hidden">
+				{stegaClean(item.link?.label) || 'Menu'}
+				<VscChevronDown className="transition-transform group-open/dd:rotate-180" aria-hidden />
+			</summary>
+			<div className="absolute top-full left-1/2 -translate-x-1/2 pt-3">
+				<ul className="min-w-60 rounded-2xl bg-white p-2 shadow-[0_18px_40px_-16px_rgb(7_26_51/0.45)] ring-1 ring-navy/8">
+					{item.links?.map((link, i) => (
+						<li key={i}>
+							<SanityLink
+								link={link as SanityLinkType}
+								className="hover:bg-mist block rounded-xl px-4 py-3 font-bold text-navy"
+							/>
+						</li>
+					))}
+				</ul>
+			</div>
+		</HoverDetails>
 	)
 }

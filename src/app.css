@@ -1,14 +1,33 @@
 @import 'tailwindcss';
 
 @theme {
-	--font-sans: 'Geist', sans-serif;
-	--font-mono: 'Geist Mono', monospace;
+	--font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+	--font-display: var(--font-bebas), 'Arial Narrow', sans-serif;
+	--font-mono: ui-monospace, monospace;
+
+	/* Captain Jay's — Palette Option A (Detroit Blue & Gold) */
+	--color-blue: #0076b6;
+	--color-blue-deep: #005a8c;
+	--color-navy: #0b2545;
+	--color-navy-ink: #071a33;
+	--color-gold: #fcc917; /* logo gold */
+	--color-gold-deep: #e8b200;
+	--color-red: #e4002b;
+	--color-cream: #fff6e5;
+	--color-seafoam: #7fc8c2;
+	--color-seafoam-deep: #2f7d77;
+	--color-charcoal: #1b1b1b;
+	--color-mist: #eef4f9;
 
 	--color-background: #fff;
-	--color-foreground: var(--color-neutral-900);
-	--color-stroke: var(--color-neutral-200);
+	--color-foreground: var(--color-navy);
+	--color-stroke: color-mix(in oklab, var(--color-navy) 14%, transparent);
 
-	--color-primary: LinkText;
+	--color-primary: var(--color-blue);
+
+	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+	--default-transition-duration: 250ms;
+	--default-transition-timing-function: var(--ease-out-expo);
 
 	--spacing-lh: 1lh;
 	--spacing-ch: 1ch;
@@ -60,11 +79,22 @@
 
 	html {
 		scroll-behavior: smooth;
+		scrollbar-color: color-mix(in oklab, var(--color-navy) 40%, transparent) transparent;
 		@apply accent-primary caret-primary;
 	}
 
-	body {
-		&:has(#header-open:checked):has(.layout-header nav > details:open) {
+	::selection {
+		background-color: var(--color-gold);
+		color: var(--color-navy);
+	}
+
+	:where(.on-dark) {
+		--color-focus: var(--color-gold);
+		color-scheme: dark;
+	}
+
+	body:has(#header-open:checked) {
+		@media (width < 64rem) {
 			overflow: hidden;
 		}
 	}
@@ -122,39 +152,55 @@
 /* typography */
 
 @utility h-base {
-	@apply font-bold;
+	font-family: var(--font-display);
+	font-weight: 400;
+	text-transform: uppercase;
+	letter-spacing: 0.01em;
+	line-height: 0.92;
+	text-wrap: balance;
 }
 
 @utility h0 {
-	@apply h-base text-6xl leading-[1.1];
+	@apply h-base;
+	font-size: clamp(3.5rem, 2rem + 6.5vw, 8.5rem);
+	line-height: 0.86;
 }
 
 @utility h1 {
-	@apply h-base text-4xl;
+	@apply h-base;
+	font-size: clamp(2.75rem, 1.9rem + 3.6vw, 5.25rem);
 }
 
 @utility h2 {
-	@apply h-base text-3xl;
+	@apply h-base;
+	font-size: clamp(2.25rem, 1.7rem + 2.4vw, 4rem);
 }
 
 @utility h3 {
-	@apply h-base text-2xl;
+	@apply h-base;
+	font-size: clamp(1.6rem, 1.35rem + 1vw, 2.25rem);
 }
 
 @utility h4 {
-	@apply h-base text-xl;
+	@apply text-xl font-bold leading-tight;
 }
 
 @utility h5 {
-	@apply h-base text-lg;
+	@apply text-lg font-bold leading-tight;
 }
 
 @utility h6 {
-	@apply h-base text-base;
+	@apply text-base font-bold leading-tight;
 }
 
 @utility technical {
-	@apply font-mono tracking-widest uppercase;
+	@apply text-xs font-semibold tracking-[0.08em] uppercase;
+}
+
+@utility lede {
+	@apply text-lg leading-relaxed md:text-xl;
+	max-width: 46ch;
+	text-wrap: pretty;
 }
 
 /* ctas, links */
@@ -166,29 +212,44 @@
 	justify-content: center;
 	text-align: center;
 	gap: 0.5em;
-	padding: 0.25em 0.75em;
-	@apply active:scale-98 transition-all;
+	min-height: 3rem;
+	padding: 0.7em 1.6em;
+	border-radius: 999px;
+	font-weight: 800;
+	font-size: 0.875rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	text-decoration: none;
+	transition-property: background-color, color, border-color, box-shadow, translate, scale;
+	@apply active:scale-97;
 }
 
 @utility action {
-	@apply action-base bg-primary text-background;
+	@apply action-base bg-gold text-navy hover:bg-gold-deep;
+	box-shadow: 0 1px 0 rgb(0 0 0 / 0.08), 0 6px 18px -8px rgb(11 37 69 / 0.45);
 }
 
 @utility action-outline {
-	@apply action-base bg-background border-stroke text-foreground border hover:border-current;
+	@apply action-base border-2 border-current bg-transparent text-current hover:bg-current/10;
+}
+
+@utility action-navy {
+	@apply action-base bg-navy text-white hover:bg-navy-ink;
 }
 
 @utility ghost {
-	@apply action-base bg-current/2 text-inherit hover:bg-current/5;
+	@apply action-base bg-current/5 text-inherit hover:bg-current/10;
 }
 
 @utility link {
-	@apply text-primary cursor-pointer underline hover:decoration-2;
+	@apply text-primary cursor-pointer font-semibold underline decoration-2 underline-offset-[0.2em] hover:decoration-gold;
 }
 
 @utility input {
-	padding: 0.25em 0.5em;
-	@apply bg-background border-foreground/10 focus-within:border-foreground/30 border leading-normal;
+	min-height: 3rem;
+	padding: 0.6em 1.1em;
+	border-radius: 999px;
+	@apply bg-background text-navy border-navy/20 focus-within:border-navy/40 border-2 leading-normal;
 
 	&:focus {
 		@apply outline-none ring-3 ring-primary/20 border-primary;
@@ -196,7 +257,9 @@
 }
 
 @utility focus-ring {
-	@apply outline-2 outline-dashed outline-offset-2 outline-primary z-1;
+	outline: 3px solid var(--color-focus, var(--color-blue));
+	outline-offset: 3px;
+	@apply z-1;
 }
 
 @utility skip-link {
@@ -210,7 +273,11 @@
 /* components */
 
 @utility section {
-	@apply mx-auto w-full max-w-7xl px-4 py-12 md:px-8;
+	@apply mx-auto w-full max-w-7xl px-4 py-16 md:px-8 md:py-24;
+}
+
+@utility band {
+	@apply w-full;
 }
 
 @utility prose {
