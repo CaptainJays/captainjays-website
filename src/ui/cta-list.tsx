@@ -7,7 +7,7 @@ export default function ({
 	ctas,
 	className,
 }: {
-	ctas?: (Cta & { _key?: string })[]
+	ctas?: (Cta & { _key?: string })[] | null
 } & React.ComponentProps<'div'>) {
 	if (!ctas?.length) return null
 

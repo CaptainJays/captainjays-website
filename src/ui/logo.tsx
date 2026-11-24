@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import type { DynamicFetchOptions } from '@/sanity/lib/live'
 import { getSite } from '@/sanity/lib/queries'
+import Wordmark from './brand/wordmark'
 import Img from './img'
 
 export default async function ({
@@ -19,7 +20,8 @@ export default async function ({
 	return (
 		<Link
 			href="/"
-			className={cn('logo text-foreground inline-block font-bold', className)}
+			className={cn('logo text-foreground inline-block font-bold no-underline', className)}
+			aria-label={`${site?.title || "Captain Jay's Fish & Chicken"} home`}
 		>
 			{logo ? (
 				<Img
@@ -29,7 +31,7 @@ export default async function ({
 					alt={site?.title ?? ''}
 				/>
 			) : (
-				site?.title
+				<Wordmark tone={style === 'light' ? 'light' : 'dark'} />
 			)}
 		</Link>
 	)

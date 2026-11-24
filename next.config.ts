@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
 	cacheLife: { default: sanity },
 
 	images: {
+		qualities: [60, 75, 90],
+		formats: ['image/avif', 'image/webp'],
 		localPatterns: [{ pathname: '/api/og' }],
 		remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io' }],
 	},
@@ -43,13 +45,35 @@ const nextConfig: NextConfig = {
 				'permanent': true
 			}`,
 			{ blogDir: `/${ROUTES.blog}/` },
-		)
+		).catch((e: Error) => {
+			console.warn('[redirects] Sanity unavailable, skipping CMS redirects:', e.message)
+			return []
+		})
 
 		return [
 			{ source: '/index', destination: '/', permanent: true },
+			// Old WordPress URLs from captainjays.net
+			...LEGACY_REDIRECTS.map(([source, destination]) => ({ source, destination, permanent: true })),
 			...sanityRedirects,
 		]
 	},
 }
+
+const LEGACY_REDIRECTS: [string, string][] = [
+	['/captain-jays-fish-chicken-fried-menu', '/menu'],
+	['/fresh-market-menu', '/menu#fresh-market'],
+	['/captain-jays-fish-chicken-story', '/about'],
+	['/our-story', '/about'],
+	['/talk-to-us', '/feedback'],
+	['/talk-to-us-2', '/feedback'],
+	['/contact', '/feedback'],
+	['/join-our-team', '/careers'],
+	['/jobs', '/careers'],
+	['/mobile', '/'],
+	['/lm', '/'],
+	['/location', '/locations'],
+	['/stores', '/locations'],
+	['/specials', '/deals'],
+]
 
 export default nextConfig

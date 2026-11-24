@@ -1,17 +1,74 @@
 @import 'tailwindcss';
 
 @theme {
-	--font-sans: 'Geist', sans-serif;
-	--font-mono: 'Geist Mono', monospace;
+	/* ---------- Captain Jay's brand tokens ----------
+	 * Swap brand colors here and everything (buttons, sections, badges,
+	 * cards, focus rings, Studio-picked section themes) follows.
+	 */
+	--color-brand: #1e22aa; /* Captain Jay's royal blue (verified theme color) */
+	--color-brand-400: #4a4fe0;
+	--color-brand-600: #181b8c;
+	--color-brand-700: #11136a;
+	--color-navy: #0a0c3f; /* deep night-sea navy */
+	--color-navy-800: #12155a;
+	--color-gold: #ffc72c; /* lemon pepper gold */
+	--color-gold-600: #f2b200;
+	--color-flame: #e4252b; /* hot sauce red, used sparingly */
+	--color-cream: #fff8ec; /* warm paper */
+	--color-ink: #12131f;
 
-	--color-background: #fff;
-	--color-foreground: var(--color-neutral-900);
-	--color-stroke: var(--color-neutral-200);
+	--font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+	--font-display: var(--font-heading), Impact, 'Arial Narrow', sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-	--color-primary: LinkText;
+	--color-background: var(--color-cream);
+	--color-foreground: var(--color-ink);
+	--color-stroke: color-mix(in oklab, var(--color-ink) 12%, transparent);
+
+	--color-primary: var(--color-brand);
+
+	--radius-card: 1.75rem;
+	--shadow-pop: 0 1px 0 0 rgb(0 0 0 / 0.04), 0 18px 40px -18px rgb(11 29 58 / 0.35);
+	--shadow-glow: 0 10px 40px -10px color-mix(in oklab, var(--color-brand) 60%, transparent);
+
+	--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
 	--spacing-lh: 1lh;
 	--spacing-ch: 1ch;
+
+	--animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+	--animate-float: float 6s ease-in-out infinite;
+	--animate-spin-slow: spin 24s linear infinite;
+	--animate-wiggle: wiggle 2.4s ease-in-out infinite;
+
+	@keyframes marquee {
+		to {
+			translate: -50% 0;
+		}
+	}
+
+	@keyframes float {
+		0%,
+		100% {
+			translate: 0 0;
+			rotate: var(--float-rotate, 0deg);
+		}
+		50% {
+			translate: 0 -14px;
+			rotate: calc(var(--float-rotate, 0deg) + 3deg);
+		}
+	}
+
+	@keyframes wiggle {
+		0%,
+		100% {
+			rotate: -4deg;
+		}
+		50% {
+			rotate: 4deg;
+		}
+	}
 }
 
 @custom-variant hover (&:hover);
@@ -48,6 +105,11 @@
 
 	:focus-visible {
 		@apply focus-ring;
+	}
+
+	::selection {
+		background: var(--color-gold);
+		color: var(--color-navy);
 	}
 
 	* {
@@ -122,39 +184,52 @@
 /* typography */
 
 @utility h-base {
-	@apply font-bold;
+	font-family: var(--font-display);
+	font-weight: 400;
+	line-height: 0.95;
+	letter-spacing: -0.01em;
+	text-transform: uppercase;
+	text-wrap: balance;
 }
 
 @utility h0 {
-	@apply h-base text-6xl leading-[1.1];
+	@apply h-base text-[clamp(3rem,9vw,7.5rem)] leading-[0.88];
 }
 
 @utility h1 {
-	@apply h-base text-4xl;
+	@apply h-base text-[clamp(2.5rem,6vw,4.75rem)];
 }
 
 @utility h2 {
-	@apply h-base text-3xl;
+	@apply h-base text-[clamp(2rem,4.5vw,3.5rem)];
 }
 
 @utility h3 {
-	@apply h-base text-2xl;
+	@apply h-base text-[clamp(1.5rem,3vw,2.25rem)];
 }
 
 @utility h4 {
-	@apply h-base text-xl;
+	@apply h-base text-2xl;
 }
 
 @utility h5 {
-	@apply h-base text-lg;
+	@apply h-base text-xl;
 }
 
 @utility h6 {
-	@apply h-base text-base;
+	@apply h-base text-lg;
 }
 
 @utility technical {
-	@apply font-mono tracking-widest uppercase;
+	@apply font-sans text-[0.8em] font-extrabold tracking-[0.18em] uppercase;
+}
+
+/* highlighted word inside headings: <em> or <strong> from Portable Text */
+@utility headline-accent {
+	:is(em, strong) {
+		font-style: normal;
+		color: var(--accent, var(--color-brand));
+	}
 }
 
 /* ctas, links */
@@ -166,37 +241,62 @@
 	justify-content: center;
 	text-align: center;
 	gap: 0.5em;
-	padding: 0.25em 0.75em;
-	@apply active:scale-98 transition-all;
+	padding: 0.85em 1.6em;
+	border-radius: 999px;
+	font-weight: 800;
+	letter-spacing: 0.02em;
+	line-height: 1.1;
+	white-space: nowrap;
+	text-decoration: none;
+	transition:
+		translate 0.35s var(--ease-spring),
+		box-shadow 0.35s var(--ease-out-expo),
+		background-color 0.2s,
+		color 0.2s,
+		border-color 0.2s;
+	@apply active:scale-97 hover:-translate-y-0.5;
 }
 
 @utility action {
-	@apply action-base bg-primary text-background;
+	@apply action-base bg-brand text-white shadow-glow hover:bg-brand-600;
+}
+
+@utility action-red {
+	@apply action-base bg-flame text-white hover:brightness-110 shadow-[0_10px_30px_-10px_rgb(228_37_43/0.7)];
+}
+
+@utility action-gold {
+	@apply action-base bg-gold text-navy hover:bg-gold-600 shadow-[0_10px_30px_-10px_rgb(255_199_44/0.7)];
+}
+
+@utility action-navy {
+	@apply action-base bg-navy text-white hover:bg-navy-800;
 }
 
 @utility action-outline {
-	@apply action-base bg-background border-stroke text-foreground border hover:border-current;
+	@apply action-base border-2 border-current bg-transparent text-current hover:bg-current/8;
 }
 
 @utility ghost {
-	@apply action-base bg-current/2 text-inherit hover:bg-current/5;
+	@apply action-base bg-current/8 text-inherit hover:bg-current/14;
 }
 
 @utility link {
-	@apply text-primary cursor-pointer underline hover:decoration-2;
+	@apply text-primary cursor-pointer font-semibold underline decoration-2 underline-offset-4 hover:decoration-gold;
 }
 
 @utility input {
-	padding: 0.25em 0.5em;
-	@apply bg-background border-foreground/10 focus-within:border-foreground/30 border leading-normal;
+	padding: 0.75em 1em;
+	border-radius: 999px;
+	@apply bg-white border-foreground/15 focus-within:border-foreground/30 border-2 leading-normal;
 
 	&:focus {
-		@apply outline-none ring-3 ring-primary/20 border-primary;
+		@apply outline-none ring-4 ring-gold/40 border-navy;
 	}
 }
 
 @utility focus-ring {
-	@apply outline-2 outline-dashed outline-offset-2 outline-primary z-1;
+	@apply outline-3 outline-offset-3 outline-gold z-1 rounded-sm;
 }
 
 @utility skip-link {
@@ -210,7 +310,45 @@
 /* components */
 
 @utility section {
-	@apply mx-auto w-full max-w-7xl px-4 py-12 md:px-8;
+	@apply mx-auto w-full max-w-7xl px-4 py-16 md:px-8 md:py-24;
+}
+
+/* section color themes (selectable per-module in Studio) */
+@utility theme-cream {
+	--accent: var(--color-brand);
+	@apply bg-cream text-ink;
+}
+
+@utility theme-blue {
+	--accent: var(--color-gold);
+	@apply bg-brand text-white;
+}
+
+@utility theme-navy {
+	--accent: var(--color-gold);
+	@apply bg-navy text-white;
+}
+
+@utility theme-gold {
+	--accent: var(--color-brand);
+	@apply bg-gold text-navy;
+}
+
+@utility theme-white {
+	--accent: var(--color-brand);
+	@apply bg-white text-ink;
+}
+
+/* soft card */
+@utility card {
+	border-radius: var(--radius-card);
+	@apply bg-white text-ink shadow-pop;
+}
+
+/* subtle paper grain + wave pattern used on brand sections */
+@utility texture-dots {
+	background-image: radial-gradient(color-mix(in oklab, currentColor 14%, transparent) 1px, transparent 1px);
+	background-size: 18px 18px;
 }
 
 @utility prose {
@@ -463,4 +601,106 @@
 	:where(details:not(:open))>& {
 		@apply -translate-y-4 opacity-0;
 	}
+}
+
+/* ---------- motion system ----------
+ * [data-reveal] elements fade/slide in when scrolled into view.
+ * Only active once JS has run (html.js) so content is never hidden from
+ * crawlers or no-JS visitors, and disabled for prefers-reduced-motion.
+ */
+@layer base {
+	@media (prefers-reduced-motion: no-preference) {
+		html.js [data-reveal] {
+			opacity: 0;
+			translate: 0 2rem;
+			transition:
+				opacity 0.9s var(--ease-out-expo),
+				translate 0.9s var(--ease-out-expo),
+				scale 0.9s var(--ease-out-expo),
+				filter 0.9s var(--ease-out-expo);
+			transition-delay: calc(var(--i, 0) * 90ms);
+		}
+
+		html.js [data-reveal='left'] {
+			translate: -2.5rem 0;
+		}
+
+		html.js [data-reveal='right'] {
+			translate: 2.5rem 0;
+		}
+
+		html.js [data-reveal='zoom'] {
+			translate: 0;
+			scale: 0.92;
+		}
+
+		html.js [data-reveal='blur'] {
+			translate: 0 1rem;
+			filter: blur(12px);
+		}
+
+		/* failsafe: never leave content hidden if the observer didn't run */
+		html.js [data-reveal]:not(.is-inview) {
+			animation: reveal-failsafe 0.8s 3.5s forwards;
+		}
+
+		@keyframes reveal-failsafe {
+			to {
+				opacity: 1;
+				translate: 0 0;
+				scale: 1;
+				filter: none;
+			}
+		}
+
+		html.js [data-reveal].is-inview {
+			opacity: 1;
+			translate: 0 0;
+			scale: 1;
+			filter: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.001ms !important;
+			animation-iteration-count: 1 !important;
+		}
+	}
+}
+
+/* 3D tilt card (pointer-driven via --rx / --ry set by <Tilt>) */
+@utility tilt {
+	transform-style: preserve-3d;
+	transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+	transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
+	will-change: transform;
+
+	& .tilt-pop {
+		transform: translateZ(50px);
+	}
+}
+
+/* infinite marquee track: duplicate children once, animate -50% */
+@utility marquee-track {
+	display: flex;
+	width: max-content;
+	@apply animate-marquee;
+
+	&:hover {
+		animation-play-state: paused;
+	}
+}
+
+/* wavy bottom edge for brand sections */
+@utility wave-bottom {
+	--wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1200v20c-100 0-100 20-200 20S900 20 800 20 700 40 600 40 500 20 400 20 300 40 200 40 100 20 0 20z'/%3E%3C/svg%3E");
+	mask: linear-gradient(#000 0 0) top / 100% calc(100% - 39px) no-repeat, var(--wave) bottom / 100% 40px no-repeat;
+}
+
+@utility wave-top {
+	--wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40h1200V20c-100 0-100-20-200-20S900 20 800 20 700 0 600 0 500 20 400 20 300 0 200 0 100 20 0 20z'/%3E%3C/svg%3E");
+	mask: var(--wave) top / 100% 40px no-repeat, linear-gradient(#000 0 0) bottom / 100% calc(100% - 39px) no-repeat;
 }

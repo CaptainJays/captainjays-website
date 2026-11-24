@@ -4,6 +4,8 @@ import { groq } from 'next-sanity'
 import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
+import { DEFAULT_PAGES, getDefaultPage } from '@/content/pages'
+import { BRAND } from '@/content/site'
 import { dev, ROUTES } from '@/lib/env'
 import { resolveOgImage } from '@/lib/og'
 import ModulesResolver from '@/modules'
@@ -56,7 +58,7 @@ async function CachedPage({
 	stega,
 }: { slug?: string[] } & DynamicFetchOptions) {
 	'use cache'
-	const page = await getPage({ slug, perspective, stega })
+	const page = (await getPage({ slug, perspective, stega })) ?? defaultPage(slug)
 	if (!page) notFound()
 
 	return <ModulesResolver page={page} perspective={perspective} stega={stega} />
@@ -71,11 +73,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 		getPageMetadata({ slug, perspective }),
 		getSite({ perspective, stega: false }),
 	])
-	const { title, description, image, noIndex } = page?.metadata ?? {}
+	const fallback = getDefaultPage(slugKey(slug))
+	const { title, description, image, noIndex } = {
+		...fallback?.metadata,
+		...Object.fromEntries(Object.entries(page?.metadata ?? {}).filter(([, v]) => v != null && v !== '')),
+	} as NonNullable<NonNullable<PAGE_QUERY_RESULT>['metadata']>
+	const canonical = `/${slug?.join('/') ?? ''}`
 
 	return {
-		title,
-		description,
+		title: slugKey(slug) === 'index' ? { absolute: title || BRAND.name } : title,
+		description: description || site?.description || BRAND.description,
 		openGraph: {
 			type: 'website',
 			title,
@@ -95,6 +102,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 			index: noIndex ? false : undefined,
 		},
 		alternates: {
+			canonical,
 			types: {
 				'application/rss+xml': `/${ROUTES.blog}/rss.xml`,
 				// Only advertise the .md route when a curated markdown copy exists
@@ -116,11 +124,26 @@ export async function generateStaticParams() {
 				&& !(metadata.slug.current in ['404'])
 			].metadata.slug.current
 		`,
-	})) as string[]
+	}).catch(() => [])) as string[]
 
-	return slugs.map((slug) => ({
+	const all = new Set([...(slugs ?? []), ...Object.keys(DEFAULT_PAGES)])
+	return [...all].map((slug) => ({
 		slug: slug === 'index' ? undefined : slug.split('/'),
 	}))
+}
+
+const slugKey = (slug?: string[]) => (slug?.length ? slug.join('/') : 'index')
+
+function defaultPage(slug?: string[]) {
+	const fallback = getDefaultPage(slugKey(slug))
+	if (!fallback) return null
+	return {
+		_id: `default-${slugKey(slug)}`,
+		_type: 'page',
+		title: fallback.title,
+		metadata: { ...fallback.metadata, slug: { current: slugKey(slug) } },
+		modules: fallback.modules,
+	} as unknown as NonNullable<PAGE_QUERY_RESULT>
 }
 
 async function getPage({
@@ -129,24 +152,33 @@ async function getPage({
 	stega,
 }: { slug?: string[] } & DynamicFetchOptions) {
 	'use cache'
-	const { data } = await sanityFetch({
-		query: PAGE_QUERY,
-		params: { slug: slug ? slug.join('/') : 'index' },
-		perspective,
-		stega,
-	})
-	return data as PAGE_QUERY_RESULT
+	try {
+		const { data } = await sanityFetch({
+			query: PAGE_QUERY,
+			params: { slug: slug ? slug.join('/') : 'index' },
+			perspective,
+			stega,
+		})
+		return data as PAGE_QUERY_RESULT
+	} catch (e) {
+		console.warn('[page] Sanity unavailable, using built-in page', (e as Error)?.message)
+		return null
+	}
 }
 
 async function getPageMetadata({
 	slug,
 	perspective,
 }: { slug?: string[] } & Pick<DynamicFetchOptions, 'perspective'>) {
-	return (await sanityFetchMetadata({
-		query: PAGE_QUERY,
-		params: { slug: slug ? slug.join('/') : 'index' },
-		perspective,
-	})) as PAGE_QUERY_RESULT
+	try {
+		return (await sanityFetchMetadata({
+			query: PAGE_QUERY,
+			params: { slug: slug ? slug.join('/') : 'index' },
+			perspective,
+		})) as PAGE_QUERY_RESULT
+	} catch {
+		return null
+	}
 }
 
 const PAGE_QUERY = groq`

@@ -8,6 +8,7 @@ import {
 import { getSite } from '@/sanity/lib/queries'
 import type { Cta } from '@/sanity/types'
 import CTAList from '@/ui/cta-list'
+import OrderButton from '@/ui/locations/order-button'
 import Logo from '@/ui/logo'
 import css from './header.module.css'
 import MobileToggle from './mobile-toggle'
@@ -29,16 +30,16 @@ async function CachedHeader({ perspective, stega }: DynamicFetchOptions) {
 	const blurb = site?.header?.blurb
 
 	return (
-		<Wrapper className="layout-header bg-background/80 max-md:header-open:bg-background max-md:header-open:shadow-xl md:has-[nav>details:open]:bg-background sticky top-0 z-10 backdrop-blur-[2px] transition-colors">
+		<Wrapper className="layout-header bg-background/85 max-md:header-open:bg-background max-md:header-open:shadow-xl md:has-[nav>details:open]:bg-background sticky top-0 z-30 border-b border-stroke backdrop-blur-md transition-colors">
 			<div
 				className={cn(
 					css.root,
-					'section grid items-center gap-x-4 py-0 max-md:max-h-svh max-md:overflow-y-auto',
+					'section grid items-center gap-x-4 py-0 md:py-0 max-md:max-h-svh max-md:overflow-y-auto',
 				)}
 			>
-				<div className="max-md:header-open:bg-background sticky top-0 z-1 flex items-center justify-between gap-4 py-4 [grid-area:top]">
+				<div className="max-md:header-open:bg-background sticky top-0 z-1 flex items-center justify-between gap-4 py-3 [grid-area:top]">
 					<Logo
-						className="max-w-max grow has-[img]:-my-2 has-[img]:h-[2lh]"
+						className="max-w-max grow text-[0.95rem] has-[img]:-my-2 has-[img]:h-[2.6lh]"
 						perspective={perspective}
 						stega={stega}
 					/>
@@ -69,10 +70,14 @@ async function CachedHeader({ perspective, stega }: DynamicFetchOptions) {
 								</div>
 							)}
 
-							<CTAList
-								ctas={site?.ctas as Cta[]}
-								className="max-sm:w-full max-sm:*:w-full"
-							/>
+							{site?.ctas?.length ? (
+								<CTAList
+									ctas={site?.ctas as Cta[]}
+									className="max-sm:w-full max-sm:*:w-full"
+								/>
+							) : (
+								<OrderButton className="px-6 py-3 max-md:w-full" showStore />
+							)}
 						</div>
 					</div>
 				</div>

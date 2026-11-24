@@ -52,10 +52,10 @@ export default function ({
 			}
 			width={finalWidth}
 			height={finalHeight}
-			sizes={`(min-width: 640px) ${finalWidth}px, 100vw`}
+			sizes={props.sizes ?? `(min-width: 640px) ${finalWidth}px, 100vw`}
 			loading={loading}
 			{...(loading === 'eager'
-				? { priority: true, fetchPriority: 'high' }
+				? { fetchPriority: 'high' as const }
 				: {})}
 			placeholder={lqip ? 'blur' : undefined}
 			blurDataURL={lqip}

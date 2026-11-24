@@ -1,0 +1,898 @@
+[
+	{
+		"storeNumber": "101",
+		"name": "Captain Jay's Greenfield & Joy Rd",
+		"slug": "detroit-greenfield-joy-rd",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Detroit",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Greenfield & Joy Rd",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "102",
+		"name": "Captain Jay's Gratiot & Harper",
+		"slug": "detroit-gratiot-harper",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Detroit",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Gratiot & Harper",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "104",
+		"name": "Captain Jay's W. Warren & Southfield Fwy",
+		"slug": "detroit-w-warren-southfield-fwy",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Detroit",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "W. Warren & Southfield Fwy",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "105",
+		"name": "Captain Jay's Warren & Conners",
+		"slug": "detroit-warren-conners",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Detroit",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Warren & Conners",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "106",
+		"name": "Captain Jay's 7 Mile & Van Dyke",
+		"slug": "detroit-7-mile-van-dyke",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Detroit",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "7 Mile & Van Dyke",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "107",
+		"name": "Captain Jay's Gratiot & 7 Mile",
+		"slug": "detroit-gratiot-7-mile",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Detroit",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Gratiot & 7 Mile",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "108",
+		"name": "Captain Jay's Harper & Chalmers",
+		"slug": "detroit-harper-chalmers",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Detroit",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Harper & Chalmers",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "109",
+		"name": "Captain Jay's Franklin Rd",
+		"slug": "grand-rapids-franklin-rd",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Grand Rapids",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Franklin Rd",
+		"region": "Grand Rapids",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "110",
+		"name": "Captain Jay's Greenfield & Fenkell",
+		"slug": "detroit-greenfield-fenkell",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Detroit",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Greenfield & Fenkell",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "111",
+		"name": "Captain Jay's Livernois & 6 Mile",
+		"slug": "detroit-livernois-6-mile",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Detroit",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Livernois & 6 Mile",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "112",
+		"name": "Captain Jay's 6 Mile & Meyers",
+		"slug": "detroit-6-mile-meyers",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Detroit",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "6 Mile & Meyers",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "113",
+		"name": "Captain Jay's 6 Mile & Grand River",
+		"slug": "detroit-6-mile-grand-river",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Detroit",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "6 Mile & Grand River",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "114",
+		"name": "Captain Jay's 8 Mile & Southfield Fwy",
+		"slug": "detroit-8-mile-southfield-fwy",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Detroit",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "8 Mile & Southfield Fwy",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "115",
+		"name": "Captain Jay's Middle Belt & Cherry Hill",
+		"slug": "inkster-middle-belt-cherry-hill",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Inkster",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Middle Belt & Cherry Hill",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "116",
+		"name": "Captain Jay's Telegraph & 5 Mile",
+		"slug": "redford-telegraph-5-mile",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Redford",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Telegraph & 5 Mile",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "117",
+		"name": "Captain Jay's Joseph Campau",
+		"slug": "hamtramck-joseph-campau",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Hamtramck",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Joseph Campau",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "118",
+		"name": "Captain Jay's Evergreen & 10 Mile",
+		"slug": "southfield-evergreen-10-mile",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Southfield",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Evergreen & 10 Mile",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "119",
+		"name": "Captain Jay's 7 Mile & Lodge Fwy",
+		"slug": "detroit-7-mile-lodge-fwy",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Detroit",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "7 Mile & Lodge Fwy",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "120",
+		"name": "Captain Jay's Warren & St. Antoine",
+		"slug": "detroit-warren-st-antoine",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Detroit",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Warren & St. Antoine",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "124",
+		"name": "Captain Jay's Southfield Rd & 12 Mile",
+		"slug": "southfield-southfield-rd-12-mile",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Southfield",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Southfield Rd & 12 Mile",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "126",
+		"name": "Captain Jay's 9 Mile & Coolidge",
+		"slug": "oak-park-9-mile-coolidge",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Oak Park",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "9 Mile & Coolidge",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "127",
+		"name": "Captain Jay's 9 Mile & Kelly",
+		"slug": "warren-9-mile-kelly",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Warren",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "9 Mile & Kelly",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "128",
+		"name": "Captain Jay's Van Dyke & 14 Mile",
+		"slug": "warren-van-dyke-14-mile",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Warren",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Van Dyke & 14 Mile",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "129",
+		"name": "Captain Jay's Schoenherr & 10 Mile",
+		"slug": "warren-schoenherr-10-mile",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Warren",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Schoenherr & 10 Mile",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "130",
+		"name": "Captain Jay's Telegraph & Goddard",
+		"slug": "taylor-telegraph-goddard",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Taylor",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Telegraph & Goddard",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "131",
+		"name": "Captain Jay's Wayne & Cherry Hill",
+		"slug": "westland-wayne-cherry-hill",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Westland",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Wayne & Cherry Hill",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "132",
+		"name": "Captain Jay's Hall Rd",
+		"slug": "clinton-twp-hall-rd",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Clinton Twp",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Hall Rd",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "133",
+		"name": "Captain Jay's Gratiot & 13 Mile",
+		"slug": "roseville-gratiot-13-mile",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Roseville",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Gratiot & 13 Mile",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "134",
+		"name": "Captain Jay's Fort & Eureka",
+		"slug": "southgate-fort-eureka",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Southgate",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Fort & Eureka",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "135",
+		"name": "Captain Jay's Telegraph & M-59",
+		"slug": "pontiac-telegraph-m-59",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Pontiac",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Telegraph & M-59",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "136",
+		"name": "Captain Jay's Telegraph & Joy Rd",
+		"slug": "detroit-telegraph-joy-rd",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Detroit",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Telegraph & Joy Rd",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	},
+	{
+		"storeNumber": "137",
+		"name": "Captain Jay's Dix & Southfield Fwy",
+		"slug": "lincoln-park-dix-southfield-fwy",
+		"orderUrl": "",
+		"address": {
+			"street": "",
+			"city": "Lincoln Park",
+			"state": "MI",
+			"zip": ""
+		},
+		"crossStreets": "Dix & Southfield Fwy",
+		"region": "Metro Detroit",
+		"phone": "",
+		"geo": null,
+		"hours": [],
+		"services": [
+			"carryout",
+			"fresh-market",
+			"you-buy-we-fry"
+		],
+		"deliveryLinks": {
+			"doordash": "",
+			"ubereats": "",
+			"grubhub": ""
+		},
+		"googleMapsUrl": ""
+	}
+]

@@ -112,11 +112,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export async function generateStaticParams() {
-	return (await sanityFetchStaticParams({
+	const params = (((await sanityFetchStaticParams({
 		query: groq`*[_type == 'blog.post' && defined(metadata.slug.current)]{
 			'slug': '/' + metadata.slug.current
 		}`,
-	})) as { slug: string }[]
+	})) as { slug: string }[] | null) ?? []).concat()
+	// Cache Components needs at least one param at build time; this one simply 404s.
+	return params.length ? params : [{ slug: 'welcome' }]
 }
 
 async function getPost({

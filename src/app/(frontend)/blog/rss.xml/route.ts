@@ -26,11 +26,11 @@ export async function GET() {
 	const { perspective } = await getDynamicFetchOptions({
 		allowDevPreview: false,
 	})
-	const { blog, posts } = await getRssData({ perspective })
+	const { blog, posts } = (await getRssData({ perspective })) ?? { blog: null, posts: [] as BLOG_RSS_QUERY_RESULT['posts'] }
 
 	const rssXML = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>
-		<title>${blog?.metadata?.title}</title>
-		<description>${blog?.metadata?.description}</description>
+		<title>${blog?.metadata?.title || "Captain Jay's Blog"}</title>
+		<description>${blog?.metadata?.description || "News, recipes and deals from Captain Jay's Fish & Chicken"}</description>
 		<link>${BASE_URL}/${ROUTES.blog}</link>
 		<language>en-US</language>
 		<lastBuildDate>${new Date().toISOString()}</lastBuildDate>

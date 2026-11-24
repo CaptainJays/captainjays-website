@@ -17,6 +17,13 @@ export default structureTool({
 				S.documentTypeListItem('global-module').title('Global modules'),
 				S.documentTypeListItem('skill').title('Skills'),
 
+				S.divider().title("Captain Jay's"),
+				S.documentTypeListItem('location').title('Locations'),
+				S.documentTypeListItem('deal').title('Deals'),
+				S.documentTypeListItem('menu.item').title('Menu items'),
+				S.documentTypeListItem('menu.category').title('Menu categories'),
+				S.documentTypeListItem('review').title('Reviews'),
+
 				S.divider().title('Pages'),
 				S.documentTypeListItem('page').title('Pages').icon(DocumentIcon),
 				pageDirectoriesListItem(S, context),

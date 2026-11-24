@@ -13,12 +13,28 @@ import { apiVersion } from '@/sanity/env'
 import { client } from './client'
 import { token } from './token'
 
-export const { sanityFetch, SanityLive } = defineLive({
+const live = defineLive({
 	client: client.withConfig({ apiVersion }),
 	serverToken: token,
 	browserToken: token,
 	strict: true,
 })
+
+export const { SanityLive } = live
+
+/**
+ * Same as next-sanity's `sanityFetch`, but never throws: if Sanity can't be
+ * reached (no project configured yet, outage), it resolves with `data: null`
+ * so the site falls back to its built-in content instead of crashing.
+ */
+export const sanityFetch: typeof live.sanityFetch = (async (options: any) => {
+	try {
+		return await live.sanityFetch(options)
+	} catch (e) {
+		console.warn('[sanity] fetch failed, using fallback content:', (e as Error)?.message)
+		return { data: null, sourceMap: null, tags: [] }
+	}
+}) as any
 
 export interface DynamicFetchOptions {
 	perspective: LivePerspective
