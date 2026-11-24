@@ -48,7 +48,7 @@ export default function LocationCard({
 					</p>
 				</div>
 				{typeof distance === 'number' && (
-					<p className="text-navy/60 shrink-0 text-sm font-semibold tabular-nums">
+					<p className="text-navy/75 shrink-0 text-sm font-semibold tabular-nums">
 						{distance < 10 ? distance.toFixed(1) : Math.round(distance)} mi
 					</p>
 				)}
@@ -81,7 +81,7 @@ export default function LocationCard({
 						Order here
 					</a>
 				) : (
-					<span className="text-navy/60 text-xs font-semibold">
+					<span className="text-navy/75 text-xs font-semibold">
 						Online ordering unavailable — call or visit
 					</span>
 				)}

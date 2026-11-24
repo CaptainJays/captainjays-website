@@ -88,10 +88,10 @@ export default function MenuCard({
 					</ul>
 				)}
 				<div className="mt-auto flex items-center justify-between gap-3 pt-3">
-					<span className="text-navy/55 text-xs">Prices vary by location</span>
+					<span className="text-navy/70 text-xs">Prices vary by location</span>
 					<a
 						href={orderHref}
-						className="text-blue after:absolute after:inset-0 text-sm font-extrabold tracking-[0.06em] uppercase hover:underline"
+						className="text-blue-deep after:absolute after:inset-0 text-sm font-extrabold tracking-[0.06em] uppercase hover:underline"
 						aria-label={`Order ${stegaClean(item.title)}`}
 					>
 						Order

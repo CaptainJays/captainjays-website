@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
 	cacheLife: { default: sanity },
 
 	images: {
+		loader: 'custom',
+		loaderFile: './src/lib/image-loader.ts',
 		localPatterns: [{ pathname: '/api/og' }],
 		remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io' }],
 	},

@@ -23,16 +23,15 @@ export default async function ({
 	const posts = await getPosts({ limit, perspective, stega })
 
 	return (
-		<Module _key={_key} className="section space-y-8" {...props}>
+		<Module _key={_key} className="section space-y-8 overflow-x-clip" {...props}>
 			{intro && (
-				<header className="prose text-center">
+				<header className="prose text-center [&_h2]:h1">
 					<PortableText value={intro} />
 				</header>
 			)}
 
 			<ul
-				className="carousel carousel-scroll-buttons carousel-scroll-marker max-md:full-bleed gap-lh items-stretch pb-2 max-md:px-4 md:mask-r-from-[calc(100%-2rem)] md:pr-4"
-				data-anchor-name={`--blog-post-list-${_key}`}
+				className="no-scrollbar max-md:full-bleed grid snap-x snap-mandatory auto-cols-[min(80vw,22rem)] grid-flow-col gap-6 overflow-x-auto pb-2 max-md:px-4 md:auto-cols-auto md:grid-flow-row md:grid-cols-3"
 			>
 				{posts?.map((post: any) => (
 					<PostPreview

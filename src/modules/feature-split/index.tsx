@@ -48,7 +48,7 @@ export default function ({
 					className={cn(
 						'relative min-h-72 md:min-h-[38rem]',
 						imageOnLeft ? 'md:order-first' : 'md:order-last',
-						contain && 'grid place-items-center px-6 py-12 md:p-12',
+						contain && 'grid place-items-center px-6 pb-14 max-md:order-last md:p-12',
 					)}
 				>
 					{image?.asset &&
@@ -115,7 +115,7 @@ export default function ({
 										{i + 1}
 									</span>
 									<p className="h4">{step.title}</p>
-									{step.text && <p className="text-sm leading-relaxed opacity-85">{step.text}</p>}
+									{step.text && <p className="text-sm leading-relaxed">{step.text}</p>}
 								</li>
 							))}
 						</ol>

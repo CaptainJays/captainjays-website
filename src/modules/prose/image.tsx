@@ -14,7 +14,7 @@ export default function ({
 			/>
 
 			{figcaption && (
-				<figcaption className="text-foreground/50 italic max-md:px-4">
+				<figcaption className="text-foreground/75 italic max-md:px-4">
 					<PortableText value={figcaption} />
 				</figcaption>
 			)}

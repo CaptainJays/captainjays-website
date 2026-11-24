@@ -15,7 +15,7 @@
 	--color-red: #e4002b;
 	--color-cream: #fff6e5;
 	--color-seafoam: #7fc8c2;
-	--color-seafoam-deep: #2f7d77;
+	--color-seafoam-deep: #1d5f59;
 	--color-charcoal: #1b1b1b;
 	--color-mist: #eef4f9;
 
@@ -83,6 +83,15 @@
 		@apply accent-primary caret-primary;
 	}
 
+	/* server default = measured header size, so nothing shifts when JS measures it */
+	:root {
+		--header-height: 4.75rem;
+
+		@media (width >= 48rem) {
+			--header-height: 5.25rem;
+		}
+	}
+
 	::selection {
 		background-color: var(--color-gold);
 		color: var(--color-navy);
@@ -91,6 +100,11 @@
 	:where(.on-dark) {
 		--color-focus: var(--color-gold);
 		color-scheme: dark;
+	}
+
+	html,
+	body {
+		overflow-x: clip;
 	}
 
 	body:has(#header-open:checked) {
@@ -141,7 +155,8 @@
 	}
 
 	a {
-		color: revert;
+		color: inherit;
+		text-underline-offset: 0.2em;
 	}
 
 	cite {
@@ -530,4 +545,9 @@
 	:where(details:not(:open))>& {
 		@apply -translate-y-4 opacity-0;
 	}
+}
+
+/* map tiles: quiet the basemap so brand pins lead */
+.cj-tiles {
+	filter: saturate(0.55) contrast(0.95) brightness(1.03);
 }

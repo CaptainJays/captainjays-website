@@ -21,7 +21,7 @@ export default function ({ query }: { query: string }) {
 									{result.title}
 								</span>
 
-								<span className="text-foreground/50">
+								<span className="text-foreground/75">
 									{result._type == 'blog.post' ? 'Blog' : 'Page'}
 								</span>
 							</a>

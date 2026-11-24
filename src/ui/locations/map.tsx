@@ -38,14 +38,12 @@ export default function LocationsMap({
 			scrollWheelZoom: false,
 			zoomControl: true,
 		}).setView([42.39, -83.1], 10)
-		L.tileLayer(
-			'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-			{
-				attribution:
-					'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-				maxZoom: 19,
-			},
-		).addTo(map.current)
+		L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+			attribution:
+				'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+			maxZoom: 19,
+			className: 'cj-tiles',
+		}).addTo(map.current)
 		return () => {
 			map.current?.remove()
 			map.current = null
@@ -66,6 +64,8 @@ export default function LocationsMap({
 				icon: pin(false),
 				title: l.title,
 				alt: l.title,
+				// the store list beside the map is the keyboard/screen-reader equivalent
+				keyboard: false,
 			})
 				.bindPopup(
 					`<strong>${escape(l.title)}</strong><br>${escape(l.address)}, ${escape(l.city)}<br><a href="/locations/${escape(l.slug)}">Store details</a>`,
@@ -76,7 +76,11 @@ export default function LocationsMap({
 			points.push([l.geo.lat, l.geo.lng])
 		}
 		if (origin) points.push([origin.lat, origin.lng])
-		if (points.length) m.fitBounds(L.latLngBounds(points), { padding: [40, 40], maxZoom: 13 })
+		// frame Metro Detroit by default; outliers (Grand Rapids) stay as pins off to the west
+		const detroit = L.latLng(42.4, -83.1)
+		const near = origin ? points : points.filter((p) => detroit.distanceTo(p) < 60_000)
+		const frame = near.length ? near : points
+		if (frame.length) m.fitBounds(L.latLngBounds(frame), { padding: [40, 40], maxZoom: 13 })
 	}, [locations, origin, onSelect])
 
 	useEffect(() => {

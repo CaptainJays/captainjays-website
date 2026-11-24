@@ -170,6 +170,7 @@ export default function Finder({
 								distance={distance}
 								fallbackOrderUrl={fallbackOrderUrl}
 								active={active === l._id}
+								headingLevel={variant === 'full' ? 'h2' : 'h3'}
 								className="h-full"
 							/>
 						</li>

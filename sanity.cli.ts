@@ -2,11 +2,12 @@
  * This configuration file lets you run `$ sanity [command]` in this folder
  * Go to https://www.sanity.io/docs/cli to learn more.
  **/
-import { loadEnvConfig } from '@next/env'
+import nextEnv from '@next/env'
 import { defineCliConfig } from 'sanity/cli'
 
+const { loadEnvConfig } = nextEnv
 const dev = process.env.NODE_ENV !== 'production'
-loadEnvConfig(__dirname, dev, { info: () => null, error: console.error })
+loadEnvConfig(process.cwd(), dev, { info: () => null, error: console.error })
 
 export default defineCliConfig({
 	api: {

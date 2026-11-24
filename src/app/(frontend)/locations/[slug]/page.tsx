@@ -137,7 +137,7 @@ async function Cached({ slug, ...options }: { slug: string } & DynamicFetchOptio
 			<header className={cn(fresh ? 'bg-cream text-navy' : 'bg-blue on-dark text-white')}>
 				<div className="section grid gap-10 pt-10 pb-12 md:pt-14 lg:grid-cols-[1fr_minmax(0,26rem)] lg:items-end">
 					<div className="space-y-5">
-						<nav aria-label="Breadcrumb" className="text-sm font-semibold opacity-80">
+						<nav aria-label="Breadcrumb" className="text-sm font-semibold">
 							<Link href="/" className="hover:underline">Home</Link> /{' '}
 							<Link href="/locations" className="hover:underline">Locations</Link> /{' '}
 							<span aria-current="page">{l.city}</span>
@@ -154,7 +154,7 @@ async function Cached({ slug, ...options }: { slug: string } & DynamicFetchOptio
 						</div>
 						<h1 className="h0">
 							{l.title}
-							<span className="block text-[0.5em] leading-tight opacity-85">
+							<span className="block text-[0.5em] leading-tight">
 								Captain Jay’s {l.city}
 							</span>
 						</h1>

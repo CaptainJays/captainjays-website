@@ -17,7 +17,7 @@ export default function ({ form }: { form: Form }) {
 			<label>
 				<span>
 					Email{' '}
-					<small aria-hidden="true" className="text-foreground/50 ml-[.5ch]">
+					<small aria-hidden="true" className="text-foreground/75 ml-[.5ch]">
 						Required
 					</small>
 				</span>

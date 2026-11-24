@@ -59,7 +59,7 @@ export default function ({
 						<div className="flex grow flex-col items-start gap-3 p-7 md:p-9">
 							<h3 className="h2">{card.heading}</h3>
 							{card.text && (
-								<p className="max-w-[44ch] text-base leading-relaxed opacity-90 md:text-lg">{card.text}</p>
+								<p className="max-w-[44ch] text-base leading-relaxed md:text-lg">{card.text}</p>
 							)}
 							{card.cta?.link && (
 								<SanityLink

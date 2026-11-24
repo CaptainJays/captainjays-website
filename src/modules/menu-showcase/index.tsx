@@ -6,6 +6,7 @@ import { getSite } from '@/sanity/lib/queries'
 import type { Cta } from '@/sanity/types'
 import CTAList from '@/ui/cta-list'
 import MenuCard, { type MenuItemCard } from '@/ui/menu-card'
+import ScrollRowButtons from '@/ui/scroll-row-buttons'
 
 const TONES = {
 	blue: 'bg-blue text-white on-dark',
@@ -46,14 +47,17 @@ export default async function ({
 				<header className="flex flex-wrap items-end justify-between gap-6">
 					<div className="space-y-3">
 						{heading && <h2 className="h1">{heading}</h2>}
-						{text && <p className="lede opacity-90">{text}</p>}
+						{text && <p className="lede">{text}</p>}
 					</div>
-					<CTAList ctas={ctas} className="gap-3" />
+					<div className="flex flex-wrap items-center gap-3">
+						<CTAList ctas={ctas} className="gap-3" />
+						<ScrollRowButtons target={`menu-showcase-${_key}`} label="Scroll best sellers" className="max-md:hidden" />
+					</div>
 				</header>
 
 				<ul
-					className="carousel carousel-scroll-buttons max-md:full-bleed gap-4 pb-2 max-md:px-4 md:gap-5 md:[grid-auto-columns:calc((100%-3*1.25rem)/4)]"
-					data-anchor-name={`--menu-showcase-${_key}`}
+					id={`menu-showcase-${_key}`}
+					className="carousel no-scrollbar max-md:full-bleed gap-4 pb-2 max-md:px-4 md:gap-5 md:[grid-auto-columns:calc((100%-3*1.25rem)/4)]"
 				>
 					{list.map((item) => (
 						<li key={item._id} className="snap-start">
