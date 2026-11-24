@@ -14,7 +14,6 @@ import {
 	projectUsersWidget,
 } from '@sanity/dashboard'
 import { visionTool } from '@sanity/vision'
-import { vercelWidget } from 'sanity-plugin-dashboard-widget-vercel'
 import { media } from 'sanity-plugin-media'
 import { ROUTES } from './src/lib/env'
 import PortableTextEditorPlugins from './src/sanity/components/portable-text-plugins'
@@ -25,7 +24,7 @@ import { schema } from './src/sanity/schemaTypes'
 import structure from './src/sanity/structure'
 
 export default defineConfig({
-	title: 'SanityPress',
+	title: "Captain Jay's",
 	basePath: `/${ROUTES.studio}`,
 	projectId,
 	dataset,
@@ -38,7 +37,7 @@ export default defineConfig({
 		dashboardTool({
 			name: 'info',
 			title: 'Info',
-			widgets: [projectInfoWidget(), projectUsersWidget(), vercelWidget()],
+			widgets: [projectInfoWidget(), projectUsersWidget()],
 		}),
 		// Vision is for querying with GROQ from inside the Studio
 		// https://www.sanity.io/docs/the-vision-plugin

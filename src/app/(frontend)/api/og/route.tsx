@@ -1,7 +1,8 @@
 import { groq } from 'next-sanity'
 import { ImageResponse } from 'next/og'
+import { getDefaultPage } from '@/content/pages'
+import { BRAND } from '@/content/site'
 import { ROUTES } from '@/lib/env'
-import { cn } from '@/lib/utils'
 import {
 	getDynamicFetchOptions,
 	sanityFetch,
@@ -37,41 +38,50 @@ export async function GET(request: Request) {
 		getSite({ perspective, stega: false }),
 	])
 
-	const [h1 = '', h2 = ''] =
-		(page?.title || site?.title)?.split(/(?:\s*[|-—]\s*)/) ?? []
-	const text = [...new Set([...h1, ...h2, ...hostname])].join('')
+	const override = searchParams.get('title')
+	const rawTitle =
+		override || page?.title || getDefaultPage(slug)?.metadata.title || site?.title || BRAND.name
+	const [h1 = '', h2 = ''] = rawTitle.split(/\s+[|–—-]\s+/)
+	const subtitle = h2 || BRAND.tagline
+	const text = [...new Set([...h1, ...subtitle, ...hostname, ...BRAND.tagline, ..."CAPTAIN JAY'S FISH & CHICKEN ORDER NOW CJ"])].join('')
 
 	return new ImageResponse(
 		<div
-			tw={cn(
-				'flex h-full w-full flex-col justify-between px-24 py-16',
-				invert
-					? 'bg-neutral-900 text-neutral-100'
-					: 'bg-neutral-100 text-neutral-900',
-			)}
+			tw="flex h-full w-full flex-col justify-between px-20 py-16"
+			style={{
+				background: invert ? '#0a0c3f' : '#1e22aa',
+				backgroundImage: 'radial-gradient(circle at 85% 40%, #4a4fe0 0%, transparent 55%)',
+				color: '#fff',
+			}}
 		>
-			<hgroup tw="flex flex-col">
-				<h1 tw="text-7xl leading-[1.1] font-bold">{h1}</h1>
-				{h2 && <h2 tw="text-4xl font-bold">{h2}</h2>}
-			</hgroup>
-			<p tw="text-4xl">{hostname}</p>
+			<div tw="flex items-center">
+				<div tw="flex h-16 w-16 items-center justify-center rounded-full" style={{ background: '#ffc72c', color: '#0a0c3f', fontSize: 30, fontFamily: 'Anton' }}>
+					CJ
+				</div>
+				<div tw="ml-5 flex flex-col">
+					<span style={{ fontFamily: 'Anton', fontSize: 40, letterSpacing: 1 }}>CAPTAIN JAY&apos;S</span>
+					<span style={{ fontSize: 20, letterSpacing: 6, color: '#ffc72c' }}>FISH &amp; CHICKEN</span>
+				</div>
+			</div>
+			<div tw="flex flex-col">
+				<h1 style={{ fontFamily: 'Anton', fontSize: h1.length > 40 ? 76 : 96, lineHeight: 0.95, textTransform: 'uppercase', margin: 0 }}>
+					{h1}
+				</h1>
+				<p style={{ fontSize: 36, color: '#ffc72c', marginTop: 24 }}>{subtitle}</p>
+			</div>
+			<div tw="flex items-center justify-between" style={{ fontSize: 28 }}>
+				<span>{hostname}</span>
+				<span tw="rounded-full px-8 py-3" style={{ background: '#e4252b', fontWeight: 700 }}>
+					ORDER NOW
+				</span>
+			</div>
 		</div>,
 		{
 			width: 1200,
 			height: 630,
 			fonts: [
-				{
-					name: 'Geist',
-					data: await loadGoogleFont('Geist:wght@400', text),
-					weight: 400,
-					style: 'normal',
-				},
-				{
-					name: 'Geist',
-					data: await loadGoogleFont('Geist:wght@700', text),
-					weight: 700,
-					style: 'normal',
-				},
+				{ name: 'Anton', data: await loadGoogleFont('Anton', text), weight: 400, style: 'normal' },
+				{ name: 'DM Sans', data: await loadGoogleFont('DM+Sans:wght@700', text), weight: 700, style: 'normal' },
 			],
 		},
 	)

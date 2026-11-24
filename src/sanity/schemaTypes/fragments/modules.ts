@@ -5,6 +5,15 @@ export default ({ of = [] }: { of?: Array<{ type: string }> } = {}) =>
 		name: 'modules',
 		type: 'array',
 		of: [
+			{ type: 'hero.brand' },
+			{ type: 'marquee' },
+			{ type: 'menu-showcase' },
+			{ type: 'deals-grid' },
+			{ type: 'reviews-wall' },
+			{ type: 'location-finder' },
+			{ type: 'promo-banner' },
+			{ type: 'feature-grid' },
+			{ type: 'embed-section' },
 			{ type: 'accordion-list' },
 			{ type: 'blog-index' },
 			{ type: 'blog-post-list' },
@@ -37,6 +46,21 @@ export default ({ of = [] }: { of?: Array<{ type: string }> } = {}) =>
 					{ name: 'list' },
 				],
 				groups: [
+					{
+						name: 'captain-jays',
+						title: "Captain Jay's",
+						of: [
+							'hero.brand',
+							'marquee',
+							'menu-showcase',
+							'deals-grid',
+							'reviews-wall',
+							'location-finder',
+							'promo-banner',
+							'feature-grid',
+							'embed-section',
+						],
+					},
 					{
 						name: 'content',
 						of: [

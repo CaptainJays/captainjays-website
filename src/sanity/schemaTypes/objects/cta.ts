@@ -16,10 +16,13 @@ export default defineType({
 			type: 'string',
 			options: {
 				list: [
-					'action',
-					{ title: 'Action (outline)', value: 'action-outline' },
-					'ghost',
-					'link',
+					{ title: 'Blue button', value: 'action' },
+					{ title: 'Gold button', value: 'action-gold' },
+					{ title: 'Red button', value: 'action-red' },
+					{ title: 'Navy button', value: 'action-navy' },
+					{ title: 'Outline button', value: 'action-outline' },
+					{ title: 'Ghost', value: 'ghost' },
+					{ title: 'Text link', value: 'link' },
 				],
 			},
 		}),

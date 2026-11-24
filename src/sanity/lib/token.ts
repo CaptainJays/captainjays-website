@@ -1,7 +1,7 @@
 import 'server-only'
 
-export const token = process.env.SANITY_API_READ_TOKEN
+export const token = process.env.SANITY_API_READ_TOKEN || undefined
 
 if (!token) {
-	throw new Error('Missing SANITY_API_READ_TOKEN environment variable')
+	console.warn('[sanity] SANITY_API_READ_TOKEN is not set: drafts and Visual Editing are off, built-in content is used where Sanity is empty.')
 }

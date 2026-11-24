@@ -1,22 +1,49 @@
 import { groq } from 'next-sanity'
+import { DEFAULT_PAGES } from '@/content/pages'
+import { BRAND } from '@/content/site'
 import { ROUTES } from '@/lib/env'
+import { addressLine, getLocations, locationPath } from '@/lib/locations'
 import { client } from '@/sanity/lib/client'
 import type { AGENT_DIRECTIONS_QUERY_RESULT } from '@/sanity/types'
 
 export async function getAgentDirections() {
 	const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL ?? '').replace(/\/$/, '')
 
-	const { site, home, pages, posts } = await client.fetch<AGENT_DIRECTIONS_QUERY_RESULT>(
-		AGENT_DIRECTIONS_QUERY,
-		{ blogDir: ROUTES.blog },
-	)
+	const empty = { site: null, home: null, pages: [], posts: [] } as unknown as AGENT_DIRECTIONS_QUERY_RESULT
+	const { site, home, pages, posts } = await client
+		.fetch<AGENT_DIRECTIONS_QUERY_RESULT>(AGENT_DIRECTIONS_QUERY, { blogDir: ROUTES.blog })
+		.catch(() => empty)
+	const locations = await getLocations()
 
-	const title = site?.title || (baseUrl && new URL(baseUrl).hostname) || 'Site'
+	const title = site?.title || BRAND.name
 	const mdUrl = (slug: string) => `${baseUrl}/${slug}.md`
 
 	const lines = [
 		`# ${title}`,
-		...(home?.description ? ['', `> ${home.description}`] : []),
+		'',
+		`> ${home?.description || BRAND.description}`,
+		'',
+		'## Key facts',
+		'',
+		`- Founded: ${BRAND.foundingYear}, Detroit, Michigan`,
+		`- What we are: a fish & chicken market and kitchen. Buy fresh fish, seafood and chicken raw, or have it seasoned and fried to order ("${BRAND.tagline}").`,
+		"- Known for: World's Famous Lemon Pepper Chicken, fried whiting, perch and catfish, wings, jumbo shrimp, zesty fries, mac & cheese, okra.",
+		`- Stores: ${locations.length} in Metro Detroit and Grand Rapids, MI`,
+		`- Order online: ${baseUrl}/order (choose a store, then order from that store's online menu)`,
+		`- Phone: ${BRAND.phone} · Email: ${BRAND.email}`,
+		'',
+		'## Main pages',
+		'',
+		...Object.entries(DEFAULT_PAGES).map(
+			([slug, p]) => `- [${p.title}](${baseUrl}/${slug === 'index' ? '' : slug}): ${p.metadata.description}`,
+		),
+		'',
+		'## Locations',
+		'',
+		...locations.map(
+			(l) =>
+				`- [${l.name}${l.storeNumber ? ` (#${l.storeNumber})` : ''}](${baseUrl}${locationPath(l)})${addressLine(l) ? `: ${addressLine(l)}` : l.city ? `: ${l.city}, MI` : ''}${l.phone ? ` · ${l.phone}` : ''}`,
+		),
 		'',
 		'Markdown versions of the pages below are available by appending `.md` to their URL, or via content negotiation with an `Accept: text/markdown` header.',
 		...(pages.length

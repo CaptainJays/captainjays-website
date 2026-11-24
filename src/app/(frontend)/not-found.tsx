@@ -3,6 +3,7 @@ import { groq } from 'next-sanity'
 import { draftMode } from 'next/headers'
 import { Suspense } from 'react'
 import { dev } from '@/lib/env'
+import { NOT_FOUND_PAGE } from '@/content/pages'
 import ModulesResolver from '@/modules'
 import {
 	getDynamicFetchOptions,
@@ -36,7 +37,7 @@ async function DynamicNotFound() {
 
 async function CachedNotFound({ perspective, stega }: DynamicFetchOptions) {
 	'use cache'
-	const page = await getPage({ perspective, stega })
+	const page = (await getPage({ perspective, stega })) ?? (NOT_FOUND_PAGE as unknown as NOT_FOUND_QUERY_RESULT)
 	return <ModulesResolver page={page} perspective={perspective} stega={stega} />
 }
 
@@ -45,7 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
 	const page = await getPageMetadata({ perspective })
 
 	return {
-		title: page?.metadata?.title,
+		title: page?.metadata?.title || 'Page not found',
 		description: page?.metadata?.description,
 		openGraph: {
 			type: 'website',

@@ -1,12 +1,15 @@
 import { groq } from 'next-sanity'
 import { BREADCRUMBS_QUERY } from '@/modules/breadcrumbs/query'
 import { CARD_LIST_QUERY } from '@/modules/card-list/query'
+import { DEALS_GRID_QUERY } from '@/modules/deals-grid/query'
 import { FORM_MODULE_QUERY } from '@/modules/form-module/query'
 import { IMAGE_GALLERY_QUERY } from '@/modules/image-gallery/query'
 import { LOGO_LIST_QUERY } from '@/modules/logo-list/query'
+import { MENU_SHOWCASE_QUERY } from '@/modules/menu-showcase/query'
 import { PERSON_LIST_QUERY } from '@/modules/person-list/query'
 import { PROSE_QUERY } from '@/modules/prose/query'
 import { QUOTE_LIST_QUERY } from '@/modules/quote-list/query'
+import { REVIEWS_WALL_QUERY } from '@/modules/reviews-wall/query'
 import { TABBED_CONTENT_QUERY } from '@/modules/tabbed-content/query'
 import type { SITE_QUERY_RESULT } from '@/sanity/types'
 import { LINK_QUERY } from './fragments'
@@ -128,12 +131,20 @@ export const MODULES_QUERY = groq`
 	${PROSE_QUERY},
 	${QUOTE_LIST_QUERY},
 	${TABBED_CONTENT_QUERY},
+	${MENU_SHOWCASE_QUERY},
+	${DEALS_GRID_QUERY},
+	${REVIEWS_WALL_QUERY},
 `
 
 /* queries */
 
 export async function getSite({ perspective, stega }: DynamicFetchOptions) {
 	'use cache'
-	const { data } = await sanityFetch({ query: SITE_QUERY, perspective, stega })
-	return data as SITE_QUERY_RESULT
+	try {
+		const { data } = await sanityFetch({ query: SITE_QUERY, perspective, stega })
+		return data as SITE_QUERY_RESULT
+	} catch (e) {
+		console.warn('[site] Sanity unavailable, using built-in defaults', (e as Error)?.message)
+		return null
+	}
 }
