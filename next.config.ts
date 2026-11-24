@@ -5,6 +5,9 @@ import { ROUTES } from './src/lib/env'
 import { client } from './src/sanity/lib/client'
 
 const nextConfig: NextConfig = {
+	// Self-contained server build for Docker / Coolify (see Dockerfile)
+	output: 'standalone',
+
 	reactCompiler: true,
 
 	cacheComponents: true,

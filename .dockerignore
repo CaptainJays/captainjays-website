@@ -1,0 +1,20 @@
+# Keep the Docker build context small and free of secrets
+.git
+.github
+.idea
+.vscode
+.agents
+node_modules
+.next
+out
+build
+coverage
+*.log
+.DS_Store
+.env*
+!.env.example
+Dockerfile
+docker-compose.yml
+.dockerignore
+*.pdf
+demo.tar.gz
