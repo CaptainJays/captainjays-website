@@ -21,12 +21,12 @@ export function OpenStatus({ hours, className }: { hours?: HoursRow[] | null; cl
 		<span
 			className={cn(
 				'inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-bold',
-				status.open ? 'bg-[#e3f4ea] text-[#145c33]' : 'bg-white/90 text-navy',
+				status.open ? 'bg-open-bg text-open' : 'bg-white/90 text-navy',
 				className,
 			)}
 		>
 			<span
-				className={cn('size-2 rounded-full', status.open ? 'bg-[#1f8a4c]' : 'bg-navy/40')}
+				className={cn('size-2 rounded-full', status.open ? 'bg-open-dot' : 'bg-navy/40')}
 				aria-hidden
 			/>
 			{status.label}

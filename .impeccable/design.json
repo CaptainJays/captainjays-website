@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-24T20:24:46.530Z",
+  "title": "Design System: Captain Jay's Fish & Chicken",
+  "extensions": {
+    "colorMeta": {
+      "honolulu-blue": {
+        "role": "primary",
+        "displayName": "Honolulu Blue",
+        "canonical": "oklch(54.4% 0.132 243)",
+        "tonalRamp": [
+          "#000c1a",
+          "#002640",
+          "#00446b",
+          "#00639a",
+          "#3087c4",
+          "#69acdf",
+          "#9dd1fb",
+          "#e0f1ff"
+        ]
+      },
+      "honolulu-blue-deep": {
+        "role": "primary",
+        "displayName": "Honolulu Blue Deep",
+        "canonical": "oklch(44.9% 0.109 243)",
+        "tonalRamp": [
+          "#000c1a",
+          "#002640",
+          "#0c4467",
+          "#206390",
+          "#4487b8",
+          "#76abd5",
+          "#a6d0f3",
+          "#e0f1ff"
+        ]
+      },
+      "deep-navy": {
+        "role": "primary",
+        "displayName": "Deep Navy",
+        "canonical": "oklch(26.4% 0.068 255)",
+        "tonalRamp": [
+          "#040b18",
+          "#162538",
+          "#2d415b",
+          "#465f80",
+          "#6782a6",
+          "#8fa7c5",
+          "#b9cce6",
+          "#e4f0ff"
+        ]
+      },
+      "navy-ink": {
+        "role": "primary",
+        "displayName": "Navy Ink",
+        "canonical": "oklch(21.8% 0.055 256)",
+        "tonalRamp": [
+          "#050b16",
+          "#192534",
+          "#314156",
+          "#4b5f7a",
+          "#6c829f",
+          "#94a6bf",
+          "#bdcce1",
+          "#e4f0ff"
+        ]
+      },
+      "logo-gold": {
+        "role": "secondary",
+        "displayName": "Logo Gold",
+        "canonical": "oklch(85.7% 0.172 89)",
+        "tonalRamp": [
+          "#100a00",
+          "#2e2200",
+          "#4f3d00",
+          "#735a00",
+          "#9d7c00",
+          "#c5a02f",
+          "#e5c879",
+          "#ffedbf"
+        ]
+      },
+      "logo-gold-deep": {
+        "role": "secondary",
+        "displayName": "Logo Gold Deep",
+        "canonical": "oklch(79.1% 0.162 86)",
+        "tonalRamp": [
+          "#110a00",
+          "#2f2200",
+          "#513c00",
+          "#765900",
+          "#a07a00",
+          "#c79f3b",
+          "#e6c77e",
+          "#ffedc5"
+        ]
+      },
+      "hot-red": {
+        "role": "tertiary",
+        "displayName": "Hot Red",
+        "canonical": "oklch(57.9% 0.234 23)",
+        "tonalRamp": [
+          "#1f0001",
+          "#4b0007",
+          "#7c0012",
+          "#b1001f",
+          "#e62c39",
+          "#ff716d",
+          "#ffb4af",
+          "#ffe8e6"
+        ]
+      },
+      "market-cream": {
+        "role": "tertiary",
+        "displayName": "Market Cream",
+        "canonical": "oklch(97.6% 0.024 83)",
+        "tonalRamp": [
+          "#0f0a04",
+          "#2a2316",
+          "#473f2d",
+          "#685c46",
+          "#8b7f67",
+          "#aea38f",
+          "#d2cab9",
+          "#f4eee1"
+        ]
+      },
+      "seafoam": {
+        "role": "tertiary",
+        "displayName": "Seafoam",
+        "canonical": "oklch(78.3% 0.074 189)",
+        "tonalRamp": [
+          "#000f0d",
+          "#012b28",
+          "#134946",
+          "#286a65",
+          "#4b8e89",
+          "#7bb0ac",
+          "#aad4d0",
+          "#d6f6f3"
+        ]
+      },
+      "seafoam-deep": {
+        "role": "tertiary",
+        "displayName": "Seafoam Deep",
+        "canonical": "oklch(44.3% 0.066 186)",
+        "tonalRamp": [
+          "#000f0d",
+          "#072a27",
+          "#1b4844",
+          "#316963",
+          "#538c86",
+          "#81afa9",
+          "#aed3ce",
+          "#d9f5f2"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "oklch(96.4% 0.009 242)",
+        "tonalRamp": [
+          "#050c12",
+          "#1a262f",
+          "#32424f",
+          "#4c6071",
+          "#6d8395",
+          "#95a7b7",
+          "#becdd9",
+          "#e5f0fa"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero slide headlines and menu/location page H1s only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The one heading that opens each band."
+      },
+      "headline-sm": {
+        "displayName": "Headline Small",
+        "purpose": "Promo card titles, footer strip heading, mobile menu links."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and post titles, order dock tagline, footer slogan. Smallest Bebas size."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Step titles and any heading below Title (Inter Bold)."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "One-sentence band intro under a Headline; max 46ch; 1.125rem below 768px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs and addresses."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Card descriptions, navy at 75%."
+      },
+      "label-button": {
+        "displayName": "Button Label",
+        "purpose": "All pill buttons, uppercase."
+      },
+      "label-nav": {
+        "displayName": "Nav Label",
+        "purpose": "Header nav items, uppercase."
+      },
+      "label-badge": {
+        "displayName": "Badge Label",
+        "purpose": "Menu badges and market chips, uppercase."
+      },
+      "label-technical": {
+        "displayName": "Technical Label",
+        "purpose": "Footer column labels and mobile menu group labels, uppercase."
+      },
+      "ticker": {
+        "displayName": "Ticker",
+        "purpose": "Marquee band text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "header-float",
+        "value": "0 10px 30px -12px rgb(7 26 51 / 0.35)",
+        "purpose": "Floating pill header (plus 1px navy-at-5% ring)."
+      },
+      {
+        "name": "dropdown",
+        "value": "0 18px 40px -16px rgb(7 26 51 / 0.45)",
+        "purpose": "Desktop nav dropdown panel."
+      },
+      {
+        "name": "card-on-band",
+        "value": "0 18px 40px -24px rgb(7 26 51 / 0.55)",
+        "purpose": "Menu cards on the blue best-sellers band."
+      },
+      {
+        "name": "gold-lift",
+        "value": "0 1px 0 rgb(0 0 0 / 0.08), 0 6px 18px -8px rgb(11 37 69 / 0.45)",
+        "purpose": "Built into every gold primary button."
+      },
+      {
+        "name": "framed-image",
+        "value": "0 30px 60px -30px rgb(0 0 0 / 0.6)",
+        "purpose": "Contained product image (app screenshot) in a split band."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only easing: every state change and entrance."
+      },
+      {
+        "name": "duration-default",
+        "value": "250ms",
+        "purpose": "Default transition duration for hover, focus, toggles."
+      },
+      {
+        "name": "slide-crossfade",
+        "value": "900ms",
+        "purpose": "Hero slide opacity crossfade."
+      },
+      {
+        "name": "slide-text-rise",
+        "value": "opacity 700ms + translate 900ms from 1.25rem; stagger 120 / 220 / 320ms",
+        "purpose": "Hero headline, lede and actions entering."
+      },
+      {
+        "name": "slide-settle",
+        "value": "scale 1.06 to 1 over 7s",
+        "purpose": "Hero photo slow settle."
+      },
+      {
+        "name": "hero-progress",
+        "value": "linear over the slide interval (6s default)",
+        "purpose": "Segment fill; pauses on hover, focus or the pause button."
+      },
+      {
+        "name": "ticker-marquee",
+        "value": "38s linear infinite",
+        "purpose": "Ticker loop; pauses on hover."
+      },
+      {
+        "name": "image-hover-zoom",
+        "value": "scale 1.05 over 700ms (1.04 on promo cards)",
+        "purpose": "Photo zoom inside cards on hover."
+      },
+      {
+        "name": "press",
+        "value": "scale 0.97",
+        "purpose": "Button active state."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations 0s; carousel autoplay and marquee stop",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Gold pill with navy text. Every primary order action: Order Now, Order Pickup, Order Here.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Order now</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 3rem; padding: 0.7em 1.6em; border-radius: 999px; font-family: var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif); font-weight: 800; font-size: 0.875rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 250ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), color 250ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), scale 250ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); border: 0; background: var(--color-gold, #fcc917); color: var(--color-navy, #0b2545); box-shadow: 0 1px 0 rgb(0 0 0 / 0.08), 0 6px 18px -8px rgb(11 37 69 / 0.45); } .ds-btn-primary:hover { background: var(--color-gold-deep, #e8b200); } .ds-btn-primary:active { scale: 0.97; } .ds-btn-primary:focus-visible { outline: 3px solid var(--color-blue, #0076b6); outline-offset: 3px; }"
+    },
+    {
+      "name": "Navy Button",
+      "kind": "button",
+      "refersTo": "button-navy",
+      "description": "Navy pill used where the ground is gold or cream (footer strip, shop card, Fresh Market band).",
+      "html": "<a class=\"ds-btn-navy\" href=\"#\">Fresh Market menu</a>",
+      "css": ".ds-btn-navy { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 3rem; padding: 0.7em 1.6em; border-radius: 999px; font-family: var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif); font-weight: 800; font-size: 0.875rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 250ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), color 250ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), scale 250ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); border: 0; background: var(--color-navy, #0b2545); color: #fff; } .ds-btn-navy:hover { background: var(--color-navy-ink, #071a33); } .ds-btn-navy:active { scale: 0.97; } .ds-btn-navy:focus-visible { outline: 3px solid var(--color-blue, #0076b6); outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action beside a gold primary; 2px border in the current text color.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Menu</a>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 3rem; padding: 0.7em 1.6em; border-radius: 999px; font-family: var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif); font-weight: 800; font-size: 0.875rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 250ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), color 250ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), scale 250ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); background: transparent; color: var(--color-navy, #0b2545); border: 2px solid currentColor; } .ds-btn-outline:hover { background: rgb(11 37 69 / 0.1); } .ds-btn-outline:active { scale: 0.97; } .ds-btn-outline:focus-visible { outline: 3px solid var(--color-blue, #0076b6); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Low-emphasis in-card action (Directions, Call) on a 5% current-color fill.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path d=\"M2 7.5 14 2 8.5 14 7 9z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/></svg>Directions</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 3rem; padding: 0.7em 1.6em; border-radius: 999px; font-family: var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif); font-weight: 800; font-size: 0.875rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 250ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), color 250ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), scale 250ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); min-height: 2.5rem; padding: 0.5rem 0.75rem; font-size: 0.75rem; border: 0; background: rgb(11 37 69 / 0.05); color: var(--color-navy, #0b2545); } .ds-btn-ghost:hover { background: rgb(11 37 69 / 0.1); } .ds-btn-ghost:active { scale: 0.97; } .ds-btn-ghost:focus-visible { outline: 3px solid var(--color-blue, #0076b6); outline-offset: 3px; }"
+    },
+    {
+      "name": "Pill Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Search and email fields: 48px white pill, 2px navy-at-20% border, blue ring on focus.",
+      "html": "<input class=\"ds-input\" type=\"search\" placeholder=\"City, ZIP or street\" aria-label=\"Search stores\">",
+      "css": ".ds-input { min-height: 3rem; width: 18rem; padding: 0.6em 1.1em; border-radius: 999px; background: #fff; color: var(--color-navy, #0b2545); border: 2px solid rgb(11 37 69 / 0.2); font: 400 1rem/1.5 var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif); transition: border-color 250ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow 250ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-input::placeholder { color: rgb(11 37 69 / 0.55); } .ds-input:hover { border-color: rgb(11 37 69 / 0.4); } .ds-input:focus, .ds-input:focus-visible { outline: none; border-color: var(--color-blue, #0076b6); box-shadow: 0 0 0 3px rgb(0 118 182 / 0.2); }"
+    },
+    {
+      "name": "Floating Pill Header",
+      "kind": "nav",
+      "refersTo": "header-pill",
+      "description": "CAVA-style white pill header: logo left, tracked caps nav centered, gold Order Now right.",
+      "html": "<nav class=\"ds-header\" aria-label=\"Main\"><span class=\"ds-header-logo\">Captain Jay’s</span><span class=\"ds-header-links\"><a href=\"#\">Menu</a><a href=\"#\">Locations</a><a href=\"#\">Rewards</a><a href=\"#\">Catering</a></span><a class=\"ds-header-cta\" href=\"#\">Order now</a></nav>",
+      "css": ".ds-header { display: flex; align-items: center; gap: 1rem; height: 4.25rem; padding: 0 0.5rem 0 1.5rem; border-radius: 999px; background: rgb(255 255 255 / 0.95); color: var(--color-navy, #0b2545); box-shadow: 0 10px 30px -12px rgb(7 26 51 / 0.35), 0 0 0 1px rgb(11 37 69 / 0.05); backdrop-filter: blur(12px); } .ds-header-logo { font: 400 1.6rem/1 var(--font-display, 'Bebas Neue', 'Arial Narrow', sans-serif); text-transform: uppercase; color: var(--color-blue, #0076b6); } .ds-header-links { display: flex; gap: 0.25rem; margin-inline: auto; } .ds-header-links a { padding: 0.5rem 0.875rem; border-radius: 999px; color: inherit; text-decoration: none; font: 800 0.8rem/1 var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif); letter-spacing: 0.06em; text-transform: uppercase; transition: background-color 250ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-header-links a:hover { background: rgb(11 37 69 / 0.06); } .ds-header-links a:focus-visible, .ds-header-cta:focus-visible { outline: 3px solid var(--color-blue, #0076b6); outline-offset: 3px; } .ds-header-cta { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 999px; background: var(--color-gold, #fcc917); color: var(--color-navy, #0b2545); text-decoration: none; font: 800 0.875rem/1 var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif); letter-spacing: 0.06em; text-transform: uppercase; box-shadow: 0 1px 0 rgb(0 0 0 / 0.08), 0 6px 18px -8px rgb(11 37 69 / 0.45); transition: background-color 250ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-header-cta:hover { background: var(--color-gold-deep, #e8b200); }"
+    },
+    {
+      "name": "Menu Card",
+      "kind": "card",
+      "refersTo": "menu-card",
+      "description": "White 16px card: Mist image well with a white-ground food shot, badge top-left, Bebas title, option chips, no price, whole card links to Order.",
+      "html": "<article class=\"ds-menu-card\"><div class=\"ds-menu-card-img\"><span class=\"ds-badge ds-badge-new\">New</span></div><div class=\"ds-menu-card-body\"><h3>Surf &amp; Turf Feast</h3><p>2 pieces of fish, 4 wings or 2 tenders, 5 large shrimp and large fries.</p><ul><li>3 pc</li><li>5 pc</li><li>10 pc</li></ul><div class=\"ds-menu-card-foot\"><span>Prices vary by location</span><a href=\"#\">Order</a></div></div></article>",
+      "css": ".ds-menu-card { width: 17rem; overflow: hidden; border-radius: 16px; background: #fff; color: var(--color-navy, #0b2545); box-shadow: 0 18px 40px -24px rgb(7 26 51 / 0.55); } .ds-menu-card-img { position: relative; aspect-ratio: 5 / 4; background: var(--color-mist, #eef4f9); } .ds-badge { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px; font: 800 0.7rem/1.2 var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif); letter-spacing: 0.1em; text-transform: uppercase; } .ds-badge-new { background: var(--color-red, #e4002b); color: #fff; } .ds-menu-card-body { display: flex; flex-direction: column; gap: 0.5rem; padding: 20px; } .ds-menu-card-body h3 { margin: 0; font: 400 2rem/0.92 var(--font-display, 'Bebas Neue', 'Arial Narrow', sans-serif); letter-spacing: 0.01em; text-transform: uppercase; } .ds-menu-card-body p { margin: 0; font: 400 0.875rem/1.625 var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif); color: rgb(11 37 69 / 0.75); } .ds-menu-card-body ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 4px 0 0; list-style: none; } .ds-menu-card-body li { padding: 2px 10px; border: 1px solid rgb(11 37 69 / 0.15); border-radius: 999px; font: 600 0.75rem/1.4 var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif); color: rgb(11 37 69 / 0.8); } .ds-menu-card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; font: 400 0.75rem/1 var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif); color: rgb(11 37 69 / 0.7); } .ds-menu-card-foot a { color: var(--color-blue-deep, #005a8c); font: 800 0.875rem/1 var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; } .ds-menu-card-foot a:hover { text-decoration: underline; } .ds-menu-card-foot a:focus-visible { outline: 3px solid var(--color-blue, #0076b6); outline-offset: 3px; }"
+    },
+    {
+      "name": "Store Chips",
+      "kind": "chip",
+      "refersTo": "chip-market",
+      "description": "Location format and EBT chips, plus the uppercase market chip used on the cream band.",
+      "html": "<ul class=\"ds-chips\"><li class=\"ds-chip ds-chip-format\">Fried</li><li class=\"ds-chip ds-chip-ebt\">EBT accepted</li><li class=\"ds-chip ds-chip-market\">Fresh Market</li></ul>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; } .ds-chip { padding: 4px 10px; border-radius: 999px; font: 700 0.75rem/1.3 var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif); } .ds-chip-format { background: rgb(0 118 182 / 0.1); color: var(--color-blue-deep, #005a8c); } .ds-chip-ebt { background: rgb(127 200 194 / 0.35); color: var(--color-seafoam-deep, #1d5f59); } .ds-chip-market { padding: 4px 12px; background: var(--color-seafoam-deep, #1d5f59); color: #fff; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Location Card",
+      "kind": "card",
+      "refersTo": "location-card",
+      "description": "Flat white card with a 2px navy-at-12% border that turns Honolulu Blue when its map pin is active.",
+      "html": "<article class=\"ds-loc\"><h3>6 Mile &amp; Grand River</h3><p>21427 Grand River, Detroit, MI 48219</p><div class=\"ds-loc-actions\"><a class=\"ds-loc-order\" href=\"#\">Order here</a><a class=\"ds-loc-link\" href=\"#\">Store details</a></div></article>",
+      "css": ".ds-loc { display: flex; flex-direction: column; gap: 0.75rem; width: 16rem; padding: 20px; border: 2px solid rgb(11 37 69 / 0.12); border-radius: 16px; background: #fff; color: var(--color-navy, #0b2545); transition: border-color 250ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-loc:hover, .ds-loc:focus-within { border-color: var(--color-blue, #0076b6); } .ds-loc h3 { margin: 0; font: 400 2rem/0.92 var(--font-display, 'Bebas Neue', 'Arial Narrow', sans-serif); letter-spacing: 0.01em; text-transform: uppercase; } .ds-loc p { margin: 0; font: 400 0.875rem/1.5 var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif); color: rgb(11 37 69 / 0.75); } .ds-loc-actions { display: flex; align-items: center; gap: 0.5rem; } .ds-loc-order { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1rem; border-radius: 999px; background: var(--color-gold, #fcc917); color: var(--color-navy, #0b2545); text-decoration: none; font: 800 0.75rem/1 var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif); letter-spacing: 0.06em; text-transform: uppercase; } .ds-loc-order:hover { background: var(--color-gold-deep, #e8b200); } .ds-loc-link { margin-left: auto; color: var(--color-blue, #0076b6); text-decoration: none; font: 800 0.75rem/1 var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif); letter-spacing: 0.06em; text-transform: uppercase; } .ds-loc-link:hover { text-decoration: underline; } .ds-loc a:focus-visible { outline: 3px solid var(--color-blue, #0076b6); outline-offset: 3px; }"
+    },
+    {
+      "name": "Hero Progress Segments",
+      "kind": "custom",
+      "refersTo": "hero-carousel",
+      "description": "Signature control: pill segments that fill per slide, with round glass prev/pause/next buttons. Pauses on hover and focus.",
+      "html": "<div class=\"ds-hero-ctl\"><div class=\"ds-segs\"><span class=\"ds-seg\"><i class=\"ds-done\"></i></span><span class=\"ds-seg\"><i class=\"ds-run\"></i></span><span class=\"ds-seg\"><i></i></span></div><button class=\"ds-ctl\" aria-label=\"Pause slideshow\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M5 3.5h2v9H5zM9 3.5h2v9H9z\" fill=\"currentColor\"/></svg></button></div>",
+      "css": ".ds-hero-ctl { display: flex; align-items: center; gap: 0.75rem; width: 24rem; padding: 1.5rem; background: var(--color-navy, #0b2545); color: #fff; } .ds-segs { display: flex; flex: 1; gap: 0.5rem; } .ds-seg { position: relative; flex: 1; height: 4px; overflow: hidden; border-radius: 999px; background: rgb(255 255 255 / 0.3); } .ds-seg i { position: absolute; inset: 0; border-radius: 999px; background: currentColor; transform: scaleX(0); transform-origin: left; } .ds-seg .ds-done { transform: scaleX(1); } .ds-seg .ds-run { animation: ds-fill 6s linear infinite; } .ds-hero-ctl:hover .ds-run { animation-play-state: paused; } @keyframes ds-fill { to { transform: scaleX(1); } } @media (prefers-reduced-motion: reduce) { .ds-seg .ds-run { animation: none; transform: scaleX(1); } } .ds-ctl { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 999px; color: inherit; background: rgb(255 255 255 / 0.14); backdrop-filter: blur(8px); cursor: pointer; transition: background-color 200ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-ctl:hover { background: rgb(255 255 255 / 0.28); } .ds-ctl:focus-visible { outline: 3px solid var(--color-gold, #fcc917); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Detroit Fry Counter",
+    "overview": "The site behaves like the counter at a busy Captain Jay's: loud color, big hand-painted-style caps, the food right in front of you, and somebody ready to take your order. Honolulu Blue and Deep Navy are the walls and the uniform; logo gold is the register light that says \"order here\"; the food, shot on white in the navy branded boats, is always the brightest thing in view. It borrows CAVA's structure on purpose: a floating white pill header over a full-bleed campaign, then a stack of full-width, color-blocked bands, each band owning exactly one job (order, best sellers, the Fresh Market, find a store, rewards, catering and shop, news).\n\nDensity is generous and confident, never cramped: one heading, one short lede, one or two pill actions and the content per band. Type does the shouting (Bebas Neue condensed caps at poster scale) so the rest of the interface can stay plain Inter. Two formats live under one name, and color tells them apart: blue and gold for the fried restaurant, cream and seafoam for the Fresh Market.\n\nBold, not childish. Real food photography only; no mascots, no cartoon illustration, no bouncy motion. Movement is fast-out, soft-landing (exponential ease-out), and all of it stops under reduced motion.",
+    "keyCharacteristics": [
+      "Full-width color-blocked bands, one job each, alternating blue / navy / cream / mist / gold.",
+      "Floating white pill header with the gold Order Now always at its right end.",
+      "Bebas Neue uppercase for every heading from hero down to card title; Inter for everything else.",
+      "Gold pill = order. Every primary action, everywhere.",
+      "White-ground studio food shots sitting on colored fields or white card tops.",
+      "Pills for everything tappable; 16px and 24px rounded containers for everything that holds content.",
+      "Navy-tinted, long, soft shadows only on things that float above a band."
+    ],
+    "rules": [
+      {
+        "name": "The Gold Means Order Rule",
+        "body": "Logo gold is the primary-action color: every Order, Order Pickup, Order Here and the header's Order Now is a gold pill with navy text. When the ground is itself gold (ticker, footer strip, shop card), the action on it switches to a navy pill; never gold on gold.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rationed Red Rule",
+        "body": "Hot Red appears only as a small pill badge (New, Spicy, a hero campaign badge). It is never a band, a button or text on white. The red tone on the ticker and promo cards exists for a single limited-time promotion, not as a standing section color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Formats Rule",
+        "body": "Cream and seafoam belong to the Fresh Market and say \"market\" wherever they appear (band, menu header, EBT and Fresh Market chips). The fried restaurant stays in blue, navy and gold. Don't spend cream or seafoam on fried-menu content.",
+        "section": "colors"
+      },
+      {
+        "name": "The Navy Ink Rule",
+        "body": "There is no gray in the system. Every border, divider and muted label is Deep Navy at an opacity, so neutral text stays warm-blue on every band.",
+        "section": "colors"
+      },
+      {
+        "name": "The Caps Are Bebas Rule",
+        "body": "Every heading from hero to card title is Bebas Neue, uppercase, weight 400, letter-spacing 0.01em. Never bold it, never set it in sentence case, never use it for body copy or below Title size; anything smaller switches to Inter Bold.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tracked Label Rule",
+        "body": "Uppercase Inter is for things you tap or scan (buttons, nav, badges, footer column labels) and is always weight 600–800 with 0.06–0.12em tracking. Running text is never uppercase.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Band, One Job Rule",
+        "body": "Each band has one heading, one purpose and at most two actions. If a section needs a second idea, it gets its own band and its own color.",
+        "section": "layout"
+      },
+      {
+        "name": "The Float-Only Shadow Rule",
+        "body": "A surface gets a shadow only if it floats over another color (header, dropdown, cards on blue, the gold button). Cards on white or mist are flat and use a 2px navy-at-12% border instead.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Tap-Is-A-Pill Rule",
+        "body": "If it responds to a tap it is fully rounded; if it holds content it is not. Never a square-cornered button, never a pill-shaped card.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** make every primary action a gold pill with navy text (#FCC917 on #0B2545), and switch to a navy pill when the ground is gold or cream.",
+      "**Do** open each band with one Bebas Headline and at most one Lede line, then the content, then no more than two actions.",
+      "**Do** shoot food on white and let it sit on a color field or a white card top; keep the image well Mist (#EEF4F9) while it loads.",
+      "**Do** separate sections with a change of band color, edge to edge, rather than rules or gaps.",
+      "**Do** keep Order reachable on every screen: the header's gold Order Now, the order dock, and an Order link on every menu and location card.",
+      "**Do** use Navy Ink-tinted, negative-spread shadows and only on floating surfaces.",
+      "**Do** use exponential ease-out (cubic-bezier(0.16, 1, 0.3, 1)) at 250ms for state changes, and turn every animation off under reduced motion.",
+      "**Do** say \"Prices vary by location\" where a price would sit."
+    ],
+    "donts": [
+      "**Don't** put Hot Red (#E4002B) anywhere but a small badge or a single limited-time promo; never as a standing band, button or body text.",
+      "**Don't** set gold text on white or mist; gold text appears only on navy.",
+      "**Don't** set Bebas Neue in sentence case, in bold, below Title size, or for running text.",
+      "**Don't** stack a small uppercase eyebrow above a band heading; the Bebas heading opens the band on its own. Tracked caps are for buttons, nav, badges and footer column labels.",
+      "**Don't** introduce grays; muted text and borders are Deep Navy at an opacity.",
+      "**Don't** use mascots, cartoon illustration, or springy / overshooting motion.",
+      "**Don't** spend cream or seafoam on fried-menu content; they mean Fresh Market.",
+      "**Don't** round full-bleed band photography or square off a button."
+    ]
+  }
+}

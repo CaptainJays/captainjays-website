@@ -59,7 +59,7 @@ export default function LocationCard({
 					<li
 						className={cn(
 							'rounded-full px-2.5 py-1',
-							status.open ? 'bg-[#e3f4ea] text-[#145c33]' : 'bg-navy/8 text-navy/75',
+							status.open ? 'bg-open-bg text-open' : 'bg-navy/8 text-navy/75',
 						)}
 					>
 						{status.label}
