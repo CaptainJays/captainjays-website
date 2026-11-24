@@ -4,13 +4,14 @@ import { BRAND } from '@/content/site'
 import { ROUTES } from '@/lib/env'
 import { addressLine, getLocations, locationPath } from '@/lib/locations'
 import { client } from '@/sanity/lib/client'
+import { sanityEnabled } from '@/sanity/env'
 import type { AGENT_DIRECTIONS_QUERY_RESULT } from '@/sanity/types'
 
 export async function getAgentDirections() {
 	const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL ?? '').replace(/\/$/, '')
 
 	const empty = { site: null, home: null, pages: [], posts: [] } as unknown as AGENT_DIRECTIONS_QUERY_RESULT
-	const { site, home, pages, posts } = await client
+	const { site, home, pages, posts } = !sanityEnabled ? empty : await client
 		.fetch<AGENT_DIRECTIONS_QUERY_RESULT>(AGENT_DIRECTIONS_QUERY, { blogDir: ROUTES.blog })
 		.catch(() => empty)
 	const locations = await getLocations()
