@@ -9,7 +9,7 @@ import {
 } from 'next-sanity/live'
 import { cookies, draftMode } from 'next/headers'
 import { dev } from '@/lib/env'
-import { apiVersion } from '@/sanity/env'
+import { apiVersion, sanityEnabled } from '@/sanity/env'
 import { client } from './client'
 import { token } from './token'
 
@@ -28,6 +28,7 @@ export const { SanityLive } = live
  * so the site falls back to its built-in content instead of crashing.
  */
 export const sanityFetch: typeof live.sanityFetch = (async (options: any) => {
+	if (!sanityEnabled) return { data: null, sourceMap: null, tags: [] }
 	try {
 		return await live.sanityFetch(options)
 	} catch (e) {

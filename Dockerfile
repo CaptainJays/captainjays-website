@@ -16,14 +16,17 @@ COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# The build talks to Sanity (redirects, prerendered pages), so these are needed now.
+# Sanity is optional: with NEXT_PUBLIC_SANITY_ENABLED unset/false the build never calls it.
 # NEXT_PUBLIC_* values are also baked into the browser bundle at this step.
 ARG NEXT_PUBLIC_BASE_URL
+ARG NEXT_PUBLIC_SANITY_ENABLED=false
 ARG NEXT_PUBLIC_SANITY_PROJECT_ID
 ARG NEXT_PUBLIC_SANITY_DATASET=production
 ARG NEXT_PUBLIC_SANITY_API_VERSION
 ARG SANITY_API_READ_TOKEN
 ENV NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL \
+	NEXT_PUBLIC_SANITY_ENABLED=$NEXT_PUBLIC_SANITY_ENABLED \
+	NODE_OPTIONS=--max-old-space-size=3072 \
 	NEXT_PUBLIC_SANITY_PROJECT_ID=$NEXT_PUBLIC_SANITY_PROJECT_ID \
 	NEXT_PUBLIC_SANITY_DATASET=$NEXT_PUBLIC_SANITY_DATASET \
 	NEXT_PUBLIC_SANITY_API_VERSION=$NEXT_PUBLIC_SANITY_API_VERSION \

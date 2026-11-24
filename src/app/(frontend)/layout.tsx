@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils'
 import OrganizationSchema from '@/ui/seo/organization-schema'
 import MobileOrderBar from '@/ui/mobile-order-bar'
 import RevealObserver from '@/ui/motion/reveal-observer'
+import { sanityEnabled } from '@/sanity/env'
 import { SanityLive } from '@/sanity/lib/live'
 import Announcement, { DynamicAnnouncement } from '@/ui/announcement'
 import DraftModeBanner from '@/ui/draft-mode-banner'
@@ -95,7 +96,7 @@ export default async function RootLayout({
 					)}
 
 					<MobileOrderBar />
-					<SanityLive includeDrafts={showDrafts} />
+					{sanityEnabled && <SanityLive includeDrafts={showDrafts} />}
 
 					{isDraftMode && (
 						<>

@@ -3,12 +3,16 @@ import { groq } from 'next-sanity'
 import { sanity } from 'next-sanity/live/cache-life'
 import { ROUTES } from './src/lib/env'
 import { client } from './src/sanity/lib/client'
+import { sanityEnabled } from './src/sanity/env'
 
 const nextConfig: NextConfig = {
 	// Self-contained server build for Docker / Coolify (see Dockerfile)
 	output: 'standalone',
 
 	reactCompiler: true,
+
+	// Keep builds light on small servers (one static-generation worker)
+	experimental: { cpus: 1, memoryBasedWorkersCount: true },
 
 	cacheComponents: true,
 	cacheLife: { default: sanity },
@@ -28,7 +32,7 @@ const nextConfig: NextConfig = {
 	},
 
 	async redirects() {
-		const sanityRedirects = await client.fetch(
+		const sanityRedirects = !sanityEnabled ? [] : await client.fetch(
 			groq`*[_type == 'redirect']{
 				source,
 				'destination': select(
