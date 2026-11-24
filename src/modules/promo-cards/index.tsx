@@ -34,7 +34,8 @@ export default function ({
 	if (!cards?.length) return null
 
 	return (
-		<Module className="section space-y-8" {...props}>
+		<Module className="bg-mist" {...props}>
+			<div className="section space-y-8">
 			{heading && <h2 className="h1">{heading}</h2>}
 			<ul className="grid gap-5 md:grid-cols-2">
 				{cards.map((card) => (
@@ -46,7 +47,7 @@ export default function ({
 						)}
 					>
 						{card.image?.asset && (
-							<div className="aspect-[16/9] overflow-hidden bg-white">
+							<div className="aspect-[2/1] overflow-hidden bg-white">
 								<Img
 									image={card.image}
 									width={1100}
@@ -74,6 +75,7 @@ export default function ({
 					</li>
 				))}
 			</ul>
+			</div>
 		</Module>
 	)
 }

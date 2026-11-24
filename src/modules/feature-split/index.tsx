@@ -58,7 +58,7 @@ export default function ({
 								height={1100}
 								sizes="(min-width: 768px) 30vw, 70vw"
 								alt={stegaClean(image.alt) ?? ''}
-								className="h-auto max-h-[34rem] w-auto max-w-full rounded-3xl shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)]"
+								className="h-auto max-h-[24rem] w-auto max-w-full rounded-3xl shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)] md:max-h-[34rem]"
 							/>
 						) : (
 							<Img
@@ -73,26 +73,13 @@ export default function ({
 
 				<div
 					className={cn(
-						'flex flex-col justify-center gap-6 px-4 py-14 md:px-12 md:py-20 lg:px-20',
-						imageOnLeft ? 'md:pr-[max(3rem,calc((100vw-80rem)/2+2rem))]' : 'md:pl-[max(3rem,calc((100vw-80rem)/2+2rem))]',
+						'flex flex-col justify-center gap-6 px-4 py-14 md:py-20',
+						// outer edge sits on the section grid (max-w-7xl + px-8); inner edge keeps a gutter from the photo
+						imageOnLeft
+							? 'md:pr-[max(2rem,calc((100vw_-_80rem)/2_+_2rem))] md:pl-12 lg:pl-20'
+							: 'md:pl-[max(2rem,calc((100vw_-_80rem)/2_+_2rem))] md:pr-12 lg:pr-20',
 					)}
 				>
-					{!!badges?.length && (
-						<ul className="flex flex-wrap gap-2">
-							{badges.map((badge) => (
-								<li
-									key={badge}
-									className={cn(
-										'rounded-full px-3 py-1 text-xs font-extrabold tracking-[0.1em] uppercase',
-										t.chip,
-									)}
-								>
-									{badge}
-								</li>
-							))}
-						</ul>
-					)}
-
 					{heading && <h2 className="h1 max-w-[14ch]">{heading}</h2>}
 
 					{content && (
@@ -119,6 +106,22 @@ export default function ({
 								</li>
 							))}
 						</ol>
+					)}
+
+					{!!badges?.length && (
+						<ul className="flex flex-wrap gap-2">
+							{badges.map((badge) => (
+								<li
+									key={badge}
+									className={cn(
+										'rounded-full px-3 py-1 text-xs font-extrabold tracking-[0.1em] uppercase',
+										t.chip,
+									)}
+								>
+									{badge}
+								</li>
+							))}
+						</ul>
 					)}
 
 					<CTAList ctas={ctas} className="gap-3 pt-2 max-sm:*:flex-1" />

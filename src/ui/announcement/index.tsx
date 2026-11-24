@@ -33,7 +33,7 @@ async function CachedAnnouncement({ perspective, stega }: DynamicFetchOptions) {
 			attributes={announcement.attributes}
 			className="bg-blue on-dark text-white"
 		>
-			<div className="section flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-2.5 text-center text-sm font-semibold md:py-2.5 [&_.cta-list_a]:font-extrabold [&_.cta-list_a]:text-white [&_.cta-list_a]:underline [&_.cta-list_a]:underline-offset-4">
+			<div className="section flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-2.5 text-center text-xs font-semibold sm:text-sm md:py-2.5 [&_.cta-list_a]:font-extrabold [&_.cta-list_a]:text-white [&_.cta-list_a]:underline [&_.cta-list_a]:underline-offset-4">
 				{announcement.content && (
 					<div className="prose">
 						<PortableText value={announcement.content} />

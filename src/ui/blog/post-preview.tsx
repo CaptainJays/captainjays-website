@@ -17,7 +17,7 @@ export default function ({
 } & React.ComponentProps<'li'>) {
 	return (
 		<li className={cn('post-preview group/post relative flex flex-col gap-3', className)}>
-			<figure className="bg-mist relative aspect-video overflow-hidden rounded-2xl">
+			<figure className="bg-mist ring-navy/10 relative aspect-video overflow-hidden rounded-2xl ring-1">
 				{post.metadata?.image ? (
 					<Img
 						className="aspect-video w-full object-cover transition-[scale] duration-700 group-hover/post:scale-105"

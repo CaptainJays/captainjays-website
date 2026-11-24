@@ -23,12 +23,16 @@ export default async function ({
 	const posts = await getPosts({ limit, perspective, stega })
 
 	return (
-		<Module _key={_key} className="section space-y-8 overflow-x-clip" {...props}>
-			{intro && (
-				<header className="prose text-center [&_h2]:h1">
-					<PortableText value={intro} />
-				</header>
-			)}
+		<Module _key={_key} className="bg-mist overflow-x-clip" {...props}>
+			<div className="section space-y-8">
+			<header className="flex flex-wrap items-end justify-between gap-6">
+				{intro && (
+					<div className="prose [&_h2]:h1">
+						<PortableText value={intro} />
+					</div>
+				)}
+				<CTAList ctas={ctas} />
+			</header>
 
 			<ul
 				className="no-scrollbar max-md:full-bleed grid snap-x snap-mandatory auto-cols-[min(80vw,22rem)] grid-flow-col gap-6 overflow-x-auto pb-2 max-md:px-4 md:auto-cols-auto md:grid-flow-row md:grid-cols-3"
@@ -42,7 +46,7 @@ export default async function ({
 				))}
 			</ul>
 
-			<CTAList ctas={ctas} className="justify-center max-sm:*:w-full" />
+			</div>
 		</Module>
 	)
 }

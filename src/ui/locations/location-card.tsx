@@ -39,7 +39,7 @@ export default function LocationCard({
 			<div className="flex items-start justify-between gap-3">
 				<div>
 					<H className="h3">
-						<Link href={`/locations/${l.slug}`} className="hover:text-blue">
+						<Link href={`/locations/${l.slug}`} className="hover:text-blue line-clamp-2">
 							{l.title}
 						</Link>
 					</H>

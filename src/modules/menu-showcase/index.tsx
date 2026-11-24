@@ -57,7 +57,7 @@ export default async function ({
 
 				<ul
 					id={`menu-showcase-${_key}`}
-					className="carousel no-scrollbar max-md:full-bleed gap-4 pb-2 max-md:px-4 md:gap-5 md:[grid-auto-columns:calc((100%-3*1.25rem)/4)]"
+					className="carousel no-scrollbar max-md:full-bleed max-md:scroll-px-4 gap-4 pb-2 max-md:px-4 md:gap-5 md:[grid-auto-columns:calc((100%-3*1.25rem)/4)]"
 				>
 					{list.map((item) => (
 						<li key={item._id} className="snap-start">

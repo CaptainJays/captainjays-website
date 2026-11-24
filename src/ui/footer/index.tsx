@@ -41,7 +41,7 @@ async function CachedFooter({ perspective, stega }: DynamicFetchOptions) {
 						<Icon className="size-6" aria-hidden />
 						<span className="leading-none">
 							<span className="block text-[0.65rem] opacity-75">{sub}</span>
-							<span className="text-base font-bold">{label}</span>
+							<span className="text-base font-bold whitespace-nowrap">{label}</span>
 						</span>
 					</a>
 				</li>
@@ -51,34 +51,44 @@ async function CachedFooter({ perspective, stega }: DynamicFetchOptions) {
 
 	return (
 		<footer className="bg-navy on-dark text-white">
-			{/* newsletter / app strip */}
+			{/* newsletter strip (or an order strip until an email provider is connected) */}
 			<div className="bg-gold text-navy">
 				<div className="section flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between md:py-12">
-					<div className="space-y-1">
-						<p className="h2">{newsletter?.heading || 'Get the Captain Jay’s app'}</p>
-						<p className="font-medium">
-							{newsletter?.text || 'Order ahead, earn rewards, and catch app-only deals.'}
-						</p>
-					</div>
 					{endpoint ? (
-						<form action={endpoint} method="POST" className="flex w-full max-w-md gap-2">
-							<label className="grow">
-								<span className="sr-only">Email address</span>
-								<input
-									className="input w-full border-navy/25"
-									type="email"
-									name="email"
-									autoComplete="email"
-									placeholder="you@email.com"
-									required
-								/>
-							</label>
-							<button type="submit" className="action-navy">
-								Join
-							</button>
-						</form>
+						<>
+							<div className="space-y-1">
+								<p className="h2">{newsletter?.heading || 'We send good emails'}</p>
+								<p className="font-medium">{newsletter?.text || 'Deals, new stores and game-day specials.'}</p>
+							</div>
+							<form action={endpoint} method="POST" className="flex w-full max-w-md gap-2">
+								<label className="grow">
+									<span className="sr-only">Email address</span>
+									<input
+										className="input w-full border-navy/25"
+										type="email"
+										name="email"
+										autoComplete="email"
+										placeholder="you@email.com"
+										required
+									/>
+								</label>
+								<button type="submit" className="action-navy">
+									Join
+								</button>
+							</form>
+						</>
 					) : (
-						appButtons
+						<>
+							<div className="space-y-1">
+								<p className="h2">Follow @captainjays</p>
+								<p className="font-medium">New menu drops, store openings and deals.</p>
+							</div>
+							<SocialNavigation
+								className="flex flex-wrap gap-2 [&_a]:grid [&_a]:size-12 [&_a]:place-items-center [&_a]:rounded-full [&_a]:bg-navy [&_a]:text-white [&_a]:transition-colors [&_a:hover]:bg-navy-ink [&_svg]:size-5"
+								perspective={perspective}
+								stega={stega}
+							/>
+						</>
 					)}
 				</div>
 			</div>
@@ -98,14 +108,16 @@ async function CachedFooter({ perspective, stega }: DynamicFetchOptions) {
 								<PortableText value={site.footer.blurb} />
 							</div>
 						)}
+						{endpoint && (
 						<SocialNavigation
-							className="flex items-center gap-2 [&_a]:grid [&_a]:size-10 [&_a]:place-items-center [&_a]:rounded-full [&_a]:bg-white/10 [&_a]:transition-colors [&_a:hover]:bg-gold [&_a:hover]:text-navy [&_svg]:size-4.5"
-							perspective={perspective}
-							stega={stega}
-						/>
+								className="flex items-center gap-2 [&_a]:grid [&_a]:size-10 [&_a]:place-items-center [&_a]:rounded-full [&_a]:bg-white/10 [&_a]:transition-colors [&_a:hover]:bg-gold [&_a:hover]:text-navy [&_svg]:size-4.5"
+								perspective={perspective}
+								stega={stega}
+							/>
+						)}
 					</div>
 
-					<nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
+					<nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 xl:grid-cols-5">
 						{site?.footer?.items?.map((item, i) =>
 							item._type === 'link.list' ? (
 								<div key={`${item._key}-${i}`} className="space-y-3">
@@ -131,7 +143,7 @@ async function CachedFooter({ perspective, stega }: DynamicFetchOptions) {
 								/>
 							),
 						)}
-						{endpoint && apps.length > 0 && (
+						{apps.length > 0 && (
 							<div className="space-y-3">
 								<p className="technical text-gold">Get the app</p>
 								{appButtons}

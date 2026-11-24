@@ -129,6 +129,7 @@ const tidyName = (s: string) =>
 	s
 		.replace(/\s*\/\s*/g, ' & ')
 		.replace(/\bRd\.?$/i, 'Rd')
+		.replace(/\s*\([^)]*\)\s*$/, '') // city already shows in the address
 		.replace(/\s+/g, ' ')
 		.trim()
 
@@ -284,7 +285,7 @@ async function run() {
 		{
 			_id: ID.announcement,
 			_type: 'announcement',
-			content: [block('New: the Surf & Turf Feast — fish, wings or tenders, large shrimp and fries in one box.')],
+			content: [block('New: the Surf & Turf Feast is here.')],
 			ctas: [cta(ext('Order now', ORDER), 'link')],
 		},
 	)
@@ -342,7 +343,7 @@ async function run() {
 						image: await img('hero-boneless', 'Stack of sauced boneless wing dings'),
 						layout: 'photo',
 						tone: 'light',
-						ctas: [cta(ext('Order now', ORDER)), cta(ext('See wing dings', '/menu/fried/wing-dings'), 'action-outline')],
+						ctas: [cta(ext('Order now', ORDER)), cta(ext('Menu', '/menu/fried/wing-dings'), 'action-outline')],
 					},
 					{
 						_key: key(),
@@ -352,7 +353,7 @@ async function run() {
 						image: await img('special-50-wings', '50 wings with family fries and a 2-liter'),
 						layout: 'studio',
 						tone: 'dark',
-						ctas: [cta(ext('Order now', ORDER)), cta(ext('Family orders', '/menu/fried/family-orders'), 'action-outline')],
+						ctas: [cta(ext('Order now', ORDER)), cta(ext('Menu', '/menu/fried/family-orders'), 'action-outline')],
 					},
 					{
 						_key: key(),
@@ -362,7 +363,7 @@ async function run() {
 						image: await img('hero-tenders', 'Jumbo chicken tenders on a gold background'),
 						layout: 'photo',
 						tone: 'dark',
-						ctas: [cta(ext('Order now', ORDER), 'action-navy'), cta(ext('See tenders', '/menu/fried/jumbo-tenders'), 'action-outline')],
+						ctas: [cta(ext('Order now', ORDER), 'action-navy'), cta(ext('Menu', '/menu/fried/jumbo-tenders'), 'action-outline')],
 					},
 				],
 			},
