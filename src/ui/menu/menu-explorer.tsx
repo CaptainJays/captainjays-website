@@ -5,12 +5,28 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { MENUS, ORDER_HREF, type MenuCategory, type MenuItem, type MenuKey } from '@/content/menu'
 import { cn } from '@/lib/utils'
 import MenuImage from './menu-image'
+import './menu.css'
+
+type CSSVars = React.CSSProperties & Record<`--${string}`, string | number>
 
 const BADGES = {
 	new: { label: 'New', className: 'bg-red text-white' },
 	'best-seller': { label: 'Best seller', className: 'bg-gold text-navy' },
 	spicy: { label: 'Spicy', className: 'bg-red text-white' },
 } as const
+
+const HERO: Record<MenuKey, { src: string; alt: string; position: string }> = {
+	fried: {
+		src: '/images/menu/hero-fried',
+		alt: 'Fried catfish, shrimp, chicken and fries on a dark wood table',
+		position: '70% 50%',
+	},
+	fresh: {
+		src: '/images/menu/hero-fresh',
+		alt: 'Fresh raw chicken wings, legs, breast and thigh on wooden boards',
+		position: '60% 50%',
+	},
+}
 
 export default function MenuExplorer({
 	initialMenu,
@@ -21,6 +37,7 @@ export default function MenuExplorer({
 }) {
 	const [menuKey, setMenuKey] = useState<MenuKey>(initialMenu)
 	const menu = MENUS[menuKey]
+	const empty = menu.categories.length === 0
 	const [active, setActive] = useState(initialCategory ?? menu.categories[0]?.id)
 	const [open, setOpen] = useState<MenuItem | null>(null)
 	const lockSpy = useRef(false)
@@ -32,7 +49,7 @@ export default function MenuExplorer({
 		if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }))
 	}, [initialCategory])
 
-	// scroll spy: highlight the category in view
+	// scroll spy
 	useEffect(() => {
 		const sections = [...document.querySelectorAll<HTMLElement>('[data-menu-section]')]
 		const io = new IntersectionObserver(
@@ -49,7 +66,7 @@ export default function MenuExplorer({
 		return () => io.disconnect()
 	}, [menuKey])
 
-	// reveal cards as they scroll in
+	// reveal on scroll
 	useEffect(() => {
 		const els = [...document.querySelectorAll<HTMLElement>('[data-reveal]:not([data-in])')]
 		const io = new IntersectionObserver(
@@ -59,11 +76,30 @@ export default function MenuExplorer({
 					e.target.setAttribute('data-in', '')
 					io.unobserve(e.target)
 				}),
-			{ rootMargin: '0px 0px -8% 0px' },
+			{ rootMargin: '0px 0px -6% 0px' },
 		)
 		els.forEach((el) => io.observe(el))
 		return () => io.disconnect()
 	}, [menuKey])
+
+	// hero parallax
+	const heroImg = useRef<HTMLDivElement>(null)
+	useEffect(() => {
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+		let raf = 0
+		const onScroll = () => {
+			cancelAnimationFrame(raf)
+			raf = requestAnimationFrame(() => {
+				const y = Math.min(window.scrollY, 900)
+				heroImg.current?.style.setProperty('--py', `${y * 0.35}px`)
+			})
+		}
+		window.addEventListener('scroll', onScroll, { passive: true })
+		return () => {
+			window.removeEventListener('scroll', onScroll)
+			cancelAnimationFrame(raf)
+		}
+	}, [])
 
 	const switchMenu = useCallback(
 		(key: MenuKey) => {
@@ -71,8 +107,6 @@ export default function MenuExplorer({
 			setMenuKey(key)
 			setActive(MENUS[key].categories[0]?.id)
 			window.history.pushState(null, '', `/menu/${key}`)
-			const top = document.getElementById('menu-start')
-			if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: 'smooth' })
 		},
 		[menuKey],
 	)
@@ -88,113 +122,167 @@ export default function MenuExplorer({
 		[menuKey],
 	)
 
-	const other = MENUS[menuKey === 'fried' ? 'fresh' : 'fried']
-	const heroItems = menu.categories.flatMap((c) => c.items).filter((i) => i.image)
-	const heroPicks = [heroItems[2], heroItems[0], heroItems[5]].filter(Boolean)
+	const hero = HERO[menuKey]
 
 	return (
 		<>
-			{/* hero */}
-			<header className="cj-menu-hero bg-blue on-dark relative overflow-hidden text-white">
-				<div aria-hidden className="cj-menu-hero-glow" />
-				<div className="section relative grid items-center gap-10 pt-12 pb-16 md:pt-16 md:pb-20 lg:grid-cols-[1.1fr_1fr]">
-					<div className="space-y-6">
-						<nav aria-label="Breadcrumb" className="text-sm font-semibold text-white/80">
-							<Link href="/" className="hover:underline">
-								Home
-							</Link>{' '}
-							/ <span aria-current="page">Menu</span>
-						</nav>
-						<h1 className="h0 cj-menu-title" aria-label="Our Menu">
-							{['Our', 'Menu'].map((w, i) => (
-								<span key={w} className="cj-word" style={{ '--i': i } as React.CSSProperties} aria-hidden>
-									{w}
-								</span>
-							))}
-						</h1>
-						<MenuToggle value={menuKey} onChange={switchMenu} />
-						<p key={menuKey} className="lede cj-fade-up text-white/90">
-							<strong className="text-gold">{menu.tagline}</strong> {menu.description}
-						</p>
-						<div className="flex flex-wrap gap-3">
-							<Link href={ORDER_HREF} className="action cj-magnet">
-								Order now <span aria-hidden>→</span>
-							</Link>
-							<button type="button" onClick={() => switchMenu(other.key)} className="action-outline border-white/60">
-								See the {other.title}
-							</button>
-						</div>
+			{/* hero: full-bleed food photo */}
+			<header className="cj-mhero on-dark relative isolate overflow-hidden bg-[#06101c] text-white">
+				<div ref={heroImg} key={menuKey} className="cj-mhero-photo absolute inset-0 -z-10" aria-hidden>
+					{/* eslint-disable-next-line @next/next/no-img-element */}
+					<img
+						src={`${hero.src}-1280.webp`}
+						srcSet={`${hero.src}-1280.webp 1280w, ${hero.src}-2400.webp 2400w`}
+						sizes="100vw"
+						alt=""
+						fetchPriority="high"
+						className="size-full object-cover"
+						style={{ objectPosition: hero.position }}
+					/>
+				</div>
+				<div aria-hidden className="cj-mhero-shade absolute inset-0 -z-10" />
+				{menuKey === 'fried' && (
+					<div aria-hidden className="cj-steam">
+						<span />
+						<span />
+						<span />
 					</div>
+				)}
 
-					<div key={menuKey} className="cj-hero-stack relative mx-auto aspect-square w-full max-w-72 sm:max-w-sm lg:max-w-md" aria-hidden>
-						{heroPicks.map((item, i) => (
-							<div key={item.id} className="cj-hero-plate" style={{ '--i': i } as React.CSSProperties}>
-								<MenuImage slug={item.image} alt="" priority sizes="320px" className="size-full object-cover" />
-							</div>
-						))}
-						<span className="cj-hero-badge">
-							<span className="font-display text-3xl leading-none">{countItems(menu.categories)}</span>
-							<span className="text-[0.65rem] font-extrabold tracking-[0.12em] uppercase">items</span>
+				<div className="relative mx-auto flex min-h-[min(88svh,46rem)] w-full max-w-7xl flex-col justify-end gap-6 px-4 pt-24 pb-14 md:px-8 md:pb-20">
+					<nav aria-label="Breadcrumb" className="cj-in text-sm font-semibold text-white/80" style={{ '--i': 0 } as CSSVars}>
+						<Link href="/" className="hover:underline">
+							Home
+						</Link>{' '}
+						/ <span aria-current="page">Menu</span>
+					</nav>
+					<h1 className="cj-mtitle" aria-label={`Our Menu: ${menu.title}`}>
+						<span className="cj-line" aria-hidden>
+							<span style={{ '--i': 1 } as CSSVars}>Our</span>
 						</span>
+						<span className="cj-line text-gold" aria-hidden>
+							<span style={{ '--i': 2 } as CSSVars}>Menu</span>
+						</span>
+					</h1>
+					<div className="cj-in" style={{ '--i': 3 } as CSSVars}>
+						<MenuToggle value={menuKey} onChange={switchMenu} />
+					</div>
+					<p key={menuKey} className="lede cj-in max-w-xl text-white/90" style={{ '--i': 4 } as CSSVars}>
+						<strong className="text-gold">{menu.tagline}</strong> {menu.description}
+					</p>
+					<div className="cj-in flex flex-wrap gap-3" style={{ '--i': 5 } as CSSVars}>
+						<OrderButton size="lg" />
+						{!empty && (
+							<a
+								href="#explore"
+								onClick={(e) => {
+									e.preventDefault()
+									document.getElementById('explore')?.scrollIntoView({ behavior: 'smooth' })
+								}}
+								className="action-outline border-white/70 backdrop-blur-sm"
+							>
+								Explore the menu <span aria-hidden>↓</span>
+							</a>
+						)}
 					</div>
 				</div>
-
-				<Marquee words={menu.categories.map((c) => c.title)} />
 			</header>
 
-			{/* sticky category bar */}
-			<div id="menu-start" className="scroll-mt-[var(--header-height)]" />
-			<CategoryBar categories={menu.categories} active={active} onSelect={goTo} menuKey={menuKey} />
+			{empty ? (
+				<ComingSoon onSeeFried={() => switchMenu('fried')} />
+			) : (
+				<div key={menuKey} className="cj-mbody">
+					<CategoryTabs categories={menu.categories} active={active} onSelect={goTo} menuKey={menuKey} />
 
-			{/* sections */}
-			<div key={menuKey} className="bg-mist/60">
-				<div className="mx-auto w-full max-w-7xl space-y-16 px-4 pt-10 pb-20 md:space-y-24 md:px-8 md:pt-14">
-					{menu.categories.map((cat, ci) => (
-						<section
-							key={cat.id}
-							id={`cat-${cat.id}`}
-							data-menu-section={cat.id}
-							aria-labelledby={`h-${cat.id}`}
-							className="scroll-mt-[calc(var(--header-height)+5.5rem)] space-y-6"
-						>
-							<div data-reveal className="cj-reveal flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-								<div className="space-y-1">
-									<h2 id={`h-${cat.id}`} className="h2 text-navy">
-										{cat.title}
-									</h2>
-									{cat.blurb && <p className="text-navy/70 max-w-2xl">{cat.blurb}</p>}
-								</div>
-								<p className="technical text-blue-deep">
-									{cat.items.length} {cat.items.length === 1 ? 'item' : 'items'}
-								</p>
+					{/* category tiles (Chick-fil-A style landing) */}
+					<section id="explore" aria-labelledby="explore-h" className="scroll-mt-[var(--header-height)]">
+						<div className="mx-auto max-w-7xl px-4 pt-14 pb-6 md:px-8 md:pt-20">
+							<div data-reveal className="cj-rise mb-8 text-center md:mb-12">
+								<p className="technical text-blue">{menu.title}</p>
+								<h2 id="explore-h" className="h1 text-navy cj-underline">
+									Explore the menu
+								</h2>
 							</div>
-
-							<ul className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
-								{cat.items.map((item, i) => (
-									<li key={item.id} data-reveal className="cj-reveal" style={{ '--i': i % 4 } as React.CSSProperties}>
-										<ItemCard item={item} priority={ci === 0 && i < 4} onOpen={() => setOpen(item)} />
+							<ul className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+								{menu.categories.map((c, i) => (
+									<li key={c.id} data-reveal className="cj-tile-wrap" style={{ '--i': i % 4 } as CSSVars}>
+										<a
+											href={`/menu/${menuKey}/${c.id}`}
+											onClick={(e) => {
+												e.preventDefault()
+												goTo(c.id)
+											}}
+											className="cj-tile group/tile"
+										>
+											<span className="cj-tile-photo">
+												<MenuImage
+													slug={c.cover ?? c.items.find((x) => x.image)?.image}
+													alt=""
+													priority={i < 4}
+													sizes="(min-width: 1024px) 24vw, (min-width: 768px) 32vw, 48vw"
+													className="size-full object-cover"
+												/>
+											</span>
+											<span className="cj-tile-label">
+												<span className="font-display text-2xl leading-none uppercase md:text-3xl">{c.title}</span>
+												<span className="text-xs font-bold tracking-[0.1em] text-white/80 uppercase">
+													{c.items.length} items <span aria-hidden className="cj-tile-arrow">→</span>
+												</span>
+											</span>
+										</a>
 									</li>
 								))}
 							</ul>
-						</section>
-					))}
+						</div>
+					</section>
 
-					<p className="text-navy/60 text-center text-sm">
-						Prices and availability vary by location.
-						{menuKey === 'fresh' && ' EBT accepted on eligible fresh (uncooked) items at participating Fresh Market stores.'}
-					</p>
+					{/* sections */}
+					<div className="mx-auto w-full max-w-7xl space-y-20 px-4 pt-14 pb-24 md:space-y-28 md:px-8">
+						{menu.categories.map((cat) => (
+							<section
+								key={cat.id}
+								id={`cat-${cat.id}`}
+								data-menu-section={cat.id}
+								aria-labelledby={`h-${cat.id}`}
+								className="scroll-mt-[calc(var(--header-height)+4.5rem)]"
+							>
+								<div data-reveal className="cj-rise mb-8 text-center md:mb-12">
+									<h2 id={`h-${cat.id}`} className="h1 text-navy cj-underline">
+										{cat.title}
+									</h2>
+									{cat.blurb && <p className="text-navy/70 mx-auto mt-4 max-w-xl text-lg">{cat.blurb}</p>}
+								</div>
+
+								<ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 md:gap-y-14 xl:grid-cols-4">
+									{cat.items.map((item, i) => (
+										<li key={item.id} data-reveal className="cj-item-wrap" style={{ '--i': i % 4 } as CSSVars}>
+											<ItemTile item={item} onOpen={() => setOpen(item)} />
+										</li>
+									))}
+								</ul>
+							</section>
+						))}
+
+						<p className="text-navy/60 text-center text-sm">Prices and availability vary by location.</p>
+					</div>
 				</div>
-			</div>
+			)}
 
 			{/* closing CTA */}
-			<section className="bg-navy on-dark relative overflow-hidden text-white">
-				<div aria-hidden className="cj-menu-hero-glow opacity-60" />
-				<div className="section relative flex flex-col items-center gap-6 text-center">
+			<section className="on-dark relative isolate overflow-hidden bg-[#06101c] text-white">
+				{/* eslint-disable-next-line @next/next/no-img-element */}
+				<img
+					src="/images/menu/hero-fried-1280.webp"
+					alt=""
+					loading="lazy"
+					className="absolute inset-0 -z-10 size-full object-cover opacity-45"
+				/>
+				<div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#06101c] via-[#06101c]/70 to-[#0076b6]/40" />
+				<div data-reveal className="cj-rise section relative flex flex-col items-center gap-6 text-center">
 					<p className="technical text-gold">Hungry yet?</p>
-					<h2 className="h1 max-w-3xl">Find your Captain Jay’s and order ahead</h2>
-					<Link href={ORDER_HREF} className="action cj-magnet">
-						Order now <span aria-hidden>→</span>
-					</Link>
+					<h2 className="h0 max-w-4xl">Find your Captain Jay’s</h2>
+					<p className="lede text-white/85">Pick your store and order ahead for pickup.</p>
+					<OrderButton size="lg" label="Find a store & order" />
 				</div>
 			</section>
 
@@ -203,8 +291,15 @@ export default function MenuExplorer({
 	)
 }
 
-function countItems(categories: MenuCategory[]) {
-	return new Set(categories.flatMap((c) => c.items.map((i) => i.name))).size
+function OrderButton({ size = 'md', label = 'Order now', className }: { size?: 'sm' | 'md' | 'lg'; label?: string; className?: string }) {
+	return (
+		<Link href={ORDER_HREF} className={cn('cj-order', `cj-order-${size}`, className)}>
+			<span>{label}</span>
+			<span aria-hidden className="cj-order-arrow">
+				→
+			</span>
+		</Link>
+	)
 }
 
 function MenuToggle({ value, onChange }: { value: MenuKey; onChange: (key: MenuKey) => void }) {
@@ -228,7 +323,7 @@ function MenuToggle({ value, onChange }: { value: MenuKey; onChange: (key: MenuK
 	)
 }
 
-function CategoryBar({
+function CategoryTabs({
 	categories,
 	active,
 	onSelect,
@@ -247,74 +342,89 @@ function CategoryBar({
 		const btn = list?.querySelector<HTMLElement>(`[data-cat="${active}"]`)
 		if (!list || !btn) return
 		setInk({ x: btn.offsetLeft, w: btn.offsetWidth })
-		const target = btn.offsetLeft - list.clientWidth / 2 + btn.offsetWidth / 2
-		list.scrollTo({ left: target, behavior: 'smooth' })
+		list.scrollTo({ left: btn.offsetLeft - list.clientWidth / 2 + btn.offsetWidth / 2, behavior: 'smooth' })
 	}, [active, menuKey])
 
 	return (
-		<nav
-			aria-label="Menu categories"
-			className="sticky-below-header border-navy/10 z-10 border-b bg-white/90 shadow-[0_10px_30px_-20px_rgb(11_37_69/0.35)] backdrop-blur-md"
-		>
-			<ul ref={scroller} className="cj-cat-list no-scrollbar relative mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 py-2.5 md:px-8">
-				<span
-					aria-hidden
-					className="cj-cat-ink"
-					style={{ transform: `translateX(${ink.x}px)`, width: ink.w }}
-				/>
-				{categories.map((c) => {
-					const thumb = c.items.find((i) => i.image)?.image
-					const on = c.id === active
-					return (
-						<li key={c.id} className="shrink-0">
-							<a
-								href={`/menu/${menuKey}/${c.id}`}
-								data-cat={c.id}
-								aria-current={on ? 'true' : undefined}
-								onClick={(e) => {
-									e.preventDefault()
-									onSelect(c.id)
-								}}
-								className={cn('cj-cat', on && 'is-active')}
-							>
-								<span className="cj-cat-thumb">
-									<MenuImage slug={thumb} alt="" sizes="40px" className="size-full object-cover" />
-								</span>
-								{c.title}
-							</a>
-						</li>
-					)
-				})}
+		<nav aria-label="Menu categories" className="sticky-below-header z-10 border-b border-navy/10 bg-white/95 backdrop-blur-md">
+			<ul ref={scroller} className="cj-cat-list no-scrollbar relative mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 md:px-8">
+				<span aria-hidden className="cj-cat-ink" style={{ transform: `translateX(${ink.x}px)`, width: ink.w }} />
+				{categories.map((c) => (
+					<li key={c.id} className="shrink-0">
+						<a
+							href={`/menu/${menuKey}/${c.id}`}
+							data-cat={c.id}
+							aria-current={c.id === active ? 'true' : undefined}
+							onClick={(e) => {
+								e.preventDefault()
+								onSelect(c.id)
+							}}
+							className={cn('cj-cat', c.id === active && 'is-active')}
+						>
+							{c.title}
+						</a>
+					</li>
+				))}
 			</ul>
 		</nav>
 	)
 }
 
-function ItemCard({ item, priority, onOpen }: { item: MenuItem; priority?: boolean; onOpen: () => void }) {
+function ItemTile({ item, onOpen }: { item: MenuItem; onOpen: () => void }) {
 	const badge = item.badge && BADGES[item.badge]
 	return (
-		<button type="button" onClick={onOpen} className="cj-card group/card" aria-haspopup="dialog">
-			<span className="cj-card-media">
-				<MenuImage slug={item.image} alt={item.name} priority={priority} className="size-full object-cover" />
-				{badge && (
-					<span className={cn('cj-badge absolute top-3 left-3', badge.className)}>{badge.label}</span>
-				)}
-			</span>
-			<span className="flex grow flex-col gap-1.5 p-4 text-left md:p-5">
-				<span className="text-navy text-base leading-tight font-extrabold md:text-lg">{item.name}</span>
-				{item.description && (
-					<span className="text-navy/70 line-clamp-2 text-xs leading-relaxed md:text-sm">{item.description}</span>
-				)}
-				{!!item.sizes?.length && (
-					<span className="text-blue-deep text-xs font-bold">
-						{item.sizes.length} {item.sizes.length === 1 ? 'option' : 'options'}
-					</span>
-				)}
-				<span className="cj-card-cta mt-auto pt-2">
-					View item <span aria-hidden>→</span>
+		<article className="cj-item group/item">
+			<button type="button" onClick={onOpen} className="cj-item-hit" aria-haspopup="dialog" aria-label={`${item.name} details`}>
+				<span className="cj-item-photo">
+					<MenuImage slug={item.image} alt={item.name} className="size-full object-cover" />
 				</span>
-			</span>
-		</button>
+				{badge && <span className={cn('cj-badge absolute top-3 left-3 z-1', badge.className)}>{badge.label}</span>}
+			</button>
+			<div className="flex grow flex-col items-center gap-2 px-1 pt-4 text-center">
+				<h3 className="text-navy text-base leading-tight font-extrabold md:text-lg">{item.name}</h3>
+				{!!item.sizes?.length && (
+					<p className="text-navy/60 text-xs font-semibold">
+						{item.sizes.length} {item.sizes.length === 1 ? 'option' : 'options'}
+					</p>
+				)}
+				<div className="mt-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-2 pt-2">
+					<OrderButton size="sm" label="Order" />
+					<button type="button" onClick={onOpen} className="text-blue-deep text-xs font-extrabold tracking-[0.08em] uppercase hover:underline">
+						Details
+					</button>
+				</div>
+			</div>
+		</article>
+	)
+}
+
+function ComingSoon({ onSeeFried }: { onSeeFried: () => void }) {
+	return (
+		<section className="cj-soon relative overflow-hidden" aria-labelledby="soon-h">
+			<div aria-hidden className="cj-soon-orbs">
+				<span />
+				<span />
+				<span />
+			</div>
+			<div data-reveal className="cj-rise section relative flex flex-col items-center gap-6 text-center">
+				<span className="cj-soon-pill">
+					<span className="cj-soon-dot" aria-hidden /> Coming soon
+				</span>
+				<h2 id="soon-h" className="h0 text-navy max-w-4xl">
+					The Fresh Market menu is on its way
+				</h2>
+				<p className="lede text-navy/75 mx-auto">
+					Fresh fish, shrimp and chicken by the piece, ready to cook at home or fried for you. We’re putting the
+					full list together now.
+				</p>
+				<div className="flex flex-wrap justify-center gap-3">
+					<button type="button" onClick={onSeeFried} className="action-navy">
+						See the Fried Menu
+					</button>
+					<OrderButton size="md" label="Find a Fresh Market store" />
+				</div>
+			</div>
+		</section>
 	)
 }
 
@@ -338,7 +448,7 @@ function ItemDialog({ item, onClose, menuTitle }: { item: MenuItem | null; onClo
 		>
 			{item && (
 				<div className="grid md:grid-cols-[1.1fr_1fr]">
-					<div className="bg-mist relative aspect-[4/3] overflow-hidden md:aspect-auto">
+					<div className="relative aspect-[4/3] overflow-hidden bg-white md:aspect-auto">
 						<MenuImage
 							slug={item.image}
 							alt={item.name}
@@ -361,7 +471,7 @@ function ItemDialog({ item, onClose, menuTitle }: { item: MenuItem | null; onClo
 										<li
 											key={s}
 											className="cj-chip border-navy/15 text-navy rounded-full border px-3 py-1 text-sm font-semibold"
-											style={{ '--i': i } as React.CSSProperties}
+											style={{ '--i': i } as CSSVars}
 										>
 											{s}
 										</li>
@@ -371,12 +481,7 @@ function ItemDialog({ item, onClose, menuTitle }: { item: MenuItem | null; onClo
 						)}
 						<p className="text-navy/60 text-xs">Prices and availability vary by location.</p>
 						<div className="mt-auto flex flex-wrap gap-3 pt-2">
-							<Link href={ORDER_HREF} className="action grow">
-								Order now <span aria-hidden>→</span>
-							</Link>
-							<button type="button" onClick={onClose} className="action-outline text-navy">
-								Close
-							</button>
+							<OrderButton size="lg" className="grow" />
 						</div>
 					</div>
 					<button type="button" onClick={onClose} className="cj-dialog-x" aria-label="Close">
@@ -385,24 +490,5 @@ function ItemDialog({ item, onClose, menuTitle }: { item: MenuItem | null; onClo
 				</div>
 			)}
 		</dialog>
-	)
-}
-
-function Marquee({ words }: { words: string[] }) {
-	const row = words.map((w) => (
-		<span key={w} className="flex items-center gap-6">
-			{w}
-			<span aria-hidden className="text-gold">
-				✦
-			</span>
-		</span>
-	))
-	return (
-		<div aria-hidden className="cj-marquee border-y border-white/15 bg-blue-deep/60 py-3">
-			<div className="cj-marquee-track font-display text-2xl tracking-wide uppercase md:text-3xl">
-				<div className="flex shrink-0 gap-6 pr-6">{row}</div>
-				<div className="flex shrink-0 gap-6 pr-6">{row}</div>
-			</div>
-		</div>
 	)
 }

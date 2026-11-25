@@ -1,7 +1,6 @@
 import { stegaClean } from 'next-sanity'
 import Link from 'next/link'
 import { VscChevronDown } from 'react-icons/vsc'
-import { orderUrl } from '@/lib/brand'
 import { cn } from '@/lib/utils'
 import {
 	getDynamicFetchOptions,
@@ -33,7 +32,8 @@ async function CachedHeader({ perspective, stega }: DynamicFetchOptions) {
 	const site = await getSite({ perspective, stega })
 	const items = (site?.header?.items ?? []) as NavItem[]
 	const ctas = (site?.ctas ?? []) as (Cta & { _key: string })[]
-	const fallbackCta = { label: 'Order now', type: 'external', external: orderUrl(site) }
+	// "Order now" opens our own store picker; each store there links to its ordering page
+	const fallbackCta = { label: 'Order now', type: 'external', external: '/locations' }
 
 	const primary = ctas[0]?.link ?? fallbackCta
 

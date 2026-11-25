@@ -17,5 +17,7 @@ export type MenuCategory = {
 	id: string
 	title: string
 	blurb?: string
+	/** photo slug for the category tile; defaults to the first item's photo */
+	cover?: string
 	items: MenuItem[]
 }
