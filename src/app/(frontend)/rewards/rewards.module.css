@@ -457,20 +457,34 @@
 
 /* ───────── exchange ───────── */
 
+/* wheel sits dead center of the page; the two words hang off it with equal gaps */
 .exchangeTitle {
-	display: flex;
+	display: grid;
+	grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
 	align-items: center;
-	justify-content: center;
-	gap: clamp(0.75rem, 2vw, 2rem);
+	gap: clamp(0.5rem, 1.5vw, 1.5rem);
+
+	& > span:first-child {
+		justify-self: end;
+	}
+
+	& > span:last-child {
+		justify-self: start;
+	}
 	margin-top: 0.25rem;
 	font-family: var(--f-display);
 	font-weight: 800;
-	font-size: clamp(2.8rem, 1.4rem + 6vw, 7rem);
+	font-size: clamp(2.6rem, 6.6vw, 5.5rem);
 	line-height: 0.9;
 	text-transform: uppercase;
 
+	/* phones: stack the words with the wheel centered between them */
 	@media (width < 40rem) {
-		flex-wrap: wrap;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.15em;
+		font-size: clamp(2.6rem, 13vw, 4rem);
 	}
 }
 
@@ -653,38 +667,22 @@
 	}
 }
 
-/* the meal lies flat, the phone leans back on it (Chipotle's burrito + phone) */
+/* one photo: the meal lies flat, the real app phone leans on it (Chipotle's burrito + phone) */
 .appArt {
-	position: relative;
-	aspect-ratio: 16 / 11;
 	width: 100%;
 }
 
-.appFood {
-	position: absolute;
-	left: -6%;
-	bottom: 2%;
-	width: 88%;
+.appScene {
+	display: block;
+	width: 106%;
+	max-width: none;
 	height: auto;
-	mix-blend-mode: multiply;
-}
-
-.appPhone {
-	position: absolute;
-	right: 4%;
-	bottom: 10%;
-	width: 34%;
-	transform-origin: 50% 100%;
-	rotate: calc(-16deg + var(--p) * 6deg);
-	transition: rotate 0.2s linear;
-	z-index: 1;
-}
-
-.appPhone .realPhone {
-	filter: drop-shadow(-18px 24px 22px rgb(7 26 51 / 0.32));
+	margin-left: -6%;
 }
 
 .appCopy {
+	position: relative;
+	z-index: 1;
 	padding-inline: clamp(1.25rem, 5vw, 4rem);
 
 	@media (width >= 64rem) {

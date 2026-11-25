@@ -274,24 +274,14 @@ export default function RewardsPage() {
 			<section data-progress className={css.app}>
 				<div className={css.appArt}>
 					<img
-						src={MENU('family-20-wings-5-catfish')}
-						alt="Captain Jay's 20 wings and 5 catfish family meal"
-						width={960}
-						height={640}
+						src={`${IMG}/app-scene.webp`}
+						alt="The Captain Jay's app leaning on a Surf & Turf Feast"
+						width={1110}
+						height={670}
 						loading="lazy"
-						data-parallax="0.06"
-						className={css.appFood}
+						data-parallax="0.05"
+						className={css.appScene}
 					/>
-					<div className={css.appPhone}>
-						<img
-							src={`${IMG}/app-phone.webp`}
-							alt="The Captain Jay's app Rewards screen"
-							width={640}
-							height={1227}
-							loading="lazy"
-							className={css.realPhone}
-						/>
-					</div>
 				</div>
 				<div className={css.appCopy}>
 					<h2 data-reveal className={css.appTitle}>
