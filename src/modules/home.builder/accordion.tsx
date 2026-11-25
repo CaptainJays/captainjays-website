@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { ChevronIcon } from '@/ui/home/icons'
 
-/** One item always open (keeps the photo column full), cava.com behaviour. */
+/** Accordion with a photo column. Clicking an open item closes it; the photo stays put. */
 export default function Accordion({
 	id,
 	titles,
@@ -17,6 +17,7 @@ export default function Accordion({
 	images: React.ReactNode[]
 }) {
 	const [open, setOpen] = useState(0)
+	const [shown, setShown] = useState(0) // photo stays on the last item opened
 
 	return (
 		<div className="hp-build__body">
@@ -30,7 +31,10 @@ export default function Accordion({
 								id={`${id}-h-${i}`}
 								aria-expanded={i === open}
 								aria-controls={`${id}-p-${i}`}
-								onClick={() => setOpen(i)}
+								onClick={() => {
+									setOpen(i === open ? -1 : i)
+									setShown(i)
+								}}
 							>
 								<span>{title}</span>
 								<ChevronIcon />
@@ -44,7 +48,7 @@ export default function Accordion({
 			</div>
 			<div className="hp-build__image" aria-hidden="true">
 				{images.map((img, i) => (
-					<div key={i} data-active={i === open}>
+					<div key={i} data-active={i === shown}>
 						{img}
 					</div>
 				))}

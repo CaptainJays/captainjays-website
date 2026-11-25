@@ -73,7 +73,13 @@ export const AndroidIcon = ({ size = 16, ...p }: P) => (
 
 export const Squiggle = (p: P) => (
 	<svg width="304" height="152" viewBox="0 0 304 152" fill="none" aria-hidden focusable={false} {...p}>
-		<path d="M2 64C20 40 44 30 64 34c28 6 46 36 40 54-6 14-24 8-32-8-10-20-2-50 24-42 24 8 48 52 62 88" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-		<path d="M146 115l12 13 6-17" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+		<path
+			d="M3 79C9 62 26 48 44 46c30-3 74 30 66 54-7 21-44 10-60-14-14-22-6-48 20-52 34-5 76 38 84 86"
+			stroke="currentColor"
+			strokeWidth="2.6"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+		/>
+		<path d="M141.5 107.5 154 122l9.5-17" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
 	</svg>
 )

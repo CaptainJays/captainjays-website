@@ -37,6 +37,9 @@ export default ({ of = [] }: { of?: Array<{ type: string }> } = {}) =>
 			{ type: 'home.builder' },
 			{ type: 'home.rewards' },
 			{ type: 'home.bento' },
+			{ type: 'hero.centered' },
+			{ type: 'split-blocks' },
+			{ type: 'cta-band' },
 			...of,
 		],
 		options: {
@@ -66,6 +69,9 @@ export default ({ of = [] }: { of?: Array<{ type: string }> } = {}) =>
 					{
 						name: "captain jay's",
 						of: [
+							'hero.centered',
+							'split-blocks',
+							'cta-band',
 							'hero.carousel',
 							'ticker',
 							'menu-showcase',

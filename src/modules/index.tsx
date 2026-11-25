@@ -22,6 +22,9 @@ import HomePromoSlider from '@/modules/home.promo-slider'
 import HomeBuilder from '@/modules/home.builder'
 import HomeRewards from '@/modules/home.rewards'
 import HomeBento from '@/modules/home.bento'
+import HeroCentered from '@/modules/hero.centered'
+import SplitBlocks from '@/modules/split-blocks'
+import CtaBand from '@/modules/cta-band'
 import HeroCover from '@/modules/hero.cover'
 import HeroSplit from '@/modules/hero.split'
 import ImageGallery from '@/modules/image-gallery'
@@ -74,6 +77,9 @@ const MODULES_MAP = {
 	'home.builder': HomeBuilder,
 	'home.rewards': HomeRewards,
 	'home.bento': HomeBento,
+	'hero.centered': HeroCentered,
+	'split-blocks': SplitBlocks,
+	'cta-band': CtaBand,
 } as const
 
 export default function ({

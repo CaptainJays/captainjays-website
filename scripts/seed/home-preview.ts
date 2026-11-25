@@ -60,7 +60,6 @@ async function run() {
 			_type: 'home.hero',
 			heading: 'Boneless just got bolder',
 			text: 'Boneless wing dings, sauced in your favorite flavor.',
-			sticker: 'Fried to order!',
 			image: await img('hero-boneless', 'Stack of sauced boneless wing dings'),
 			ctas: cta(ext('Order now', ORDER)),
 		},
