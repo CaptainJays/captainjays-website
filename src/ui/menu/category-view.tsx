@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { MENUS, type MenuCategory, type MenuKey } from '@/content/menu'
-import { cn } from '@/lib/utils'
 import ItemGrid from './item-grid'
+import { OpenMenuButton } from './menu-drawer'
 import MenuImage from './menu-image'
 import OrderButton from './order-button'
 import Reveal from './reveal'
@@ -19,7 +19,7 @@ export default function CategoryView({ menuKey, cat }: { menuKey: MenuKey; cat: 
 	return (
 		<div className="mn">
 			<Reveal />
-			<header className="mx-auto max-w-7xl px-4 pt-8 pb-8 text-center md:px-8 md:pt-12 md:pb-10">
+			<header className="mx-auto max-w-7xl px-4 pt-8 pb-4 text-center md:px-8 md:pt-12 md:pb-10">
 				<nav aria-label="Breadcrumb" className="mn-crumbs mn-in">
 					<Link href="/menu">Menu</Link>
 					<span aria-hidden>/</span>
@@ -33,25 +33,15 @@ export default function CategoryView({ menuKey, cat }: { menuKey: MenuKey; cat: 
 				<p className="mn-note mn-in" style={{ '--d': '120ms' } as Vars}>
 					Price and availability may vary by location.
 				</p>
+				<div className="mn-in mt-6 flex flex-wrap justify-center gap-3" style={{ '--d': '180ms' } as Vars}>
+					<OpenMenuButton className="mn-btn mn-btn--outline mn-btn--md">
+						<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden className="mr-2">
+							<path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+						</svg>
+						All {menu.short.toLowerCase()} categories
+					</OpenMenuButton>
+				</div>
 			</header>
-
-			{/* category nav */}
-			<nav aria-label={`${menu.title} categories`} className="mn-catnav sticky-below-header">
-				<ul className="no-scrollbar mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 md:px-8">
-					{menu.categories.map((c) => (
-						<li key={c.id} className="shrink-0">
-							<Link
-								href={`/menu/${menuKey}/${c.id}`}
-								aria-current={c.id === cat.id ? 'page' : undefined}
-								className={cn('mn-chip', c.id === cat.id && 'is-on')}
-								scroll={false}
-							>
-								{c.title}
-							</Link>
-						</li>
-					))}
-				</ul>
-			</nav>
 
 			<div className="mx-auto w-full max-w-7xl px-4 pt-8 pb-24 md:px-8 md:pt-10">
 				{/* featured item */}

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { MENUS } from '@/content/menu'
-import MenuLanding from '@/ui/menu/menu-landing'
+import { MenuPicker } from '@/ui/menu/menu-landing'
 import MenuSchema from '@/ui/menu/menu-schema'
 
 export const metadata: Metadata = {
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function Page() {
 	return (
 		<>
-			<MenuLanding menuKey="fried" />
+			<MenuPicker />
 			<MenuSchema menu={MENUS.fried} path="/menu" />
 		</>
 	)

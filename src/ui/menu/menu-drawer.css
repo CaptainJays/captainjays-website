@@ -1,0 +1,366 @@
+/*
+ * Header "Menu" drawer (Chick-fil-A pattern): a left panel under the header listing every
+ * category with a thumbnail; the rest of the page dims and blurs. Detroit Lions colors.
+ */
+.mnd {
+	--mnd-blue: #0076b6;
+	--mnd-ink: #0a0c0e;
+	--mnd-silver: #b0b7bc;
+	--mnd-surface: #f2f4f5;
+	--mnd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--mnd-top: calc(var(--announcement-height, 0px) + var(--header-height, 5rem));
+
+	position: fixed;
+	inset: 0;
+	z-index: 55; /* under the header (60), so the nav stays visible like CFA */
+	visibility: hidden;
+	pointer-events: none;
+	font-family: var(--font-sans);
+	transition: visibility 0s linear 0.45s;
+
+	&[data-open] {
+		visibility: visible;
+		pointer-events: auto;
+		transition-delay: 0s;
+	}
+}
+
+.mnd-scrim {
+	position: absolute;
+	inset: 0;
+	background: rgb(10 12 14 / 0.42);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	opacity: 0;
+	transition: opacity 0.35s ease;
+
+	.mnd[data-open] & {
+		opacity: 1;
+	}
+}
+
+.mnd-panel {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	display: flex;
+	flex-direction: column;
+	width: min(30rem, 100%);
+	padding-top: var(--mnd-top);
+	background: #fff;
+	box-shadow: 24px 0 60px rgb(10 12 14 / 0.18);
+	translate: -100% 0;
+	transition: translate 0.45s var(--mnd-ease);
+
+	.mnd[data-open] & {
+		translate: 0 0;
+	}
+}
+
+/* ── step 1: pick a menu ── */
+.mnd-step {
+	animation: mnd-step 0.45s var(--mnd-ease) both;
+}
+@keyframes mnd-step {
+	from {
+		opacity: 0;
+		translate: 16px 0;
+	}
+}
+
+.mnd-kicker {
+	padding: 0 1.5rem;
+	font-size: 0.75rem;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #6b7177;
+}
+.mnd-title {
+	padding: 0.35rem 1.5rem 1rem;
+	font-size: 1.75rem;
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.03em;
+	color: var(--mnd-blue);
+}
+
+.mnd-pick {
+	display: grid;
+	gap: 1rem;
+	margin: 0;
+	padding: 0 1.5rem;
+	list-style: none;
+
+	li {
+		opacity: 0;
+		translate: 0 12px;
+		transition:
+			opacity 0.4s ease,
+			translate 0.5s var(--mnd-ease);
+		transition-delay: calc(0.12s + var(--i) * 0.08s);
+
+		.mnd[data-open] & {
+			opacity: 1;
+			translate: 0 0;
+		}
+	}
+}
+
+.mnd-card {
+	position: relative;
+	display: block;
+	width: 100%;
+	overflow: hidden;
+	border-radius: 1.25rem;
+	background: var(--mnd-ink);
+	color: #fff;
+	text-align: left;
+	box-shadow: 0 10px 30px rgb(10 12 14 / 0.12);
+	transition: box-shadow 0.3s;
+
+	&:hover,
+	&:focus-visible {
+		box-shadow: 0 16px 40px rgb(0 118 182 / 0.28);
+		outline: none;
+	}
+	&:focus-visible {
+		outline: 3px solid var(--mnd-blue);
+		outline-offset: 3px;
+	}
+}
+.mnd-card__img {
+	display: block;
+	aspect-ratio: 16 / 8;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: scale 0.6s var(--mnd-ease);
+	}
+	.mnd-card:hover & img {
+		scale: 1.05;
+	}
+}
+.mnd-card__text {
+	position: absolute;
+	inset: auto 0 0;
+	display: grid;
+	gap: 0.15rem;
+	padding: 3rem 4.5rem 1.1rem 1.25rem;
+	background: linear-gradient(to top, rgb(10 12 14 / 0.85), transparent);
+}
+.mnd-card__name {
+	font-size: 1.5rem;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+}
+.mnd-card__sub {
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: #d6dadd;
+}
+.mnd-card__go {
+	position: absolute;
+	right: 1.1rem;
+	bottom: 1.1rem;
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: 999px;
+	background: var(--mnd-blue);
+	font-size: 1.15rem;
+	font-weight: 700;
+	transition: translate 0.3s var(--mnd-ease);
+
+	.mnd-card:hover & {
+		translate: 4px 0;
+	}
+}
+
+/* ── step 2: back link ── */
+.mnd-back {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	margin: 0 1.5rem;
+	padding: 0.4rem 0;
+	font-size: 0.9rem;
+	font-weight: 700;
+	color: #4a5056;
+
+	&:hover,
+	&:focus-visible {
+		color: var(--mnd-blue);
+	}
+}
+
+/* ── category list ── */
+.mnd-scroll {
+	flex: 1;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 1.5rem 0 2rem;
+}
+
+.mnd-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		opacity: 0;
+		translate: -12px 0;
+		transition:
+			opacity 0.4s ease,
+			translate 0.45s var(--mnd-ease);
+		transition-delay: calc(0.08s + var(--i) * 0.022s);
+
+		.mnd[data-open] & {
+			opacity: 1;
+			translate: 0 0;
+		}
+	}
+}
+
+.mnd-row {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	padding: 0.6rem 1.5rem;
+	color: var(--mnd-ink);
+	transition:
+		background-color 0.2s,
+		color 0.2s;
+
+	&:hover,
+	&:focus-visible {
+		background: var(--mnd-surface);
+		color: var(--mnd-blue);
+		outline: none;
+	}
+	&[aria-current='page'] {
+		color: var(--mnd-blue);
+		box-shadow: inset 4px 0 0 var(--mnd-blue);
+	}
+}
+
+.mnd-thumb {
+	flex: none;
+	width: 3.5rem;
+	height: 3.5rem;
+	overflow: hidden;
+	border-radius: 0.875rem;
+	background: var(--mnd-surface);
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		mix-blend-mode: multiply;
+		transition: scale 0.4s var(--mnd-ease);
+	}
+	.mnd-row:hover & img {
+		scale: 1.08;
+	}
+}
+
+.mnd-name {
+	font-size: 1.375rem;
+	font-weight: 800;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+}
+
+.mnd-all {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	margin: 1rem 1.5rem 0;
+	padding: 0.75rem 1.4rem;
+	border-radius: 999px;
+	background: var(--mnd-blue);
+	color: #fff;
+	font-size: 0.95rem;
+	font-weight: 700;
+	transition: background-color 0.2s;
+
+	&::after {
+		content: '→';
+		transition: translate 0.25s var(--mnd-ease);
+	}
+	&:hover {
+		background: #005a8c;
+	}
+	&:hover::after {
+		translate: 3px 0;
+	}
+}
+
+.mnd-rule {
+	margin: 1.75rem 1.5rem 1rem;
+	border: 0;
+	border-top: 1px solid rgb(176 183 188 / 0.6);
+}
+
+.mnd-foot {
+	display: block;
+	padding: 0.25rem 1.5rem;
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: #4a5056;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+
+	&:hover {
+		color: var(--mnd-blue);
+	}
+}
+
+/* ── Fresh Market (coming soon) ── */
+.mnd-soon {
+	padding: 0 1.5rem;
+}
+.mnd-soon__tag {
+	display: inline-block;
+	padding: 0.3rem 0.75rem;
+	border-radius: 999px;
+	background: var(--mnd-surface);
+	color: var(--mnd-blue);
+	font-size: 0.75rem;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.mnd-soon__body {
+	margin-top: 0.5rem;
+	color: #3d4247;
+	line-height: 1.55;
+}
+.mnd-soon .mnd-all {
+	margin-inline: 0;
+}
+
+html.mnd-lock {
+	overflow: hidden;
+}
+
+/* the open nav item keeps its hover pill look */
+.hp-nav__link.is-open {
+	background: var(--hp-gold-soft, rgb(0 118 182 / 0.1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mnd-panel,
+	.mnd-scrim,
+	.mnd-list li,
+	.mnd-pick li,
+	.mnd-step {
+		animation: none !important;
+		transition-duration: 0.01s !important;
+		transition-delay: 0s !important;
+	}
+}

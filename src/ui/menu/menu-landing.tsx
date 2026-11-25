@@ -53,6 +53,62 @@ export default function MenuLanding({ menuKey }: { menuKey: MenuKey }) {
 	)
 }
 
+/** /menu: we have two menus, so guests pick one first (Fried or Fresh Market). */
+export function MenuPicker() {
+	const picks = [
+		{
+			key: 'fried' as const,
+			photo: '/images/menu/cover-specials',
+			alt: 'Fried fish, shrimp and wings from Captain Jay’s',
+			sub: `${MENUS.fried.categories.length} categories · wings, tenders, fish, shrimp and more`,
+			cta: 'See the Fried Menu',
+		},
+		{
+			key: 'fresh' as const,
+			photo: '/images/menu/cover-fresh',
+			alt: 'Fresh chicken wings, legs, breast and thigh on wooden boards',
+			sub: 'Fresh fish, shrimp and chicken by the piece',
+			cta: 'Coming soon',
+		},
+	]
+	return (
+		<div className="mn">
+			<Reveal />
+			<header className="mx-auto max-w-7xl px-4 pt-10 pb-10 text-center md:px-8 md:pt-16 md:pb-14">
+				<h1 className="mn-h1 mn-in">Captain Jay’s Menu</h1>
+				<p className="mn-note mn-in" style={{ '--d': '80ms' } as Vars}>
+					We have two menus. Pick one to get started.
+				</p>
+			</header>
+			<ul className="mx-auto grid w-full max-w-7xl gap-6 px-4 pb-24 md:grid-cols-2 md:gap-8 md:px-8">
+				{picks.map((p, i) => (
+					<li key={p.key} data-reveal className="mn-rise" style={{ '--d': `${i * 110}ms` } as Vars}>
+						<Link href={`/menu/${p.key}`} className="mn-pick mn-zoom group">
+							{/* eslint-disable-next-line @next/next/no-img-element */}
+							<img
+								src={`${p.photo}-800.webp`}
+								srcSet={`${p.photo}-800.webp 800w, ${p.photo}-1400.webp 1400w`}
+								sizes="(min-width: 768px) 46vw, 100vw"
+								alt={p.alt}
+								fetchPriority="high"
+								decoding="async"
+								className="mn-pick__img"
+							/>
+							<span className="mn-pick__text">
+								<span className="mn-pick__name">{MENUS[p.key].title}</span>
+								<span className="mn-pick__sub">{p.sub}</span>
+								<span className={cn('mn-btn mn-btn--md mt-3 self-start', p.key === 'fried' ? 'mn-btn--solid' : 'mn-pick__soon')}>
+									{p.cta}
+								</span>
+							</span>
+						</Link>
+					</li>
+				))}
+			</ul>
+		</div>
+	)
+}
+
 export function MenuTitle({ title, menuKey, sub }: { title: string; menuKey: MenuKey; sub?: React.ReactNode }) {
 	return (
 		<header className="mx-auto max-w-7xl px-4 pt-10 pb-10 text-center md:px-8 md:pt-16 md:pb-14">

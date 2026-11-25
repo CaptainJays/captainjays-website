@@ -44,6 +44,13 @@ export default function NavShell({
 
 	useEffect(() => setOpen(false), [pathname])
 
+	// the Menu drawer folds the mobile list away when it opens
+	useEffect(() => {
+		const close = () => setOpen(false)
+		window.addEventListener('cj:close-nav', close)
+		return () => window.removeEventListener('cj:close-nav', close)
+	}, [])
+
 	// sliding hover pill: moved with transform/width straight on the DOM (no re-renders)
 	const linksRef = useRef<HTMLUListElement>(null)
 	const glideRef = useRef<HTMLLIElement>(null)
