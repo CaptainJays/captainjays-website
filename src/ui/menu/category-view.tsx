@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { MENUS, type MenuCategory, type MenuKey } from '@/content/menu'
 import { cn } from '@/lib/utils'
+import Glide from '@/ui/glide'
 import ItemGrid from './item-grid'
 import MenuImage from './menu-image'
 import OrderButton from './order-button'
@@ -37,7 +38,8 @@ export default function CategoryView({ menuKey, cat }: { menuKey: MenuKey; cat: 
 
 			{/* category nav */}
 			<nav aria-label={`${menu.title} categories`} className="mn-catnav sticky-below-header">
-				<ul className="no-scrollbar mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 md:px-8">
+				<ul className="no-scrollbar relative mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 md:px-8">
+					<Glide as="li" item=".mn-chip" active=".is-on" className="mn-chip-glide" />
 					{menu.categories.map((c) => (
 						<li key={c.id} className="shrink-0">
 							<Link

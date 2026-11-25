@@ -39,6 +39,12 @@
 :root:has(.hp-banner) { --announcement-height: 50px; }
 @media (max-width: 767px) { :root:has(.hp-banner) { --announcement-height: 64px; } }
 
+/* Lions-blue arrow cursor on mouse/trackpad devices. Native CSS cursor: no JS, no lag,
+   falls back to the system arrow; links/buttons keep the hand, text fields keep the I-beam. */
+@media (pointer: fine) {
+	html { cursor: url('/cursors/pointer.svg') 8 2, auto; }
+}
+
 /* cream page, like cava.com: the glass nav reads the same on every route */
 body { background: var(--hp-cream); }
 
@@ -355,6 +361,7 @@ body { background: var(--hp-cream); }
 	translate: 0 0;
 	transition-delay: 0s;
 }
+.hp-nav__menu > li:not(.hp-nav__menu-glide) { position: relative; z-index: 1; }
 .hp-nav__menu a {
 	display: block;
 	padding: 12px 16px;
@@ -363,7 +370,25 @@ body { background: var(--hp-cream); }
 	font: 400 16px/22.4px var(--hp-f-body);
 	text-decoration: none;
 }
-.hp-nav__menu a:hover { background: var(--hp-gold-soft); }
+/* gliding pill in dropdowns, same feel as the top-level links */
+.hp-nav__menu-glide {
+	position: absolute;
+	top: 0;
+	left: 8px;
+	right: 8px;
+	height: var(--h, 0px);
+	border-radius: 16px;
+	background: var(--hp-gold-soft);
+	translate: 0 var(--y, 0px);
+	opacity: 0;
+	pointer-events: none;
+	transition:
+		translate 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+		height 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+		opacity 0.2s ease;
+}
+.hp-nav__menu-glide[data-on='true'] { opacity: 1; }
+.hp-nav__menu-glide[data-instant] { transition: opacity 0.2s ease; }
 
 .hp-nav__store {
 	display: flex;
@@ -377,6 +402,35 @@ body { background: var(--hp-cream); }
 .hp-nav__store:hover { text-decoration: underline; }
 
 .hp-nav__order { width: 128px; }
+
+/* ==========================================================================
+   Gliding highlight pill (src/ui/glide.tsx), reused wherever something is highlighted
+   ========================================================================== */
+.glide {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 0;
+	width: var(--w, 0px);
+	height: var(--h, 0px);
+	border-radius: 999px;
+	background: var(--glide-bg, var(--hp-gold-soft));
+	box-shadow: var(--glide-ring, none);
+	translate: var(--x, 0px) var(--y, 0px);
+	opacity: 0;
+	pointer-events: none;
+	list-style: none;
+	transition:
+		translate 0.55s cubic-bezier(0.25, 1, 0.5, 1),
+		width 0.55s cubic-bezier(0.25, 1, 0.5, 1),
+		height 0.55s cubic-bezier(0.25, 1, 0.5, 1),
+		opacity 0.2s ease;
+}
+.glide[data-on='true'] { opacity: 1; }
+.glide[data-instant] { transition: opacity 0.2s ease; }
+@media (prefers-reduced-motion: reduce) {
+	.glide { transition: opacity 0.2s ease; }
+}
 
 /* ==========================================================================
    Hero
@@ -1112,7 +1166,9 @@ body { background: var(--hp-cream); }
 	.hp-nav__links,
 	.hp-nav__store span { display: none; }
 	.hp-nav__hamburger { display: inline-flex; flex: none; }
-	.hp-nav__glide { display: none; }
+	.hp-nav__glide,
+	.hp-nav__menu-glide { display: none; }
+	.hp-nav__menu a:hover { background: var(--hp-gold-soft); }
 	.hp-nav__logo { padding: 0 4px; }
 
 	.hp-nav.menu-open .hp-nav__links {
@@ -1300,7 +1356,8 @@ body { background: var(--hp-cream); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.hp-nav__glide { transition: opacity 0.2s ease; }
+	.hp-nav__glide,
+	.hp-nav__menu-glide { transition: opacity 0.2s ease; }
 	.hp-hero__media img,
 	.hp-ticker__track { animation: none; }
 }

@@ -8,7 +8,11 @@ export default function Reveal() {
 		// keep the current category chip in view on small screens
 		const chip = document.querySelector<HTMLElement>('.mn-chip.is-on')
 		const row = chip?.closest('ul')
-		if (chip && row) row.scrollLeft = chip.offsetLeft - row.clientWidth / 2 + chip.offsetWidth / 2
+		if (chip && row) {
+			// measure against the row itself (chips sit in positioned <li>s for the glide pill)
+			const left = chip.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft
+			row.scrollLeft = left - row.clientWidth / 2 + chip.offsetWidth / 2
+		}
 
 		const els = [...document.querySelectorAll<HTMLElement>('[data-reveal]:not([data-in])')]
 		if (!('IntersectionObserver' in window)) {

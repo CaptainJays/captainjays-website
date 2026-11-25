@@ -66,6 +66,7 @@ async function CachedHeader({ perspective, stega }: DynamicFetchOptions) {
 							<ChevronIcon size={16} />
 						</button>
 						<ul className="hp-nav__menu">
+							<li className="hp-nav__menu-glide" aria-hidden="true" role="presentation" />
 							{(item as LinkList).links?.map((link, i) => (
 								<li key={i}>
 									<SanityLink link={link as SanityLinkType} />

@@ -47,7 +47,28 @@ export default function NavShell({
 	// sliding hover pill: moved with transform/width straight on the DOM (no re-renders)
 	const linksRef = useRef<HTMLUListElement>(null)
 	const glideRef = useRef<HTMLLIElement>(null)
+	// same gliding pill inside each dropdown (moves vertically between its links)
+	const menuGlideTo = (target: EventTarget) => {
+		const link = (target as HTMLElement).closest?.('.hp-nav__menu a') as HTMLElement | null
+		const menu = link?.closest('.hp-nav__menu') as HTMLElement | null
+		const pill = menu?.querySelector<HTMLElement>('.hp-nav__menu-glide')
+		if (!link || !menu || !pill) return false
+		const from = menu.getBoundingClientRect()
+		const to = link.getBoundingClientRect()
+		const shown = pill.dataset.on === 'true'
+		if (!shown) pill.dataset.instant = 'true'
+		pill.style.setProperty('--y', `${to.top - from.top}px`)
+		pill.style.setProperty('--h', `${to.height}px`)
+		pill.dataset.on = 'true'
+		if (!shown) requestAnimationFrame(() => delete pill.dataset.instant)
+		return true
+	}
+	const hideMenuGlides = () =>
+		linksRef.current?.querySelectorAll<HTMLElement>('.hp-nav__menu-glide').forEach((p) => (p.dataset.on = 'false'))
+
 	const glideTo = (target: EventTarget) => {
+		if (menuGlideTo(target)) return
+		if (!(target as HTMLElement).closest?.('.hp-nav__menu')) hideMenuGlides()
 		const pill = glideRef.current
 		const list = linksRef.current
 		const link = (target as HTMLElement).closest?.('.hp-nav__link') as HTMLElement | null
@@ -64,6 +85,7 @@ export default function NavShell({
 	}
 	const hideGlide = () => {
 		if (glideRef.current) glideRef.current.dataset.on = 'false'
+		hideMenuGlides()
 	}
 
 	useEffect(() => {

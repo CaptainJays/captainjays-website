@@ -1,7 +1,9 @@
 import Link from 'next/link'
+import { Fragment } from 'react'
 import { MENUS, type MenuCategory, type MenuKey } from '@/content/menu'
 import { cn } from '@/lib/utils'
 import MenuImage from './menu-image'
+import FreshPanel, { FreshPanelButton } from './fresh-panel'
 import OrderButton from './order-button'
 import Reveal from './reveal'
 import './menu.css'
@@ -10,8 +12,12 @@ type Vars = React.CSSProperties & Record<`--${string}`, string | number>
 
 /** Chick-fil-A style menu landing: centered title, menu switch, then category blocks. */
 export default function MenuLanding({ menuKey }: { menuKey: MenuKey }) {
-	const menu = MENUS[menuKey]
-	const cats = menu.categories
+	const fresh = menuKey === 'fresh'
+	// Fresh Market stores sell the fresh-by-the-piece counter plus the full hot menu
+	// (store 101's online menu matches the fried menu category for category)
+	const all = fresh ? [...MENUS.fresh.categories, ...MENUS.fried.categories] : MENUS.fried.categories
+	const specials = all.find((c) => c.id === 'specials')
+	const cats = all.filter((c) => c.id !== 'specials')
 
 	// rhythm like chick-fil-a.com/menu: one wide feature, then pairs of cards, repeat
 	const blocks: ({ type: 'feature'; cat: MenuCategory; flip: boolean } | { type: 'pair'; cats: MenuCategory[] })[] = []
@@ -30,19 +36,26 @@ export default function MenuLanding({ menuKey }: { menuKey: MenuKey }) {
 	return (
 		<div className="mn">
 			<Reveal />
-			<MenuTitle title="Captain Jay’s Menu" menuKey={menuKey} />
+			<MenuTitle title={fresh ? 'Fresh Market Menu' : 'Fried Menu'} />
+			<FreshPanel />
 
 			<div className="mx-auto w-full max-w-7xl space-y-6 px-4 pb-24 md:space-y-8 md:px-8">
+				{!fresh && specials && <SpecialsRow cat={specials} />}
+				{!fresh && <FreshBlock />}
 				{cats.length === 0 ? (
 					<ComingSoon />
 				) : (
 					blocks.map((b, bi) =>
 						b.type === 'feature' ? (
-							<FeatureBlock key={b.cat.id} cat={b.cat} menuKey={menuKey} flip={b.flip} eager={bi === 0} />
+							<Fragment key={b.cat.id}>
+								<FeatureBlock cat={b.cat} menuKey={keyFor(b.cat)} flip={b.flip} eager={fresh && bi === 0} />
+								{/* on the Fresh page, the hot menu follows the fresh counter */}
+								{fresh && bi === 0 && specials && <SpecialsRow cat={specials} />}
+							</Fragment>
 						) : (
 							<div key={bi} className="grid gap-6 md:grid-cols-2 md:gap-8">
 								{b.cats.map((c, ci) => (
-									<CategoryCard key={c.id} cat={c} menuKey={menuKey} index={ci} />
+									<CategoryCard key={c.id} cat={c} menuKey={keyFor(c)} index={ci} />
 								))}
 							</div>
 						),
@@ -53,26 +66,61 @@ export default function MenuLanding({ menuKey }: { menuKey: MenuKey }) {
 	)
 }
 
-export function MenuTitle({ title, menuKey, sub }: { title: string; menuKey: MenuKey; sub?: React.ReactNode }) {
+/** fresh-counter categories live under /menu/fresh, everything else under /menu/fried */
+const FRESH_IDS = new Set(MENUS.fresh.categories.map((c) => c.id))
+const keyFor = (cat: MenuCategory): MenuKey => (FRESH_IDS.has(cat.id) ? 'fresh' : 'fried')
+
+/** This week's specials as a row of product cards (scrolls sideways on phones). */
+function SpecialsRow({ cat }: { cat: MenuCategory }) {
+	const href = `/menu/fried/${cat.id}`
+	const items = cat.items.filter((x) => x.image).slice(0, 4)
+	return (
+		<section aria-labelledby="specials-title" className="mn-specials">
+			<div className="mn-specials__head mn-in">
+				<div>
+					<p className="mn-eyebrow">This week</p>
+					<h2 id="specials-title" className="mn-h2">
+						Specials
+					</h2>
+				</div>
+				<Link href={href} className="mn-btn mn-btn--outline mn-btn--md">
+					All {cat.items.length} specials
+				</Link>
+			</div>
+			<ul className="mn-specials__row">
+				{items.map((item, n) => (
+					<li key={item.id} className="mn-special mn-in" style={{ '--d': `${120 + n * 70}ms` } as Vars}>
+						<Link href={href} className="mn-special__img" tabIndex={-1} aria-hidden>
+							<MenuImage
+								slug={item.image}
+								alt=""
+								priority={n < 2}
+								sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 78vw"
+								className="size-full object-contain"
+							/>
+							{item.badge === 'new' && <span className="mn-special__badge">New</span>}
+						</Link>
+						<div className="mn-special__body">
+							<h3 className="mn-special__name">{item.name}</h3>
+							{item.description && <p className="mn-special__desc">{item.description}</p>}
+						</div>
+						<OrderButton size="sm" className="mn-special__order" ariaLabel={`Order ${item.name}`} />
+					</li>
+				))}
+			</ul>
+		</section>
+	)
+}
+
+export function MenuTitle({ title, sub }: { title: string; sub?: React.ReactNode }) {
 	return (
 		<header className="mx-auto max-w-7xl px-4 pt-10 pb-10 text-center md:px-8 md:pt-16 md:pb-14">
-			<h1 className="mn-h1 mn-in">{title}</h1>
+			<h1 className="mn-h1 mn-in">
+				<span>{title}</span>
+			</h1>
 			<p className="mn-note mn-in" style={{ '--d': '80ms' } as Vars}>
-				{sub ?? 'Price and availability may vary by location.'}
+				{sub ?? 'Prices and availability vary by location.'}
 			</p>
-			<nav aria-label="Choose a menu" className="mn-switch mn-in" style={{ '--d': '160ms' } as Vars}>
-				{(['fried', 'fresh'] as const).map((k) => (
-					<Link
-						key={k}
-						href={`/menu/${k}`}
-						aria-current={k === menuKey ? 'page' : undefined}
-						className={cn('mn-switch__opt', k === menuKey && 'is-on')}
-						scroll={false}
-					>
-						{MENUS[k].title}
-					</Link>
-				))}
-			</nav>
 		</header>
 	)
 }
@@ -161,6 +209,50 @@ function CategoryCard({ cat, menuKey, index }: { cat: MenuCategory; menuKey: Men
 				<div className="mt-auto pt-2">
 					<Link href={href} className="mn-btn mn-btn--solid mn-btn--md">
 						View all {cat.title.toLowerCase()}
+					</Link>
+				</div>
+			</div>
+		</section>
+	)
+}
+
+/** Fresh Market + EBT block on the fried menu; opens the side panel. */
+function FreshBlock() {
+	const fresh = MENUS.fresh.categories.filter((c) => c.ebt)
+	return (
+		<section data-reveal aria-labelledby="f-fresh-market" className="mn-feature mn-feature--fresh mn-rise is-flip">
+			<FreshPanelButton className="mn-feature__photo mn-zoom">
+				{/* eslint-disable-next-line @next/next/no-img-element */}
+				<img
+					src="/images/menu/cover-fresh-800.webp"
+					srcSet="/images/menu/cover-fresh-800.webp 800w, /images/menu/cover-fresh-1400.webp 1400w"
+					sizes="(min-width: 768px) 50vw, 100vw"
+					alt="Fresh chicken wings, legs, breast and thigh on wooden boards"
+					loading="lazy"
+					decoding="async"
+					className="size-full object-cover"
+				/>
+			</FreshPanelButton>
+			<div className="mn-feature__panel">
+				<p className="mn-eyebrow">
+					Fresh Market <span className="mn-ebt">EBT</span>
+				</p>
+				<h2 id="f-fresh-market" className="mn-h2">
+					You buy. We fry.
+				</h2>
+				<p className="mn-body">
+					Fresh fish, shrimp and chicken by the piece at our Fresh Market stores. Take it home raw or have it
+					fried while you wait. EBT covers the raw items.
+				</p>
+				<ul className="mn-fresh-list">
+					{fresh.map((c) => (
+						<li key={c.id}>{c.title}</li>
+					))}
+				</ul>
+				<div className="flex flex-wrap gap-3">
+					<FreshPanelButton className="mn-btn mn-btn--solid mn-btn--md">See the Fresh Market menu</FreshPanelButton>
+					<Link href="/locations?fresh=1" className="mn-btn mn-btn--outline mn-btn--md">
+						Find a Fresh Market
 					</Link>
 				</div>
 			</div>

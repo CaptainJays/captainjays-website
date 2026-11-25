@@ -19,7 +19,8 @@ export default function OrderButton({
 	return (
 		<Link
 			href={ORDER_HREF}
-			aria-label={ariaLabel}
+			// spoken name starts with the visible label (WCAG 2.5.3), e.g. "Order now: Catfish Fillet"
+			aria-label={ariaLabel ? `${label}: ${ariaLabel.replace(/^Order\s+/i, '')}` : undefined}
 			className={cn('mn-btn', variant === 'outline' ? 'mn-btn--outline' : 'mn-btn--solid', `mn-btn--${size}`, className)}
 		>
 			{label}

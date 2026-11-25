@@ -45,17 +45,11 @@ const FRIED_COVERS: Record<string, string> = {
 	'spices-and-breading': 'lemon-pepper-bottle-5-5oz',
 }
 
-/** categories with a real lifestyle photo (scripts: public/images/menu/cover-<id>-{800,1400}.webp) */
-const FRIED_PHOTOS = new Set([
-	'specials',
-	'combos',
-	'family-orders',
-	'whole-wings',
-	'legs-and-thighs',
-	'tenders',
-	'fresh-fish',
-	'shrimp',
-])
+/**
+ * categories with a real lifestyle photo (scripts: public/images/menu/cover-<id>-{800,1400}.webp).
+ * Combos, fish, shrimp and legs & thighs use their product shot instead of the red box photo (owner's call).
+ */
+const FRIED_PHOTOS = new Set(['specials', 'family-orders', 'whole-wings', 'tenders'])
 
 /** Items from the 2026 menu boards that the online ordering menu doesn't list. */
 const EXTRA_FRIED: Record<string, MenuItem[]> = {
@@ -95,9 +89,9 @@ export const MENUS: Record<
 		key: 'fresh',
 		title: 'Fresh Market Menu',
 		short: 'Fresh',
-		tagline: 'Coming soon.',
+		tagline: 'You buy, we fry.',
 		description:
-			'Fresh fish, shrimp and chicken by the piece, to cook at home or have us fry for you. The full Fresh Market menu is on its way.',
+			'Fresh fish, shrimp and chicken by the piece at Captain Jay’s Fresh Market stores. Take it home raw or have it fried while you wait. EBT accepted on fresh items.',
 		categories: FRESH_CATEGORIES,
 	},
 }
