@@ -201,6 +201,62 @@
 	}
 }
 
+/* ───── /menu: pick a menu first ───── */
+.mn-pick {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 4 / 3.4;
+	border-radius: 1.75rem;
+	background: var(--mn-ink);
+	box-shadow: 0 18px 50px -20px rgb(10 12 14 / 0.45);
+	transition: box-shadow 0.4s var(--mn-ease);
+
+	&:hover {
+		box-shadow: 0 26px 60px -18px rgb(0 118 182 / 0.45);
+	}
+	&:focus-visible {
+		outline: 3px solid var(--mn-blue);
+		outline-offset: 4px;
+	}
+	@media (width < 48rem) {
+		aspect-ratio: 4 / 4.2;
+	}
+}
+.mn-pick__img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.mn-pick__text {
+	position: absolute;
+	inset: auto 0 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	padding: 5rem 1.75rem 1.75rem;
+	background: linear-gradient(to top, rgb(10 12 14 / 0.88) 20%, transparent);
+	color: #fff;
+}
+.mn-pick__name {
+	font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.75rem);
+	font-weight: 800;
+	line-height: 1.02;
+	letter-spacing: -0.035em;
+}
+.mn-pick__sub {
+	color: #d6dadd;
+	font-weight: 500;
+}
+.mn-pick__soon {
+	background: rgb(255 255 255 / 0.14);
+	color: #fff;
+	backdrop-filter: blur(6px);
+	box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55);
+}
+
 /* ───── landing: feature block (photo + panel) ───── */
 .mn-feature {
 	display: grid;
@@ -304,41 +360,6 @@
 }
 
 /* ───── category page ───── */
-.mn-catnav {
-	z-index: 10;
-	border-block: 1px solid rgb(176 183 188 / 0.45);
-	background: rgb(255 255 255 / 0.94);
-	backdrop-filter: blur(12px);
-
-	ul {
-		mask-image: linear-gradient(to right, transparent, #000 1rem, #000 calc(100% - 2rem), transparent);
-	}
-}
-
-.mn-chip {
-	display: block;
-	padding: 0.55rem 1.05rem;
-	border-radius: 999px;
-	border: 1.5px solid transparent;
-	font-size: 0.875rem;
-	font-weight: 700;
-	color: #4a5056;
-	transition:
-		background-color 0.25s,
-		color 0.25s,
-		border-color 0.25s;
-
-	&:hover {
-		color: var(--mn-blue);
-		border-color: var(--mn-silver);
-	}
-
-	&.is-on {
-		background: var(--mn-blue);
-		color: #fff;
-	}
-}
-
 .mn-promo {
 	display: grid;
 	overflow: hidden;

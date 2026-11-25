@@ -9,6 +9,8 @@ import type { Cta, LinkList } from '@/sanity/types'
 import { ChevronIcon, ExternalIcon, StorePinIcon } from '@/ui/home/icons'
 import Logo from '@/ui/logo'
 import SanityLink, { type SanityLinkType } from '@/ui/sanity-link'
+import { MENUS } from '@/content/menu'
+import MenuDrawer, { type DrawerCategory } from '@/ui/menu/menu-drawer'
 import NavShell from './nav-shell'
 
 export async function DynamicHeader() {
@@ -23,6 +25,16 @@ export default async function Header(props: DynamicFetchOptions) {
 type NavItem = (SanityLinkType | (LinkList & { _type: 'link.list' })) & {
 	_key: string
 }
+
+// small list for the header Menu drawer (keeps the full menu data out of the client bundle)
+const DRAWER_FRIED: DrawerCategory[] = MENUS.fried.categories.map((c) => {
+	const slug = c.cover ?? c.items.find((x) => x.image)?.image
+	return { id: c.id, title: c.title, thumb: slug ? `/images/menu/${slug}-480.webp` : undefined }
+})
+
+const label = (item: any) => stegaClean(item?.label ?? item?.link?.label ?? '') || ''
+const isMenuItem = (item: any) =>
+	/^(our )?menus?$/i.test(label(item).trim()) || /^\/menu(\/|$)/.test(stegaClean(item?.internal?.slug ?? item?.external ?? '') || '')
 
 const isExternal = (link: any) => stegaClean(link?.type) === 'external' && /^https?:/.test(stegaClean(link?.external) ?? '')
 
@@ -43,6 +55,14 @@ async function CachedHeader({ perspective, stega }: DynamicFetchOptions) {
 		(item) => item._type !== 'link.list' && /rewards/i.test(stegaClean((item as any).label ?? '') || ''),
 	)
 
+	// Menu is built in (CFA-style drawer); a Sanity "Menu" entry takes its place in the order
+	const menuAt = items.findIndex(isMenuItem)
+	const menuLi = (
+		<li key="cj-menu">
+			<MenuDrawer fried={DRAWER_FRIED} />
+		</li>
+	)
+
 	return (
 		<NavShell
 			logo={<Logo className="hp-nav__logo" perspective={perspective} stega={stega} />}
@@ -58,8 +78,11 @@ async function CachedHeader({ perspective, stega }: DynamicFetchOptions) {
 				</>
 			}
 		>
-			{items.map((item) =>
-				item._type === 'link.list' ? (
+			{menuAt < 0 && menuLi}
+			{items.map((item, idx) =>
+				idx === menuAt ? (
+					menuLi
+				) : item._type === 'link.list' ? (
 					<li key={item._key}>
 						<button type="button" className="hp-nav__link" aria-haspopup="true">
 							{stegaClean((item as LinkList).link?.label) || 'Menu'}
