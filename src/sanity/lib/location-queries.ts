@@ -15,5 +15,6 @@ export const LOCATION_SUMMARY_FRAGMENT = groq`
 	ebt,
 	orderUrl,
 	acceptingOnlineOrders,
-	hours
+	hours,
+	storeNumber
 `

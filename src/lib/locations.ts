@@ -30,6 +30,10 @@ export type LocationSummary = {
 	orderUrl?: string | null
 	acceptingOnlineOrders?: boolean | null
 	hours?: HoursRow[] | null
+	storeNumber?: string | null
+	/** e.g. "Greenfield & Joy Rd", used when no street address is known yet */
+	crossStreets?: string | null
+	region?: string | null
 }
 
 const toMinutes = (t?: string | null) => {
@@ -114,8 +118,18 @@ export function distanceMiles(
 
 export const directionsUrl = (l: LocationSummary) =>
 	`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-		[l.address, l.city, l.state, l.zip].filter(Boolean).join(', '),
+		l.address
+			? [l.address, l.city, l.state, l.zip].filter(Boolean).join(', ')
+			: [`Captain Jay's Fish & Chicken ${l.crossStreets ?? l.title}`, l.city, l.state]
+					.filter(Boolean)
+					.join(', '),
 	)}`
+
+/** "1234 Main St, Detroit, MI 48221", or "Near Greenfield & Joy Rd, Detroit, MI" */
+export const addressLine = (l: LocationSummary) =>
+	l.address
+		? `${l.address}, ${[l.city, [l.state, l.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ')}`
+		: `Near ${l.crossStreets ?? l.title}, ${[l.city, l.state].filter(Boolean).join(', ')}`
 
 export const isFreshMarket = (l: Pick<LocationSummary, 'formats'>) =>
 	!!l.formats?.includes('fresh-market')

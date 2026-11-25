@@ -12,6 +12,7 @@ import {
 import { BRAND, orderUrl } from '@/lib/brand'
 import { dev } from '@/lib/env'
 import {
+	addressLine,
 	DAYS,
 	directionsUrl,
 	distanceMiles,
@@ -33,6 +34,7 @@ import { OpenStatus, TodayMarker } from '@/ui/locations/open-status'
 import MenuCard from '@/ui/menu-card'
 import { absoluteUrl, BreadcrumbSchema, JsonLd } from '@/ui/schema'
 import { getLocation, type LocationDetail } from '../data'
+import { FALLBACK_LOCATIONS } from '../stores'
 import { groq } from 'next-sanity'
 
 type Props = PageProps<'/locations/[slug]'>
@@ -114,7 +116,7 @@ async function Cached({ slug, ...options }: { slug: string } & DynamicFetchOptio
 	const fresh = isFreshMarket(l)
 	const order = l.orderUrl || orderUrl(site)
 	const canOrder = l.acceptingOnlineOrders !== false
-	const fullAddress = `${l.address}, ${l.city}, ${l.state} ${l.zip}`
+	const fullAddress = addressLine(l)
 	const faqs = faqsFor(l, fresh)
 	const nearby = l.geo?.lat
 		? all
@@ -376,7 +378,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	if (!l) return {}
 	const fresh = isFreshMarket(l)
 	const title = `${l.title}, ${l.city} — ${fresh ? 'Fresh Market & ' : ''}Fish & Chicken`
-	const description = `Captain Jay’s ${l.title} at ${l.address}, ${l.city}, ${l.state}. ${
+	const description = `Captain Jay’s ${l.title}, ${addressLine(l)}. ${
 		fresh ? 'Fresh seafood & chicken, You Buy, We Fry®' : 'Fried fish, wings, tenders & shrimp'
 	}${l.ebt ? ', EBT accepted' : ''}. Hours, directions and online ordering.`
 	return {
@@ -388,7 +390,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export async function generateStaticParams() {
-	return (await sanityFetchStaticParams({
-		query: groq`*[_type == 'location' && defined(slug.current)]{ 'slug': slug.current }`,
-	})) as { slug: string }[]
+	try {
+		const slugs = (await sanityFetchStaticParams({
+			query: groq`*[_type == 'location' && defined(slug.current)]{ 'slug': slug.current }`,
+		})) as { slug: string }[]
+		if (slugs?.length) return slugs
+	} catch (error) {
+		console.warn('[locations] Sanity unavailable, prerendering built-in stores', error)
+	}
+	return FALLBACK_LOCATIONS.map(({ slug }) => ({ slug }))
 }
