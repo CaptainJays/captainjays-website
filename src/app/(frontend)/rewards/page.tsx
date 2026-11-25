@@ -14,9 +14,8 @@ import {
 	IconPartyHat,
 	IconPhoneLoop,
 	IconVip,
-	RewardsScreen,
 } from './art'
-import { BENEFITS, EXTRAS, FAQS, src, TIERS } from './data'
+import { BENEFITS, EXTRAS, FAQS, IMG, src, TIERS } from './data'
 import RewardsMotion from './motion'
 import css from './rewards.module.css'
 
@@ -139,12 +138,15 @@ export default function RewardsPage() {
 						className={cn(css.heroFood, css.heroFoodB)}
 					/>
 
-					<div className={css.heroPhone} role="img" aria-label="Captain Jay's Rewards on a phone">
-						<div className={css.phoneBody}>
-							<div className={css.phoneScreen}>
-								<RewardsScreen wheelClass={css.spin} />
-							</div>
-						</div>
+					<div className={css.heroPhone}>
+						<img
+							src={`${IMG}/app-phone.webp`}
+							alt="The Captain Jay's app Rewards screen"
+							width={640}
+							height={1227}
+							fetchPriority="high"
+							className={css.realPhone}
+							/>
 					</div>
 				</div>
 			</section>
@@ -282,40 +284,14 @@ export default function RewardsPage() {
 						className={css.appFood}
 					/>
 					<div className={css.appPhone}>
-						<div className={css.phoneBody}>
-							<div className={cn(css.phoneScreen, css.appScreen)}>
-								<p className={css.appHi}>Hi Jordan, you’ve got</p>
-								<p className={css.appPoints}>
-									<span data-count="450">450</span> points
-								</p>
-								<p className={css.appSmall}>Reward unlocked! Exchange your points to claim it.</p>
-								<div className={css.appBar}>
-									<span>400</span>
-									<span>450</span>
-								</div>
-								<span className={css.appBtn}>Exchange points</span>
-								<p className={css.appLabel}>Earn extra points</p>
-								<div className={css.appCards}>
-									{[
-										{ e: EXTRAS[2], t: 'Fish Friday', d: 'Offer ends Jun 1' },
-										{ e: EXTRAS[0], t: 'Fry Day', d: 'Offer ends Jun 4' },
-									].map(({ e, t, d }, i) => (
-										<div key={t} className={css.appCard}>
-											<p className={css.appActive}>{i ? 'Activate to earn' : '• Active'}</p>
-											<div className="mx-auto w-14">
-												<Badge id={`app${i}`} shape={e.shape} from={e.from} to={e.to}>
-													{Glyph[e.glyph]}
-												</Badge>
-											</div>
-											<span className={css.appPlus}>+200 pts</span>
-											<p className={css.appCardTitle}>{t}</p>
-											<p className={css.appCardDate}>{d}</p>
-										</div>
-									))}
-								</div>
-								<p className={css.appLabel}>My rewards</p>
-							</div>
-						</div>
+						<img
+								src={`${IMG}/app-phone.webp`}
+								alt="The Captain Jay's app Rewards screen"
+								width={640}
+								height={1227}
+								loading="lazy"
+								className={css.realPhone}
+							/>
 					</div>
 				</div>
 				<div className={css.appCopy}>
@@ -394,6 +370,16 @@ export default function RewardsPage() {
 
 			{/* ───────── become a member ───────── */}
 			<section className={cn(css.white, css.member)}>
+				<img
+					src={`${IMG}/app-promo.webp`}
+					alt="Eat. Earn. Repeat. Turn your orders into free favorites in the Captain Jay's app."
+					width={720}
+					height={1563}
+					loading="lazy"
+					data-reveal
+					className={css.promo}
+				/>
+				<div className={css.memberCopy}>
 				<Seal className={css.memberSeal} />
 				<h2 data-reveal className={css.h2}>
 					Become a member
@@ -405,6 +391,7 @@ export default function RewardsPage() {
 					<a href={JOIN_HREF} className={css.btnBlue}>
 						Join now
 					</a>
+				</div>
 				</div>
 			</section>
 
