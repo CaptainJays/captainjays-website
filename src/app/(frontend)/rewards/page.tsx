@@ -15,7 +15,7 @@ import {
 	IconPhoneLoop,
 	IconVip,
 } from './art'
-import { BENEFITS, EXTRAS, FAQS, IMG, src, TIERS } from './data'
+import { BENEFITS, EXTRAS, FAQS, IMG, TIERS } from './data'
 import RewardsMotion from './motion'
 import css from './rewards.module.css'
 
@@ -29,7 +29,6 @@ export const metadata: Metadata = {
 const ROOT_ID = 'rewards'
 const JOIN_HREF = BRAND.orderUrl
 const ORDER_HREF = '/locations'
-const RETAIL_HREF = 'https://captainjaysretail.net'
 
 type V = React.CSSProperties & Record<`--${string}`, string | number>
 
@@ -310,62 +309,6 @@ export default function RewardsPage() {
 							Sign in / Join
 						</a>
 					</div>
-				</div>
-			</section>
-
-			{/* ───────── at home (seasonings) ───────── */}
-			<section className={css.split}>
-				<div className={css.splitCopy}>
-					<h2 data-reveal className={css.h2}>
-						Captain Jay’s
-						<br />
-						at home
-					</h2>
-					<p data-reveal className={cn(css.body, 'mt-3 max-w-md text-lg')}>
-						Love the flavor? Take home our World Famous Lemon Pepper, Blazin’ Cajun and fish fry seasonings, the
-						same ones we fry with every day.
-					</p>
-					<div data-reveal className="mt-7">
-						<a href={RETAIL_HREF} target="_blank" rel="noopener" className={css.btnBlue}>
-							Shop seasonings
-						</a>
-					</div>
-				</div>
-				<div className={css.splitArt} data-pointer>
-					<svg viewBox="-60 -60 120 120" className={css.bigSeal} aria-hidden>
-						<defs>
-							<linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
-								<stop offset="0" stopColor="#f4f6f7" />
-								<stop offset=".45" stopColor="#b0b7bc" />
-								<stop offset=".7" stopColor="#e6e9eb" />
-								<stop offset="1" stopColor="#8c949a" />
-							</linearGradient>
-							<path id="arc-bot" d="M-40 10 a40 40 0 0 0 80 0" />
-						</defs>
-						<path d={burstPath(30, 58, 51)} fill="url(#silver)" className={css.sealBurst} />
-						<g className={css.spinSlow}>
-							<g transform="translate(0 -8) scale(.17)">
-								<HelmGroup fill="#071a33" outline={null} hub="#b0b7bc" />
-							</g>
-						</g>
-						<text fill="#071a33" fontFamily="var(--font-figtree), sans-serif" fontWeight="800" fontSize="11" letterSpacing="3">
-							<textPath href="#arc-bot" startOffset="50%" textAnchor="middle">
-								AT HOME
-							</textPath>
-						</text>
-					</svg>
-					{(['bottle-lemonpepper', 'bottle-cajun', 'bottle-fish', 'bag-fishfry'] as const).map((o, i) => (
-						<img
-							key={o}
-							src={src(o)}
-							alt=""
-							width={420}
-							height={420}
-							loading="lazy"
-							data-parallax={[0.14, -0.1, 0.18, -0.16][i]}
-							className={cn(css.product, [css.productA, css.productB, css.productC, css.productD][i])}
-						/>
-					))}
 				</div>
 			</section>
 
