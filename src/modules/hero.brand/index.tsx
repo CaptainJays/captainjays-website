@@ -7,7 +7,7 @@ import type { HeroBrand } from '@/sanity/types'
 import { Headline } from '@/ui/brand/headline'
 import Photo from '@/ui/brand/photo'
 import CTAList from '@/ui/cta-list'
-import FoodLayers, { type FloatingItem } from '@/ui/motion/food-layers'
+import Steam from '@/ui/motion/steam'
 import Parallax from '@/ui/motion/parallax'
 
 export default function ({
@@ -45,8 +45,8 @@ export default function ({
 				<div className="texture-dots absolute inset-0" />
 			</div>
 
-			{/* real cut-out food floating in depth over the spread */}
-			{!image?.asset && !background?.asset && <FoodLayers items={FLOATING} className="-z-[5]" />}
+			{/* steam rising off the hot food */}
+			<Steam sources={STEAM} className="-z-[5] mix-blend-screen" />
 
 			<div className="section w-full pt-28 pb-14 md:pt-40 md:pb-20">
 				<div className="max-w-3xl space-y-7">
@@ -115,10 +115,10 @@ export default function ({
 }
 
 /** Positions are tuned to the built-in hero photo (food on the right). */
-const FLOATING: FloatingItem[] = [
-	{ name: 'drumstick', className: 'top-[13%] right-[6%] w-[clamp(7rem,17vw,17rem)] max-md:top-[9%] max-md:right-[-4%]', depth: 1.3, rotate: -24 },
-	{ name: 'shrimp', className: 'top-[44%] left-[50%] w-[clamp(5rem,10vw,10rem)] max-md:hidden', depth: 0.8, rotate: 18 },
-	{ name: 'wedge', className: 'top-[18%] left-[52%] w-[clamp(3rem,5vw,5.5rem)] max-md:hidden', depth: 0.45, rotate: 28, blur: true },
-	{ name: 'wing', className: 'top-[30%] right-[30%] w-[clamp(5rem,9vw,9rem)] max-lg:hidden', depth: 0.6, rotate: 12 },
-	{ name: 'lemon', className: 'right-[-3%] bottom-[-5%] w-[clamp(8rem,16vw,16rem)] max-md:hidden', depth: 1.7, rotate: -10, blur: true },
+/** Steam emitters (% of the hero box) over the food in the hero photo. */
+const STEAM = [
+	{ x: 66, y: 46, w: 8 },
+	{ x: 80, y: 40, w: 10 },
+	{ x: 74, y: 62, w: 10 },
+	{ x: 90, y: 58, w: 8 },
 ]
