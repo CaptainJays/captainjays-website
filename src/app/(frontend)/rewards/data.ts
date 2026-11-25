@@ -26,7 +26,7 @@ export const TIERS: RewardTier[] = [
 	{ points: 550, title: '3 Jumbo Tenders', image: MENU('3-jumbo-tenders') },
 	{ points: 700, title: '3 Legs & Thighs', image: MENU('3-legs-and-thighs') },
 	{ points: 850, title: 'Catfish Fillet', image: MENU('catfish-fillet') },
-	{ points: 0, featured: 'Sandwich', title: 'Any sandwich, on us', image: MENU('chicken-sandwich') },
+	{ points: 1200, title: 'Chicken Sandwich', image: MENU('chicken-sandwich') },
 	{ points: 1600, title: 'Surf & Turf Feast', image: MENU('surf-and-turf-feast') },
 ]
 

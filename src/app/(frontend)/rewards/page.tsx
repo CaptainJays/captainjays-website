@@ -53,7 +53,7 @@ function Seal({ className, label = true }: { className?: string; label?: boolean
 			</defs>
 			<path d={burstPath(28, 58, 52)} fill="#0076b6" className={css.sealBurst} />
 			<g className={css.spin}>
-				<g transform={label ? 'translate(0 -6) scale(.16)' : 'scale(.22)'}>
+				<g transform={label ? 'translate(0 -6) scale(.16)' : 'scale(.2)'}>
 					<HelmGroup fill="#fff" outline={null} hub="#0076b6" />
 				</g>
 			</g>
@@ -241,30 +241,31 @@ export default function RewardsPage() {
 							<article
 								key={t.title}
 								data-reveal
-								className={cn(css.tier, t.featured && css.tierFeatured)}
+								className={css.tier}
 								style={{ '--d': `${(i % 4) * 90}ms` } as V}
+								tabIndex={0}
 							>
-								{t.featured ? (
-									<>
-										<Seal className={css.tierSeal} label={false} />
-										<p className={css.tierWord}>{t.featured}</p>
-									</>
-								) : (
+								<Seal className={css.tierSeal} label={false} />
+								<div className={css.tierFace}>
 									<p className={css.tierNum}>
 										<span data-count={t.points}>{t.points.toLocaleString()}</span>
 										<span className={css.tierPts}>Points</span>
 									</p>
-								)}
-								<img
-									src={t.image}
-									alt={t.title}
-									width={960}
-									height={602}
-									loading="lazy"
-									decoding="async"
-									className={css.tierImg}
-								/>
-								<span className={css.tierLabel}>{t.title}</span>
+									<p className={css.tierWord} aria-hidden>
+										{t.title}
+									</p>
+								</div>
+								<div className={css.tierClip}>
+									<img
+										src={t.image}
+										alt={t.title}
+										width={960}
+										height={602}
+										loading="lazy"
+										decoding="async"
+										className={css.tierImg}
+									/>
+								</div>
 							</article>
 						))}
 					</div>
@@ -365,33 +366,6 @@ export default function RewardsPage() {
 							className={cn(css.product, [css.productA, css.productB, css.productC, css.productD][i])}
 						/>
 					))}
-				</div>
-			</section>
-
-			{/* ───────── become a member ───────── */}
-			<section className={cn(css.white, css.member)}>
-				<img
-					src={`${IMG}/app-promo.webp`}
-					alt="Eat. Earn. Repeat. Turn your orders into free favorites in the Captain Jay's app."
-					width={720}
-					height={1563}
-					loading="lazy"
-					data-reveal
-					className={css.promo}
-				/>
-				<div className={css.memberCopy}>
-				<Seal className={css.memberSeal} />
-				<h2 data-reveal className={css.h2}>
-					Become a member
-				</h2>
-				<p data-reveal className={cn(css.body, 'mx-auto mt-2 max-w-md text-lg')}>
-					The free Captain Jay’s keeps adding up for all Rewards Members. Get in now before the next drop.
-				</p>
-				<div data-reveal className="mt-6">
-					<a href={JOIN_HREF} className={css.btnBlue}>
-						Join now
-					</a>
-				</div>
 				</div>
 			</section>
 
