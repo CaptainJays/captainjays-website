@@ -1,6 +1,6 @@
 import { stegaClean } from 'next-sanity'
 import { cn } from '@/lib/utils'
-import { themeClass } from '@/lib/theme'
+import { isDark, themeClass } from '@/lib/theme'
 import { Module } from '@/modules'
 import { guessPhoto } from '@/content/photos'
 import { Headline } from '@/ui/brand/headline'
@@ -55,7 +55,7 @@ export default function ({
 					{stats.map((s) => (
 						<div key={s._key}>
 							<dt className="sr-only">{stegaClean(s.label)}</dt>
-							<dd className="font-display text-5xl leading-none text-(--accent) md:text-6xl">{stegaClean(s.value)}</dd>
+							<dd data-count className="font-display text-5xl leading-none text-(--accent) tabular-nums md:text-6xl">{stegaClean(s.value)}</dd>
 							<dd className="technical mt-1 text-xs opacity-80">{stegaClean(s.label)}</dd>
 						</div>
 					))}
@@ -81,13 +81,12 @@ export default function ({
 	const photo = guessPhoto(stegaClean(photoKey), stegaClean(illustration))
 
 	return (
-		<Module className={cn(themeClass(theme, 'gold'), 'relative overflow-hidden')} {...props}>
+		<Module className={cn(themeClass(theme, 'gold'), 'relative isolate overflow-hidden')} {...props}>
+			{isDark(theme) && <div aria-hidden className="glow-orb top-0 -right-40" />}
 			<div className="section relative grid items-center gap-10 md:grid-cols-2 md:gap-16">
 				<div className={cn(layout === 'left' && 'md:order-last')}>{copy}</div>
-				<div data-reveal="mask" className="relative aspect-[4/5] w-full overflow-hidden rounded-(--radius-card) bg-navy shadow-2xl md:aspect-[5/6]">
-					<Parallax speed={0.08} max={28} className="absolute -inset-y-8 inset-x-0">
-						<Photo name={photo} image={image} sizes="(min-width: 768px) 50vw, 100vw" />
-					</Parallax>
+				<div data-reveal="mask" className="photo-drift photo-hover shine relative aspect-[4/5] w-full overflow-hidden rounded-(--radius-card) bg-navy shadow-2xl md:aspect-[5/6]">
+					<Photo name={photo} image={image} sizes="(min-width: 768px) 50vw, 100vw" />
 					{sticker && (
 						<p className="absolute bottom-5 left-5 rounded-full bg-white/90 px-4 py-2 text-[0.7rem] font-bold tracking-[0.2em] text-navy uppercase backdrop-blur">
 							{stegaClean(sticker).replace(/[•\s]+$/, '').split('•')[0].trim()}

@@ -155,8 +155,8 @@ export default function StoreFinder({
 
 			{shown.length ? (
 				<ul className="grid gap-4 text-ink sm:grid-cols-2 lg:grid-cols-3">
-					{shown.map(({ store, distance }) => (
-						<li key={store._id}>
+					{shown.map(({ store, distance }, i) => (
+						<li key={store._id} data-reveal style={{ '--i': i % 6 } as React.CSSProperties}>
 							<StoreCard
 								store={store}
 								mode={mode}

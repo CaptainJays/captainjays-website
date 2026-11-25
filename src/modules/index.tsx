@@ -101,7 +101,7 @@ export default function ({
 
 				const Component = MODULES_MAP[
 					module._type as keyof typeof MODULES_MAP
-				] as React.ComponentType
+				] as React.ComponentType<any>
 
 				if (!Component) return null
 
@@ -110,6 +110,7 @@ export default function ({
 						key={`${module._key}-${i}`}
 						{...module}
 						{...moduleSpecificProps(module)}
+						isFirst={i === 0}
 					/>
 				)
 			})}

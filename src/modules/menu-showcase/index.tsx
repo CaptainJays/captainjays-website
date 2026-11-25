@@ -103,7 +103,7 @@ export function CategoryTiles({ categories }: { categories?: MenuCategoryCard[] 
 						<Link
 							href={`/menu#${slug}`}
 							className={cn(
-								'group photo-hover relative isolate flex h-full min-h-56 flex-col justify-end overflow-hidden rounded-(--radius-card) bg-navy p-4 text-white no-underline sm:min-h-72 md:p-8',
+								'group photo-hover photo-drift shine relative isolate flex h-full min-h-56 flex-col justify-end overflow-hidden rounded-(--radius-card) bg-navy p-4 text-white no-underline sm:min-h-72 md:p-8',
 								i === 0 && 'min-h-80 sm:min-h-[36rem]',
 							)}
 						>
@@ -147,7 +147,7 @@ export function ItemGrid({ items }: { items: MenuItemCard[] }) {
 
 export function MenuItemTile({ item }: { item: MenuItemCard; index?: number }) {
 	return (
-		<article className="group photo-hover card h-full overflow-hidden">
+		<article className="group photo-hover shine card h-full overflow-hidden transition-[translate,box-shadow] duration-500 ease-(--ease-out-expo) hover:-translate-y-1.5 hover:shadow-2xl">
 			<div className="relative aspect-[4/3] overflow-hidden bg-navy">
 				<Photo
 					name={guessPhoto(item.category?.icon, item.category?.slug, item.name)}
@@ -219,7 +219,7 @@ export function FullMenu({ categories }: { categories?: MenuCategoryCard[] | nul
 				/>
 			)}
 
-			<nav aria-label="Menu categories" className="sticky-below-header z-2 -mx-4 flex gap-2 overflow-x-auto px-4 py-2 no-scrollbar [--offset:0.5rem] md:justify-center">
+			<nav aria-label="Menu categories" data-scrollspy className="sticky-below-header z-2 -mx-4 flex gap-2 overflow-x-auto px-4 py-2 no-scrollbar [--offset:0.5rem] md:justify-center">
 				{list.map((c) => (
 					<a
 						key={stegaClean(c.slug)}
@@ -237,7 +237,7 @@ export function FullMenu({ categories }: { categories?: MenuCategoryCard[] | nul
 						<section key={stegaClean(c.slug)} id={stegaClean(c.slug) ?? undefined} className="scroll-mt-36 space-y-8">
 							<header
 								data-reveal="mask"
-								className="relative isolate flex min-h-64 items-end overflow-hidden rounded-(--radius-card) bg-navy p-8 text-white md:min-h-80 md:p-12"
+								className="photo-drift relative isolate flex min-h-64 items-end overflow-hidden rounded-(--radius-card) bg-navy p-8 text-white md:min-h-80 md:p-12"
 							>
 								<Photo name={guessPhoto(c.icon, c.slug, c.title)} image={c.image} alt={stegaClean(c.title)} sizes="100vw" className="-z-10" />
 								<div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-navy/95 via-navy/60 to-transparent" />
