@@ -1,4 +1,5 @@
 import { stegaClean } from 'next-sanity'
+import Link from 'next/link'
 import { VscChevronDown } from 'react-icons/vsc'
 import { orderUrl } from '@/lib/brand'
 import { cn } from '@/lib/utils'
@@ -36,6 +37,11 @@ async function CachedHeader({ perspective, stega }: DynamicFetchOptions) {
 
 	const primary = ctas[0]?.link ?? fallbackCta
 
+	// Rewards is a built-in page, so it stays in the nav even before Sanity lists it
+	const hasRewards = items.some(
+		(item) => item._type !== 'link.list' && /rewards/i.test(stegaClean((item as any).label ?? '') || ''),
+	)
+
 	return (
 		<Wrapper className="layout-header pointer-events-none sticky top-0 z-30 px-3 pt-3 md:px-5 md:pt-4">
 			<div className="pointer-events-auto relative z-2 mx-auto flex h-16 max-w-7xl items-center gap-2 rounded-full bg-white/95 pr-2 pl-5 text-navy shadow-[0_10px_30px_-12px_rgb(7_26_51/0.35)] ring-1 ring-navy/5 backdrop-blur-md md:h-[4.25rem] md:gap-4 md:pl-6">
@@ -56,6 +62,14 @@ async function CachedHeader({ perspective, stega }: DynamicFetchOptions) {
 								className="rounded-full px-3.5 py-2 text-[0.8rem] font-extrabold tracking-[0.06em] uppercase transition-colors hover:bg-navy/6"
 							/>
 						),
+					)}
+					{!hasRewards && (
+						<Link
+							href="/rewards"
+							className="rounded-full px-3.5 py-2 text-[0.8rem] font-extrabold tracking-[0.06em] uppercase transition-colors hover:bg-navy/6"
+						>
+							Rewards
+						</Link>
 					)}
 				</nav>
 
@@ -95,6 +109,11 @@ async function CachedHeader({ perspective, stega }: DynamicFetchOptions) {
 								className="h2 block border-b border-white/15 py-4 text-white hover:text-gold"
 							/>
 						),
+					)}
+					{!hasRewards && (
+						<Link href="/rewards" className="h2 block border-b border-white/15 py-4 text-white hover:text-gold">
+							Rewards
+						</Link>
 					)}
 					<SanityLink link={primary as SanityLinkType} className="action mt-8 w-full" />
 				</nav>
