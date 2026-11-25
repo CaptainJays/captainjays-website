@@ -20,6 +20,16 @@ const nextConfig: NextConfig = {
 		remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io' }],
 	},
 
+	async headers() {
+		return [
+			{
+				// pre-optimized menu photos (scripts/menu/build.py)
+				source: '/images/menu/:file*',
+				headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }],
+			},
+		]
+	},
+
 	async rewrites() {
 		return [
 			{ source: '/:slug.md', destination: '/api/md/:slug' },
@@ -54,11 +64,12 @@ const nextConfig: NextConfig = {
 
 		return [
 			{ source: '/index', destination: '/', permanent: true },
-			{ source: '/menu', destination: '/menu/fried', permanent: false },
 			// legacy captainjays.net URLs
 			{ source: '/captain-jays-fish-chicken-story', destination: '/about', permanent: true },
 			{ source: '/talk-to-us', destination: '/contact', permanent: true },
 			{ source: '/store-locator', destination: '/locations', permanent: true },
+			{ source: '/captain-jays-fish-chicken-fried-menu', destination: '/menu/fried', permanent: true },
+			{ source: '/fresh-market-menu', destination: '/menu/fresh', permanent: true },
 			...sanityRedirects,
 		]
 	},
