@@ -57,7 +57,8 @@ export default function ({
 	const carousel = stegaClean(layout) !== 'grid'
 
 	return (
-		<Module className={cn(themeClass(theme, 'navy'), 'relative isolate overflow-hidden')} {...props}>
+		<Module className={cn(themeClass(theme, 'navy'), 'section-rise relative isolate overflow-hidden')} {...props}>
+			<p aria-hidden className="ghost-word top-16 text-gold">Hot deals · Hot deals ·</p>
 			<div aria-hidden className="glow-orb -top-40 -left-40" />
 			<div className="section space-y-12">
 				<SectionHeader as={props.isFirst ? 'h1' : 'h2'} eyebrow={eyebrow} title={title} intro={intro} />

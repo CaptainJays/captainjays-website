@@ -7,6 +7,7 @@ import { themeClass } from '@/lib/theme'
 import { Module } from '@/modules'
 import { guessPhoto } from '@/content/photos'
 import Photo from '@/ui/brand/photo'
+import Tilt from '@/ui/motion/tilt'
 import { SectionHeader } from '@/ui/brand/headline'
 import CTAList from '@/ui/cta-list'
 
@@ -58,7 +59,8 @@ export default function ({
 	const showItems = mode !== 'categories' && items.length > 0
 
 	return (
-		<Module className={cn(themeClass(theme), 'overflow-hidden')} {...props}>
+		<Module className={cn(themeClass(theme), 'relative isolate overflow-hidden')} {...props}>
+			<p aria-hidden className="ghost-word top-24 text-brand">Fried fresh · Fried fresh ·</p>
 			<div className="section space-y-12">
 				<SectionHeader as={props.isFirst ? 'h1' : 'h2'} eyebrow={eyebrow} title={title} intro={intro} />
 				{mode === 'full' ? (
@@ -100,6 +102,7 @@ export function CategoryTiles({ categories }: { categories?: MenuCategoryCard[] 
 							i === list.length - 1 && (list.length - 1) % 2 === 1 && 'max-lg:col-span-2',
 						)}
 					>
+						<Tilt max={6} className="h-full">
 						<Link
 							href={`/menu#${slug}`}
 							className={cn(
@@ -126,6 +129,7 @@ export function CategoryTiles({ categories }: { categories?: MenuCategoryCard[] 
 								</span>
 							</div>
 						</Link>
+						</Tilt>
 					</li>
 				)
 			})}

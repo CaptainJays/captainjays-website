@@ -41,7 +41,7 @@ async function CachedFooter({ perspective, stega }: DynamicFetchOptions) {
 	const cities = [...new Set(locations.map((l) => l.city).filter(Boolean))].sort() as string[]
 
 	return (
-		<footer className="relative mt-28 bg-navy text-white">
+		<footer className="relative mt-28 overflow-x-clip bg-navy text-white">
 			{/* order strip */}
 			<div className="section relative py-0 md:py-0">
 				<div className="relative -mt-20 overflow-hidden rounded-(--radius-card) bg-flame px-6 py-8 shadow-2xl md:flex md:items-center md:justify-between md:px-12">
@@ -172,6 +172,13 @@ async function CachedFooter({ perspective, stega }: DynamicFetchOptions) {
 						</ul>
 					)}
 				</div>
+			</div>
+			<div aria-hidden className="overflow-hidden">
+				<p
+					className="footer-wordmark pointer-events-none pt-6 font-display text-[clamp(4rem,15vw,15rem)] leading-[0.85] whitespace-nowrap text-transparent uppercase select-none [-webkit-text-stroke:1.5px_rgb(247_195_27/0.35)]"
+				>
+					You buy, we fry<sup className="text-[0.3em]">®</sup>
+				</p>
 			</div>
 		</footer>
 	)

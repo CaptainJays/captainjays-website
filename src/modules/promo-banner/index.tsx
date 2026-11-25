@@ -69,7 +69,7 @@ export default function ({
 
 	if (full)
 		return (
-			<Module className="relative isolate overflow-hidden bg-navy text-white" {...props}>
+			<Module className="section-rise relative isolate overflow-hidden bg-navy text-white" {...props}>
 				<Parallax speed={0.15} max={90} className="absolute -inset-y-24 inset-x-0 -z-10">
 					<Photo name={guessPhoto(stegaClean(photoKey), stegaClean(illustration))} image={image} sizes="100vw" />
 				</Parallax>
@@ -81,7 +81,7 @@ export default function ({
 	const photo = guessPhoto(stegaClean(photoKey), stegaClean(illustration))
 
 	return (
-		<Module className={cn(themeClass(theme, 'gold'), 'relative isolate overflow-hidden')} {...props}>
+		<Module className={cn(themeClass(theme, 'gold'), 'relative isolate overflow-hidden', isDark(theme) && 'section-rise')} {...props}>
 			{isDark(theme) && <div aria-hidden className="glow-orb top-0 -right-40" />}
 			<div className="section relative grid items-center gap-10 md:grid-cols-2 md:gap-16">
 				<div className={cn(layout === 'left' && 'md:order-last')}>{copy}</div>
