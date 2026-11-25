@@ -29,19 +29,28 @@ export default function ({
 	const dark = isDark(theme)
 
 	return (
-		<Module className={cn(themeClass(theme, 'white'), 'relative overflow-hidden')} {...props}>
-			<div className="section space-y-14">
+		<Module className={cn(themeClass(theme, 'white'), 'relative isolate overflow-x-clip', steps && 'story')} {...props}>
+			<div className={cn(steps && 'story-stage', 'relative isolate')}>
+			<p aria-hidden className="ghost-word top-[12%] text-current">{steps ? 'You buy · We fry · ' : stegaClean(title)?.replace(/\*/g, '')}</p>
+			<div className={cn('section', steps ? 'space-y-8 pb-10 md:py-10' : 'space-y-14 pb-0 md:pb-0')}>
 				<SectionHeader as={props.isFirst ? 'h1' : 'h2'} eyebrow={eyebrow} title={title} intro={intro} />
+				{steps && (
+					<div aria-hidden className="mx-auto hidden h-0.5 max-w-xs overflow-hidden rounded-full bg-current/10 md:block">
+						<div className="story-bar h-full bg-gold" />
+					</div>
+				)}
+			</div>
 
 				<ol
 					className={cn(
-						'grid gap-5',
+						'mx-auto grid max-w-7xl gap-5 px-4 md:px-8',
+						steps ? 'story-track pb-16 md:pb-10' : 'pt-14 pb-16 md:pb-24',
 						(items?.length ?? 0) >= 4 ? 'grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3',
 					)}
 				>
 					{items?.map((item, i) => (
-						<li key={item._key} data-reveal style={{ '--i': i }} className="group photo-hover">
-							<div className="photo-drift shine relative aspect-[4/5] overflow-hidden rounded-(--radius-card) bg-navy transition-[translate,box-shadow] duration-700 ease-(--ease-out-expo) group-hover:-translate-y-2 group-hover:shadow-2xl">
+						<li key={item._key} data-reveal style={{ '--i': i }} className={cn('group photo-hover', steps && 'story-card')}>
+							<div className="story-photo photo-drift shine relative aspect-[4/5] overflow-hidden rounded-(--radius-card) bg-navy transition-[translate,box-shadow] duration-700 ease-(--ease-out-expo) group-hover:-translate-y-2 group-hover:shadow-2xl">
 								<Photo
 									name={guessPhoto(stegaClean(item.photo), PHOTO_FOR[stegaClean(item.icon) ?? ''] ?? stegaClean(item.icon), stegaClean(item.title))}
 									image={item.image}
@@ -67,7 +76,7 @@ export default function ({
 				</ol>
 
 				{!!ctas?.length && (
-					<div data-reveal>
+					<div data-reveal className="px-4 pb-16 md:pb-24">
 						<CTAList ctas={ctas} className="justify-center gap-3" />
 					</div>
 				)}
