@@ -5,86 +5,83 @@
 
 export const IMG = '/images/rewards'
 
+export type Obj = 'coin' | 'double' | 'drumstick' | 'fillet' | 'fries' | 'gift' | 'lemon' | 'shrimp' | 'ticket' | 'wing'
+
+export const src = (o: Obj) => `${IMG}/${o}.webp`
+
+/** A 3D object placed in a tier card: x/y in %, size in % of card width, rotation in deg. */
+export type Placed = { o: Obj; x: number; y: number; s: number; r: number }
+
 export type RewardTier = {
 	points: number
 	title: string
-	blurb: string
-	image: string
+	items: Placed[]
 }
 
 export const TIERS: RewardTier[] = [
 	{
 		points: 300,
+		title: 'Side of Fries',
+		items: [
+			{ o: 'fries', x: 50, y: 50, s: 52, r: -8 },
+			{ o: 'lemon', x: 76, y: 70, s: 26, r: 18 },
+		],
+	},
+	{
+		points: 450,
 		title: '4 Wings',
-		blurb: 'Four of our famous wings, hand-breaded and fried to order.',
-		image: `${IMG}/wings.webp`,
+		items: [
+			{ o: 'wing', x: 36, y: 40, s: 46, r: -16 },
+			{ o: 'wing', x: 64, y: 62, s: 48, r: 12 },
+		],
 	},
 	{
-		points: 550,
-		title: '4 Pc Tender Combo',
-		blurb: 'Golden chicken tenders with fries, a roll and your sauce.',
-		image: `${IMG}/tender-combo.webp`,
+		points: 650,
+		title: '6 Pc Shrimp',
+		items: [
+			{ o: 'shrimp', x: 32, y: 52, s: 36, r: -22 },
+			{ o: 'shrimp', x: 54, y: 42, s: 40, r: 6 },
+			{ o: 'shrimp', x: 74, y: 60, s: 34, r: 28 },
+		],
 	},
 	{
-		points: 750,
-		title: '2 Pc Catfish Combo',
-		blurb: 'Cornmeal-crusted catfish, fries and coleslaw. A Detroit classic.',
-		image: `${IMG}/catfish-combo.webp`,
+		points: 900,
+		title: 'Catfish Dinner',
+		items: [
+			{ o: 'fillet', x: 46, y: 40, s: 58, r: -14 },
+			{ o: 'fillet', x: 54, y: 64, s: 54, r: 10 },
+			{ o: 'lemon', x: 80, y: 30, s: 22, r: -10 },
+		],
 	},
 	{
-		points: 1000,
-		title: '3 Pc Chicken Combo',
-		blurb: 'Three pieces of our World Famous Lemon Pepper chicken with all the sides.',
-		image: `${IMG}/chicken-combo.webp`,
+		points: 1100,
+		title: '3 Pc Chicken',
+		items: [
+			{ o: 'drumstick', x: 34, y: 48, s: 40, r: -18 },
+			{ o: 'drumstick', x: 62, y: 42, s: 40, r: 16 },
+			{ o: 'wing', x: 52, y: 70, s: 40, r: -4 },
+		],
 	},
 	{
-		points: 1300,
-		title: '10 Pc Shrimp Dinner',
-		blurb: 'Ten jumbo fried shrimp, fries, slaw and cocktail sauce.',
-		image: `${IMG}/shrimp-dinner.webp`,
-	},
-	{
-		points: 1800,
-		title: 'Wing & Shrimp Combo',
-		blurb: 'Four wings and eight large shrimp. The one you share (or don’t).',
-		image: `${IMG}/wing-shrimp-combo.webp`,
+		points: 1600,
+		title: 'Fish & Chicken Feast',
+		items: [
+			{ o: 'fillet', x: 40, y: 34, s: 46, r: -18 },
+			{ o: 'drumstick', x: 72, y: 40, s: 32, r: 18 },
+			{ o: 'shrimp', x: 28, y: 66, s: 28, r: -26 },
+			{ o: 'wing', x: 58, y: 70, s: 36, r: 6 },
+			{ o: 'fries', x: 84, y: 70, s: 22, r: 14 },
+		],
 	},
 ]
 
-export const STEPS = [
-	{
-		n: '01',
-		title: 'Join for free',
-		body: 'Create your account in seconds when you order online. No card, no catch.',
-	},
-	{
-		n: '02',
-		title: 'Order & earn',
-		body: 'Get 10 points for every $1 you spend on fish, chicken, shrimp and sides.',
-	},
-	{
-		n: '03',
-		title: 'Eat for free',
-		body: 'Turn your points into wings, combos and dinners at any Captain Jay’s.',
-	},
-]
-
-export const PERKS = [
-	{
-		title: 'Birthday treat',
-		body: 'A free reward on us every birthday month. Celebrate with a fish fry.',
-		image: `${IMG}/dark-chicken.webp`,
-	},
-	{
-		title: 'Double points days',
-		body: 'Members-only days where every dollar counts twice. Watch your inbox.',
-		image: `${IMG}/catfish-dinner.webp`,
-	},
-	{
-		title: 'First dibs',
-		body: 'Be first to try new flavors, limited drops and seasonal specials.',
-		image: `${IMG}/hero.webp`,
-	},
+export const BENEFITS: { o: Obj; title: string; body: string }[] = [
+	{ o: 'fries', title: 'Free fries at sign up', body: 'Join and your first side of fries is on us.' },
+	{ o: 'drumstick', title: 'Monthly free food drops', body: 'Surprise rewards land in your account every month.' },
+	{ o: 'coin', title: 'Points that add up', body: '10 points for every $1 on fish, chicken, shrimp and sides.' },
+	{ o: 'double', title: 'Double points days', body: 'Members-only days where every dollar counts twice.' },
+	{ o: 'ticket', title: 'Early access', body: 'First dibs on new flavors, seasonings and limited drops.' },
+	{ o: 'gift', title: 'Birthday reward', body: 'A free treat in your birthday month. Celebrate with a fish fry.' },
 ]
 
 export const FAQS = [
@@ -94,7 +91,7 @@ export const FAQS = [
 	},
 	{
 		q: 'How many points do I earn?',
-		a: 'You earn 10 points for every $1 spent on eligible food purchases, before tax and tips. Points show up in your account after your order is picked up.',
+		a: 'You earn 10 points for every $1 spent on eligible food, before tax and tips. Points show up after your order is picked up.',
 	},
 	{
 		q: 'Can I earn points in the store?',
@@ -105,7 +102,11 @@ export const FAQS = [
 		a: 'Points stay active as long as you place at least one order every 6 months.',
 	},
 	{
+		q: 'Can I use more than one reward per order?',
+		a: 'One reward per order, so you can save up for the bigger stuff or cash in often. Your call.',
+	},
+	{
 		q: 'Which locations take part?',
-		a: 'Every participating Captain Jay’s Fish & Chicken across Metro Detroit and Grand Rapids. Fresh Market grocery items may not earn points.',
+		a: 'Every participating Captain Jay’s across Metro Detroit and Grand Rapids. Fresh Market grocery items may not earn points.',
 	},
 ]
