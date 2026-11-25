@@ -41,7 +41,7 @@ export default function ({
 				>
 					{items?.map((item, i) => (
 						<li key={item._key} data-reveal style={{ '--i': i }} className="group photo-hover">
-							<div className="relative aspect-[4/5] overflow-hidden rounded-(--radius-card) bg-navy">
+							<div className="photo-drift shine relative aspect-[4/5] overflow-hidden rounded-(--radius-card) bg-navy transition-[translate,box-shadow] duration-700 ease-(--ease-out-expo) group-hover:-translate-y-2 group-hover:shadow-2xl">
 								<Photo
 									name={guessPhoto(stegaClean(item.photo), PHOTO_FOR[stegaClean(item.icon) ?? ''] ?? stegaClean(item.icon), stegaClean(item.title))}
 									image={item.image}

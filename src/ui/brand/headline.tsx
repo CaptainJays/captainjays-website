@@ -15,17 +15,35 @@ export function Headline({
 	if (!text) return null
 	const clean = stegaClean(text)
 	const lines = clean.split('\n')
+	const n = { i: 0 }
 	return (
-		<As className={cn('headline-accent', className)} {...props}>
+		<As className={cn('headline-accent split-words', className)} {...props}>
 			{lines.map((line, li) => (
 				<Fragment key={li}>
 					{li > 0 && <br />}
 					{line.split(/(\*[^*]+\*)/g).map((part, i) =>
-						part.startsWith('*') && part.endsWith('*') ? <em key={i}>{marks(part.slice(1, -1))}</em> : marks(part),
+						part.startsWith('*') && part.endsWith('*') ? (
+							<em key={i}>{words(part.slice(1, -1), n)}</em>
+						) : (
+							<Fragment key={i}>{words(part, n)}</Fragment>
+						),
 					)}
 				</Fragment>
 			))}
 		</As>
+	)
+}
+
+/** Each word sits in a mask so it can slide up on reveal (staggered via --w). */
+function words(text: string, n: { i: number }) {
+	return text.split(/(\s+)/).map((chunk, i) =>
+		!chunk ? null : /^\s+$/.test(chunk) ? (
+			' '
+		) : (
+			<span key={i} className="word">
+				<span style={{ '--w': n.i++ } as React.CSSProperties}>{marks(chunk)}</span>
+			</span>
+		),
 	)
 }
 

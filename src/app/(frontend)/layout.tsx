@@ -59,6 +59,7 @@ export default async function RootLayout({
 			</head>
 			<NuqsAdapter>
 				<body className="bg-background text-foreground font-sans antialiased max-md:pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
+					<div className="scroll-progress" aria-hidden />
 					<OrganizationSchema />
 					<a href="#main-content" className="skip-link">
 						Skip to main content
@@ -84,7 +85,7 @@ export default async function RootLayout({
 					)}
 
 					<main id="main-content" tabIndex={-1}>
-						{children}
+						<div className="page-enter">{children}</div>
 					</main>
 
 					{showDrafts ? (

@@ -35,7 +35,7 @@ export default function StoreCard({
 	return (
 		<article
 			className={cn(
-				'card group relative flex h-full flex-col gap-4 p-5 transition-[translate,box-shadow] duration-500 ease-(--ease-out-expo) hover:-translate-y-1 hover:shadow-2xl',
+				'card shine group relative flex h-full flex-col gap-4 p-5 transition-[translate,box-shadow] duration-500 ease-(--ease-out-expo) hover:-translate-y-1 hover:shadow-2xl',
 				saved && 'ring-4 ring-gold',
 				className,
 			)}

@@ -57,7 +57,8 @@ export default function ({
 	const carousel = stegaClean(layout) !== 'grid'
 
 	return (
-		<Module className={cn(themeClass(theme, 'navy'), 'overflow-hidden')} {...props}>
+		<Module className={cn(themeClass(theme, 'navy'), 'relative isolate overflow-hidden')} {...props}>
+			<div aria-hidden className="glow-orb -top-40 -left-40" />
 			<div className="section space-y-12">
 				<SectionHeader as={props.isFirst ? 'h1' : 'h2'} eyebrow={eyebrow} title={title} intro={intro} />
 
@@ -94,7 +95,7 @@ export default function ({
 export function DealCard({ deal }: { deal: DealCardData }) {
 	const tone = CARD_TONE[stegaClean(deal.theme) ?? 'blue'] ?? CARD_TONE.blue
 	return (
-		<Tilt max={7} as="article" className={cn(tone, 'group photo-hover relative flex h-full flex-col overflow-hidden rounded-(--radius-card) shadow-pop')}>
+		<Tilt max={7} as="article" className={cn(tone, 'group photo-hover shine relative flex h-full flex-col overflow-hidden rounded-(--radius-card) shadow-pop')}>
 			<div className="relative grid aspect-[16/11] place-items-center overflow-hidden">
 				<Photo name="deals" image={deal.image} alt={stegaClean(deal.title)} sizes="(min-width: 1024px) 33vw, 100vw" />
 				{deal.badge && (
@@ -132,8 +133,8 @@ export function DealCard({ deal }: { deal: DealCardData }) {
 /** Shown when there are no deals in Sanity yet. */
 function RewardsCard() {
 	return (
-		<div className="relative isolate mx-auto grid max-w-6xl overflow-hidden rounded-(--radius-card) bg-navy-800 text-white ring-1 ring-white/10 md:grid-cols-2">
-			<div data-reveal="mask" className="relative aspect-square">
+		<div className="shine relative isolate mx-auto grid max-w-6xl overflow-hidden rounded-(--radius-card) bg-navy-800 text-white ring-1 ring-white/10 md:grid-cols-2">
+			<div data-reveal="mask" className="photo-hover relative aspect-square">
 				<Photo name="deals" alt="Our best seller: 8 pcs leg and thighs, only $8.99" sizes="(min-width: 768px) 50vw, 100vw" />
 			</div>
 			<div className="relative space-y-5 p-8 md:p-12 md:self-center">

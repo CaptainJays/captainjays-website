@@ -235,6 +235,9 @@
 /* ctas, links */
 
 @utility action-base {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
 	cursor: pointer;
 	display: inline-flex;
 	align-items: center;
@@ -789,4 +792,199 @@
 	&:focus-visible .photo > * {
 		scale: 1.06;
 	}
+}
+
+
+/* ================= motion v2 ================= */
+
+/* split-word headline reveal: each word rises out of a mask */
+.split-words .word {
+	display: inline-block;
+	vertical-align: top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html.js .split-words .word {
+		overflow: hidden;
+		padding: 0.06em 0.02em 0.1em;
+		margin: -0.06em -0.02em -0.1em;
+	}
+
+	html.js .split-words .word > span {
+		display: inline-block;
+		translate: 0 108%;
+		rotate: 5deg;
+		transform-origin: 0 100%;
+		transition:
+			translate 1.1s var(--ease-out-expo),
+			rotate 1.1s var(--ease-out-expo);
+		transition-delay: calc(var(--w, 0) * 55ms + var(--i, 0) * 80ms);
+	}
+
+	/* the heading itself no longer slides; its words do */
+	html.js .split-words[data-reveal] {
+		translate: 0 0;
+		filter: none;
+		opacity: 1;
+	}
+
+	html.js .split-words.is-inview .word > span,
+	html.js .is-inview .split-words .word > span {
+		translate: 0 0;
+		rotate: 0deg;
+	}
+
+	html.js .split-words:not(.is-inview) .word > span {
+		animation: word-failsafe 0.6s 3.5s forwards;
+	}
+
+	@keyframes word-failsafe {
+		to {
+			translate: 0 0;
+			rotate: 0deg;
+		}
+	}
+
+	/* eyebrow rule draws in */
+	html.js .eyebrow[data-reveal]::before {
+		width: 0;
+		transition: width 0.9s 0.25s var(--ease-out-expo);
+	}
+
+	html.js .eyebrow[data-reveal].is-inview::before {
+		width: 2rem;
+	}
+
+	/* photos drift through their frames as you scroll */
+	@supports (animation-timeline: view()) {
+		.photo-drift .photo {
+			inset: -9% 0;
+			animation: photo-drift linear both;
+			animation-timeline: view();
+		}
+
+		@keyframes photo-drift {
+			from {
+				translate: 0 -7%;
+			}
+
+			to {
+				translate: 0 7%;
+			}
+		}
+
+		/* thin gold reading-progress bar */
+		.scroll-progress {
+			position: fixed;
+			inset: 0 0 auto;
+			z-index: 60;
+			height: 3px;
+			transform-origin: 0 50%;
+			background: linear-gradient(90deg, var(--color-gold), var(--color-flame));
+			animation: scroll-progress linear both;
+			animation-timeline: scroll(root);
+			pointer-events: none;
+		}
+
+		@keyframes scroll-progress {
+			from {
+				scale: 0 1;
+			}
+
+			to {
+				scale: 1 1;
+			}
+		}
+	}
+
+	/* button light sweep */
+	:is(.action, .action-gold, .action-red, .action-navy)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+		translate: -120% 0;
+		transition: translate 0.8s var(--ease-out-expo);
+	}
+
+	:is(.action, .action-gold, .action-red, .action-navy):hover::after {
+		translate: 120% 0;
+	}
+
+	/* page enter */
+	.page-enter {
+		animation: page-enter 0.7s var(--ease-out-expo) both;
+	}
+
+	@keyframes page-enter {
+		from {
+			opacity: 0;
+			translate: 0 12px;
+		}
+	}
+
+	/* slow glow that breathes behind dark sections */
+	.glow-orb {
+		position: absolute;
+		z-index: -1;
+		width: 46rem;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: radial-gradient(closest-side, rgb(247 195 27 / 0.16), transparent);
+		filter: blur(10px);
+		animation: orb 16s ease-in-out infinite alternate;
+		pointer-events: none;
+	}
+
+	@keyframes orb {
+		from {
+			translate: -10% -6%;
+			scale: 0.9;
+		}
+
+		to {
+			translate: 12% 8%;
+			scale: 1.1;
+		}
+	}
+}
+
+/* pointer-following light on cards (position set by the motion runtime) */
+.shine {
+	position: relative;
+}
+
+.shine::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	border-radius: inherit;
+	background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.22), transparent 45%);
+	opacity: 0;
+	transition: opacity 0.4s;
+	pointer-events: none;
+	mix-blend-mode: soft-light;
+}
+
+.shine:hover::after {
+	opacity: 1;
+}
+
+/* header gets depth once you scroll */
+.layout-header {
+	transition:
+		box-shadow 0.4s,
+		background-color 0.4s;
+}
+
+html[data-scrolled] .layout-header {
+	box-shadow: 0 10px 30px -18px rgb(14 10 54 / 0.45);
+}
+
+/* scrollspy pill */
+[data-scrollspy] a[aria-current] {
+	background: var(--color-navy);
+	color: white;
 }
