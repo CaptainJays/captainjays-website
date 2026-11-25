@@ -6,6 +6,13 @@ import { MENU_SHOWCASE_QUERY } from '@/modules/menu-showcase/query'
 import { PROMO_CARDS_QUERY } from '@/modules/promo-cards/query'
 import { STORE_FINDER_QUERY } from '@/modules/store-finder/query'
 import { TICKER_QUERY } from '@/modules/ticker/query'
+import { HOME_HERO_QUERY } from '@/modules/home.hero/query'
+import { HOME_MENU_TABS_QUERY } from '@/modules/home.menu-tabs/query'
+import { HOME_FEATURE_QUERY } from '@/modules/home.feature/query'
+import { HOME_PROMO_SLIDER_QUERY } from '@/modules/home.promo-slider/query'
+import { HOME_BUILDER_QUERY } from '@/modules/home.builder/query'
+import { HOME_REWARDS_QUERY } from '@/modules/home.rewards/query'
+import { HOME_BENTO_QUERY } from '@/modules/home.bento/query'
 import { FORM_MODULE_QUERY } from '@/modules/form-module/query'
 import { IMAGE_GALLERY_QUERY } from '@/modules/image-gallery/query'
 import { LOGO_LIST_QUERY } from '@/modules/logo-list/query'
@@ -138,6 +145,13 @@ export const MODULES_QUERY = groq`
 	${PROMO_CARDS_QUERY},
 	${STORE_FINDER_QUERY},
 	${TICKER_QUERY},
+	${HOME_HERO_QUERY},
+	${HOME_MENU_TABS_QUERY},
+	${HOME_FEATURE_QUERY},
+	${HOME_PROMO_SLIDER_QUERY},
+	${HOME_BUILDER_QUERY},
+	${HOME_REWARDS_QUERY},
+	${HOME_BENTO_QUERY},
 `
 
 /* queries */

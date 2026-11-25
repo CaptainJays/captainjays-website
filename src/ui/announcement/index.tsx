@@ -1,13 +1,12 @@
 import { PortableText } from 'next-sanity'
-import { Module } from '@/modules'
 import {
 	getDynamicFetchOptions,
 	type DynamicFetchOptions,
 } from '@/sanity/lib/live'
 import { getSite } from '@/sanity/lib/queries'
 import type { Cta } from '@/sanity/types'
-import CTAList from '@/ui/cta-list'
-import ElementHeight from '@/ui/element-height'
+import SanityLink, { type SanityLinkType } from '@/ui/sanity-link'
+import BannerShell from './banner-shell'
 
 export async function DynamicAnnouncement() {
 	const { perspective, stega } = await getDynamicFetchOptions()
@@ -25,27 +24,22 @@ async function CachedAnnouncement({ perspective, stega }: DynamicFetchOptions) {
 
 	if (!announcement) return null
 
+	const cta = (announcement.ctas as (Cta & { _key: string })[] | undefined)?.[0]
+
 	return (
-		<Module
-			as={ElementHeightAside}
-			_type={announcement._type}
-			_key={announcement._id}
-			attributes={announcement.attributes}
-			className="bg-blue on-dark text-white"
-		>
-			<div className="section flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-2.5 text-center text-xs font-semibold sm:text-sm md:py-2.5 [&_.cta-list_a]:font-extrabold [&_.cta-list_a]:text-white [&_.cta-list_a]:underline [&_.cta-list_a]:underline-offset-4">
+		<BannerShell id={announcement._id}>
+			<div className="hp-banner__content">
 				{announcement.content && (
-					<div className="prose">
+					<div className="hp-banner__headline">
 						<PortableText value={announcement.content} />
 					</div>
 				)}
-
-				<CTAList ctas={announcement.ctas as Cta[]} />
+				{cta?.link && (
+					<span className="hp-banner__cta">
+						<SanityLink link={cta.link as SanityLinkType} />
+					</span>
+				)}
 			</div>
-		</Module>
+		</BannerShell>
 	)
-}
-
-function ElementHeightAside(props: React.ComponentProps<typeof ElementHeight>) {
-	return <ElementHeight as="aside" cssVar="--announcement-height" {...props} />
 }

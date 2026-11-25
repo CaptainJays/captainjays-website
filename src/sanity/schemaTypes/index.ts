@@ -26,6 +26,13 @@ import menuShowcase from '@/modules/menu-showcase/schema'
 import promoCards from '@/modules/promo-cards/schema'
 import storeFinder from '@/modules/store-finder/schema'
 import ticker from '@/modules/ticker/schema'
+import homeHero from '@/modules/home.hero/schema'
+import homeMenuTabs from '@/modules/home.menu-tabs/schema'
+import homeFeature from '@/modules/home.feature/schema'
+import homePromoSlider from '@/modules/home.promo-slider/schema'
+import homeBuilder from '@/modules/home.builder/schema'
+import homeRewards from '@/modules/home.rewards/schema'
+import homeBento from '@/modules/home.bento/schema'
 // documents
 import announcement from './documents/announcement'
 import blogCategory from './documents/blog.category'
@@ -111,6 +118,13 @@ export const schema: SchemaPluginOptions = {
 		promoCards,
 		storeFinder,
 		ticker,
+		homeHero,
+		homeMenuTabs,
+		homeFeature,
+		homePromoSlider,
+		homeBuilder,
+		homeRewards,
+		homeBento,
 	],
 
 	templates: (templates) =>

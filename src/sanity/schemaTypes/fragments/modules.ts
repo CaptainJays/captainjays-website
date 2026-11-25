@@ -30,6 +30,13 @@ export default ({ of = [] }: { of?: Array<{ type: string }> } = {}) =>
 			{ type: 'promo-cards' },
 			{ type: 'store-finder' },
 			{ type: 'ticker' },
+			{ type: 'home.hero' },
+			{ type: 'home.menu-tabs' },
+			{ type: 'home.feature' },
+			{ type: 'home.promo-slider' },
+			{ type: 'home.builder' },
+			{ type: 'home.rewards' },
+			{ type: 'home.bento' },
 			...of,
 		],
 		options: {
@@ -43,6 +50,19 @@ export default ({ of = [] }: { of?: Array<{ type: string }> } = {}) =>
 					{ name: 'list' },
 				],
 				groups: [
+					{
+						name: 'homepage',
+						of: [
+							'home.hero',
+							'ticker',
+							'home.menu-tabs',
+							'home.feature',
+							'home.promo-slider',
+							'home.builder',
+							'home.rewards',
+							'home.bento',
+						],
+					},
 					{
 						name: "captain jay's",
 						of: [
