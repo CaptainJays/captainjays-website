@@ -45,6 +45,18 @@ const FRIED_COVERS: Record<string, string> = {
 	'spices-and-breading': 'lemon-pepper-bottle-5-5oz',
 }
 
+/** categories with a real lifestyle photo (scripts: public/images/menu/cover-<id>-{800,1400}.webp) */
+const FRIED_PHOTOS = new Set([
+	'specials',
+	'combos',
+	'family-orders',
+	'whole-wings',
+	'legs-and-thighs',
+	'tenders',
+	'fresh-fish',
+	'shrimp',
+])
+
 /** Items from the 2026 menu boards that the online ordering menu doesn't list. */
 const EXTRA_FRIED: Record<string, MenuItem[]> = {
 	'meal-boxes': [
@@ -75,6 +87,7 @@ export const MENUS: Record<
 			...c,
 			blurb: c.blurb ?? FRIED_BLURBS[c.id],
 			cover: FRIED_COVERS[c.id],
+			photo: FRIED_PHOTOS.has(c.id) ? `/images/menu/cover-${c.id}` : undefined,
 			items: [...c.items, ...(EXTRA_FRIED[c.id] ?? [])],
 		})),
 	},
