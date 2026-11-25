@@ -26,7 +26,7 @@ export const TIERS: RewardTier[] = [
 	{ points: 550, title: '3 Jumbo Tenders', image: MENU('3-jumbo-tenders') },
 	{ points: 700, title: '3 Legs & Thighs', image: MENU('3-legs-and-thighs') },
 	{ points: 850, title: 'Catfish Fillet', image: MENU('catfish-fillet') },
-	{ points: 0, featured: 'Sandwich', title: 'Any sandwich, on us', image: MENU('chicken-sandwich') },
+	{ points: 1200, title: 'Chicken Sandwich', image: MENU('chicken-sandwich') },
 	{ points: 1600, title: 'Surf & Turf Feast', image: MENU('surf-and-turf-feast') },
 ]
 
@@ -99,3 +99,12 @@ export const FAQS = [
 		a: 'Every participating Captain Jay’s across Metro Detroit and Grand Rapids. Fresh Market grocery items may not earn points.',
 	},
 ]
+
+/**
+ * App store links. The real App Store and Google Play URLs are not in the repo yet,
+ * so both point at online ordering until the owner sends them.
+ */
+export const APP_LINKS = {
+	appStore: 'https://captainjays.orderexperience.net/locations',
+	googlePlay: 'https://captainjays.orderexperience.net/locations',
+} as const

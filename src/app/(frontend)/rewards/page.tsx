@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { FaApple, FaGooglePlay } from 'react-icons/fa'
 import { VscChevronDown } from 'react-icons/vsc'
 import { BRAND } from '@/lib/brand'
 import { cn } from '@/lib/utils'
@@ -15,7 +15,7 @@ import {
 	IconPhoneLoop,
 	IconVip,
 } from './art'
-import { BENEFITS, EXTRAS, FAQS, IMG, src, TIERS } from './data'
+import { APP_LINKS, BENEFITS, EXTRAS, FAQS, IMG, TIERS } from './data'
 import RewardsMotion from './motion'
 import css from './rewards.module.css'
 
@@ -28,8 +28,6 @@ export const metadata: Metadata = {
 
 const ROOT_ID = 'rewards'
 const JOIN_HREF = BRAND.orderUrl
-const ORDER_HREF = '/locations'
-const RETAIL_HREF = 'https://captainjaysretail.net'
 
 type V = React.CSSProperties & Record<`--${string}`, string | number>
 
@@ -53,7 +51,7 @@ function Seal({ className, label = true }: { className?: string; label?: boolean
 			</defs>
 			<path d={burstPath(28, 58, 52)} fill="#0076b6" className={css.sealBurst} />
 			<g className={css.spin}>
-				<g transform={label ? 'translate(0 -6) scale(.16)' : 'scale(.22)'}>
+				<g transform={label ? 'translate(0 -6) scale(.16)' : 'scale(.2)'}>
 					<HelmGroup fill="#fff" outline={null} hub="#0076b6" />
 				</g>
 			</g>
@@ -225,7 +223,7 @@ export default function RewardsPage() {
 								<svg viewBox="-210 -210 420 420">
 									
 									<g className={css.spin}>
-										<HelmGroup fill="#0076b6" outline={null} hub="#fff" />
+										<HelmGroup fill="#fcc917" outline="#2a211c" hub="#faac30" />
 									</g>
 								</svg>
 							</span>
@@ -241,157 +239,84 @@ export default function RewardsPage() {
 							<article
 								key={t.title}
 								data-reveal
-								className={cn(css.tier, t.featured && css.tierFeatured)}
+								className={css.tier}
 								style={{ '--d': `${(i % 4) * 90}ms` } as V}
+								tabIndex={0}
 							>
-								{t.featured ? (
-									<>
-										<Seal className={css.tierSeal} label={false} />
-										<p className={css.tierWord}>{t.featured}</p>
-									</>
-								) : (
+								<Seal className={css.tierSeal} label={false} />
+								<div className={css.tierFace}>
 									<p className={css.tierNum}>
 										<span data-count={t.points}>{t.points.toLocaleString()}</span>
 										<span className={css.tierPts}>Points</span>
 									</p>
-								)}
-								<img
-									src={t.image}
-									alt={t.title}
-									width={960}
-									height={602}
-									loading="lazy"
-									decoding="async"
-									className={css.tierImg}
-								/>
-								<span className={css.tierLabel}>{t.title}</span>
+									<p className={css.tierWord} aria-hidden>
+										{t.title}
+									</p>
+								</div>
+								<div className={css.tierClip}>
+									<img
+										src={t.image}
+										alt={t.title}
+										width={960}
+										height={602}
+										loading="lazy"
+										decoding="async"
+										className={css.tierImg}
+									/>
+								</div>
 							</article>
 						))}
 					</div>
 				</div>
 			</section>
 
-			{/* ───────── best way: online ───────── */}
+			{/* ───────── best way: in the app ───────── */}
 			<section data-progress className={css.app}>
 				<div className={css.appArt}>
 					<img
-						src={MENU('surf-and-turf-feast')}
-						alt="Captain Jay's Surf & Turf Feast"
+						src={MENU('family-20-wings-5-catfish')}
+						alt="Captain Jay's 20 wings and 5 catfish family meal"
 						width={960}
-						height={602}
+						height={640}
 						loading="lazy"
-						data-parallax="0.08"
+						data-parallax="0.06"
 						className={css.appFood}
 					/>
 					<div className={css.appPhone}>
 						<img
-								src={`${IMG}/app-phone.webp`}
-								alt="The Captain Jay's app Rewards screen"
-								width={640}
-								height={1227}
-								loading="lazy"
-								className={css.realPhone}
-							/>
+							src={`${IMG}/app-phone.webp`}
+							alt="The Captain Jay's app Rewards screen"
+							width={640}
+							height={1227}
+							loading="lazy"
+							className={css.realPhone}
+						/>
 					</div>
 				</div>
 				<div className={css.appCopy}>
-					<h2 data-reveal className={css.h2}>
-						The best way to Captain Jay’s is online
+					<h2 data-reveal className={css.appTitle}>
+						The best way to Captain Jay’s is in the app
 					</h2>
-					<p data-reveal className={cn(css.body, 'mt-3 max-w-sm text-lg')}>
-						Track your points, redeem rewards, and get free food faster when you order ahead.
+					<p data-reveal className={cn(css.body, 'mt-4 max-w-md text-lg')}>
+						Track your points, redeem rewards, and get free fish & chicken faster when you order ahead in the
+						Captain Jay’s app.
 					</p>
-					<div data-reveal className="mt-7 flex flex-wrap gap-3">
-						<Link href={ORDER_HREF} className={css.btnBlue}>
-							Order now
-						</Link>
-						<a href={JOIN_HREF} className={css.btnOutline}>
-							Sign in / Join
+					<div data-reveal className="mt-8 flex flex-wrap gap-3">
+						<a href={APP_LINKS.appStore} target="_blank" rel="noopener" className={css.store}>
+							<FaApple aria-hidden className={css.storeIcon} />
+							<span>
+								<small>Download on the</small>
+								App Store
+							</span>
+						</a>
+						<a href={APP_LINKS.googlePlay} target="_blank" rel="noopener" className={css.store}>
+							<FaGooglePlay aria-hidden className={css.storeIcon} />
+							<span>
+								<small>Get it on</small>
+								Google Play
+							</span>
 						</a>
 					</div>
-				</div>
-			</section>
-
-			{/* ───────── at home (seasonings) ───────── */}
-			<section className={css.split}>
-				<div className={css.splitCopy}>
-					<h2 data-reveal className={css.h2}>
-						Captain Jay’s
-						<br />
-						at home
-					</h2>
-					<p data-reveal className={cn(css.body, 'mt-3 max-w-md text-lg')}>
-						Love the flavor? Take home our World Famous Lemon Pepper, Blazin’ Cajun and fish fry seasonings, the
-						same ones we fry with every day.
-					</p>
-					<div data-reveal className="mt-7">
-						<a href={RETAIL_HREF} target="_blank" rel="noopener" className={css.btnBlue}>
-							Shop seasonings
-						</a>
-					</div>
-				</div>
-				<div className={css.splitArt} data-pointer>
-					<svg viewBox="-60 -60 120 120" className={css.bigSeal} aria-hidden>
-						<defs>
-							<linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
-								<stop offset="0" stopColor="#f4f6f7" />
-								<stop offset=".45" stopColor="#b0b7bc" />
-								<stop offset=".7" stopColor="#e6e9eb" />
-								<stop offset="1" stopColor="#8c949a" />
-							</linearGradient>
-							<path id="arc-bot" d="M-40 10 a40 40 0 0 0 80 0" />
-						</defs>
-						<path d={burstPath(30, 58, 51)} fill="url(#silver)" className={css.sealBurst} />
-						<g className={css.spinSlow}>
-							<g transform="translate(0 -8) scale(.17)">
-								<HelmGroup fill="#071a33" outline={null} hub="#b0b7bc" />
-							</g>
-						</g>
-						<text fill="#071a33" fontFamily="var(--font-figtree), sans-serif" fontWeight="800" fontSize="11" letterSpacing="3">
-							<textPath href="#arc-bot" startOffset="50%" textAnchor="middle">
-								AT HOME
-							</textPath>
-						</text>
-					</svg>
-					{(['bottle-lemonpepper', 'bottle-cajun', 'bottle-fish', 'bag-fishfry'] as const).map((o, i) => (
-						<img
-							key={o}
-							src={src(o)}
-							alt=""
-							width={420}
-							height={420}
-							loading="lazy"
-							data-parallax={[0.14, -0.1, 0.18, -0.16][i]}
-							className={cn(css.product, [css.productA, css.productB, css.productC, css.productD][i])}
-						/>
-					))}
-				</div>
-			</section>
-
-			{/* ───────── become a member ───────── */}
-			<section className={cn(css.white, css.member)}>
-				<img
-					src={`${IMG}/app-promo.webp`}
-					alt="Eat. Earn. Repeat. Turn your orders into free favorites in the Captain Jay's app."
-					width={720}
-					height={1563}
-					loading="lazy"
-					data-reveal
-					className={css.promo}
-				/>
-				<div className={css.memberCopy}>
-				<Seal className={css.memberSeal} />
-				<h2 data-reveal className={css.h2}>
-					Become a member
-				</h2>
-				<p data-reveal className={cn(css.body, 'mx-auto mt-2 max-w-md text-lg')}>
-					The free Captain Jay’s keeps adding up for all Rewards Members. Get in now before the next drop.
-				</p>
-				<div data-reveal className="mt-6">
-					<a href={JOIN_HREF} className={css.btnBlue}>
-						Join now
-					</a>
-				</div>
 				</div>
 			</section>
 
