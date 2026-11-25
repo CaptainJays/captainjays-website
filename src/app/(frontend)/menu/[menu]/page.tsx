@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { isMenuKey, MENU_KEYS, MENUS } from '@/content/menu'
-import MenuExplorer from '@/ui/menu/menu-explorer'
+import MenuLanding from '@/ui/menu/menu-landing'
 import MenuSchema from '@/ui/menu/menu-schema'
 
 type Props = PageProps<'/menu/[menu]'>
@@ -11,7 +11,7 @@ export default async function Page({ params }: Props) {
 	if (!isMenuKey(menu)) notFound()
 	return (
 		<>
-			<MenuExplorer initialMenu={menu} />
+			<MenuLanding menuKey={menu} />
 			<MenuSchema menu={MENUS[menu]} path={`/menu/${menu}`} />
 		</>
 	)
