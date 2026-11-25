@@ -642,157 +642,101 @@
 	--p: 0.5;
 	display: grid;
 	align-items: center;
-	gap: 2rem;
+	gap: 1rem;
 	background: #fff;
-	padding-block: clamp(3rem, 6vw, 5rem);
+	padding-block: clamp(3rem, 6vw, 6rem);
 	overflow: hidden;
 
 	@media (width >= 64rem) {
-		grid-template-columns: 1.35fr 1fr;
+		grid-template-columns: 1.4fr 1fr;
+		gap: 2rem;
 	}
 }
 
+/* the meal lies flat, the phone leans back on it (Chipotle's burrito + phone) */
 .appArt {
 	position: relative;
-	min-height: clamp(30rem, 48vw, 44rem);
+	aspect-ratio: 16 / 11;
+	width: 100%;
 }
 
 .appFood {
 	position: absolute;
-	left: -4%;
-	top: 50%;
-	width: 78%;
+	left: -6%;
+	bottom: 2%;
+	width: 88%;
 	height: auto;
-	margin-top: -24%;
 	mix-blend-mode: multiply;
 }
 
 .appPhone {
 	position: absolute;
-	right: 8%;
-	top: 50%;
-	width: clamp(14rem, 26vw, 21rem);
-	translate: 0 -50%;
-	rotate: calc(10deg - var(--p) * 10deg);
+	right: 4%;
+	bottom: 10%;
+	width: 34%;
+	transform-origin: 50% 100%;
+	rotate: calc(-16deg + var(--p) * 6deg);
 	transition: rotate 0.2s linear;
+	z-index: 1;
 }
 
-.appPhone .phoneBody {
-	transform: rotate(4deg);
-}
-
-.appScreen {
-	padding: 2.4rem 1rem 1rem;
-	background: #fbfaf7;
-	font-family: var(--f-body);
-	color: var(--ink);
-}
-
-.appHi {
-	font-size: 0.7rem;
-	font-weight: 700;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-	color: var(--blue);
-}
-
-.appPoints {
-	font-family: var(--f-display);
-	font-weight: 800;
-	font-size: clamp(1.6rem, 1rem + 1.4vw, 2.2rem);
-	line-height: 1;
-	text-transform: uppercase;
-}
-
-.appSmall {
-	margin-top: 0.6rem;
-	font-size: 0.65rem;
-	font-weight: 700;
-}
-
-.appBar {
-	display: flex;
-	justify-content: space-between;
-	margin-top: 0.5rem;
-	padding: 0.2rem 0.5rem;
-	border-radius: 999px;
-	background: linear-gradient(90deg, var(--blue-deep), #2aa7ec);
-	color: #fff;
-	font-size: 0.6rem;
-	font-weight: 700;
-}
-
-.appBtn {
-	display: block;
-	width: 75%;
-	margin: 0.8rem auto 0;
-	padding: 0.4rem;
-	border: 1px solid var(--ink);
-	border-radius: 0.6rem;
-	text-align: center;
-	font-size: 0.65rem;
-	font-weight: 700;
-}
-
-.appLabel {
-	margin-top: 1rem;
-	font-size: 0.6rem;
-	font-weight: 700;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	opacity: 0.75;
-}
-
-.appCards {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 0.5rem;
-	margin-top: 0.5rem;
-}
-
-.appCard {
-	padding: 0.6rem 0.4rem;
-	border-radius: 0.8rem;
-	background: #fff;
-	box-shadow: 0 6px 14px -8px rgb(7 26 51 / 0.3);
-	text-align: center;
-}
-
-.appActive {
-	font-size: 0.55rem;
-	font-weight: 700;
-	color: var(--blue);
-	text-transform: uppercase;
-	margin-bottom: 0.3rem;
-}
-
-.appPlus {
-	display: inline-block;
-	margin-top: -0.4rem;
-	padding: 0.1rem 0.4rem;
-	border-radius: 0.3rem;
-	background: var(--blue);
-	color: #fff;
-	font-size: 0.55rem;
-	font-weight: 700;
-	position: relative;
-}
-
-.appCardTitle {
-	margin-top: 0.3rem;
-	font-family: var(--f-display);
-	font-weight: 800;
-	font-size: 0.7rem;
-	text-transform: uppercase;
-}
-
-.appCardDate {
-	font-size: 0.5rem;
-	opacity: 0.6;
+.appPhone .realPhone {
+	filter: drop-shadow(-18px 24px 22px rgb(7 26 51 / 0.32));
 }
 
 .appCopy {
 	padding-inline: clamp(1.25rem, 5vw, 4rem);
+
+	@media (width >= 64rem) {
+		padding-inline: 0 clamp(2rem, 6vw, 6rem);
+	}
+}
+
+.appTitle {
+	font-family: var(--f-display);
+	font-weight: 800;
+	font-size: clamp(2.2rem, 1.2rem + 3vw, 4rem);
+	line-height: 0.95;
+	letter-spacing: -0.01em;
+	text-transform: uppercase;
+	color: var(--ink);
+	max-width: 12ch;
+}
+
+.store {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	min-width: 10.5rem;
+	padding: 0.55rem 1.1rem 0.55rem 0.9rem;
+	border-radius: 0.65rem;
+	border: 1px solid #a6a6a6;
+	background: #000;
+	color: #fff;
+	font: 600 1.3rem/1 var(--f-body);
+	letter-spacing: -0.01em;
+	transition:
+		transform 0.2s,
+		box-shadow 0.2s;
+
+	& small {
+		display: block;
+		margin-bottom: 0.15rem;
+		font-size: 0.68rem;
+		font-weight: 500;
+		letter-spacing: 0.02em;
+	}
+
+	&:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 12px 22px -12px rgb(0 0 0 / 0.6);
+	}
+}
+
+.storeIcon {
+	width: 1.7rem;
+	height: 1.7rem;
+	flex: none;
 }
 
 /* ───────── at home split ───────── */

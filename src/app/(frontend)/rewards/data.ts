@@ -99,3 +99,12 @@ export const FAQS = [
 		a: 'Every participating Captain Jay’s across Metro Detroit and Grand Rapids. Fresh Market grocery items may not earn points.',
 	},
 ]
+
+/**
+ * App store links. The real App Store and Google Play URLs are not in the repo yet,
+ * so both point at online ordering until the owner sends them.
+ */
+export const APP_LINKS = {
+	appStore: 'https://captainjays.orderexperience.net/locations',
+	googlePlay: 'https://captainjays.orderexperience.net/locations',
+} as const

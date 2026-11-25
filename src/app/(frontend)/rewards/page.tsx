@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { FaApple, FaGooglePlay } from 'react-icons/fa'
 import { VscChevronDown } from 'react-icons/vsc'
 import { BRAND } from '@/lib/brand'
 import { cn } from '@/lib/utils'
@@ -15,7 +15,7 @@ import {
 	IconPhoneLoop,
 	IconVip,
 } from './art'
-import { BENEFITS, EXTRAS, FAQS, IMG, TIERS } from './data'
+import { APP_LINKS, BENEFITS, EXTRAS, FAQS, IMG, TIERS } from './data'
 import RewardsMotion from './motion'
 import css from './rewards.module.css'
 
@@ -28,7 +28,6 @@ export const metadata: Metadata = {
 
 const ROOT_ID = 'rewards'
 const JOIN_HREF = BRAND.orderUrl
-const ORDER_HREF = '/locations'
 
 type V = React.CSSProperties & Record<`--${string}`, string | number>
 
@@ -271,42 +270,51 @@ export default function RewardsPage() {
 				</div>
 			</section>
 
-			{/* ───────── best way: online ───────── */}
+			{/* ───────── best way: in the app ───────── */}
 			<section data-progress className={css.app}>
 				<div className={css.appArt}>
 					<img
-						src={MENU('surf-and-turf-feast')}
-						alt="Captain Jay's Surf & Turf Feast"
+						src={MENU('family-20-wings-5-catfish')}
+						alt="Captain Jay's 20 wings and 5 catfish family meal"
 						width={960}
-						height={602}
+						height={640}
 						loading="lazy"
-						data-parallax="0.08"
+						data-parallax="0.06"
 						className={css.appFood}
 					/>
 					<div className={css.appPhone}>
 						<img
-								src={`${IMG}/app-phone.webp`}
-								alt="The Captain Jay's app Rewards screen"
-								width={640}
-								height={1227}
-								loading="lazy"
-								className={css.realPhone}
-							/>
+							src={`${IMG}/app-phone.webp`}
+							alt="The Captain Jay's app Rewards screen"
+							width={640}
+							height={1227}
+							loading="lazy"
+							className={css.realPhone}
+						/>
 					</div>
 				</div>
 				<div className={css.appCopy}>
-					<h2 data-reveal className={css.h2}>
-						The best way to Captain Jay’s is online
+					<h2 data-reveal className={css.appTitle}>
+						The best way to Captain Jay’s is in the app
 					</h2>
-					<p data-reveal className={cn(css.body, 'mt-3 max-w-sm text-lg')}>
-						Track your points, redeem rewards, and get free food faster when you order ahead.
+					<p data-reveal className={cn(css.body, 'mt-4 max-w-md text-lg')}>
+						Track your points, redeem rewards, and get free fish & chicken faster when you order ahead in the
+						Captain Jay’s app.
 					</p>
-					<div data-reveal className="mt-7 flex flex-wrap gap-3">
-						<Link href={ORDER_HREF} className={css.btnBlue}>
-							Order now
-						</Link>
-						<a href={JOIN_HREF} className={css.btnOutline}>
-							Sign in / Join
+					<div data-reveal className="mt-8 flex flex-wrap gap-3">
+						<a href={APP_LINKS.appStore} target="_blank" rel="noopener" className={css.store}>
+							<FaApple aria-hidden className={css.storeIcon} />
+							<span>
+								<small>Download on the</small>
+								App Store
+							</span>
+						</a>
+						<a href={APP_LINKS.googlePlay} target="_blank" rel="noopener" className={css.store}>
+							<FaGooglePlay aria-hidden className={css.storeIcon} />
+							<span>
+								<small>Get it on</small>
+								Google Play
+							</span>
 						</a>
 					</div>
 				</div>
