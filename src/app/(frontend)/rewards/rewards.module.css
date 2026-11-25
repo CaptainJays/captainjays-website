@@ -457,20 +457,34 @@
 
 /* ───────── exchange ───────── */
 
+/* wheel sits dead center of the page; the two words hang off it with equal gaps */
 .exchangeTitle {
-	display: flex;
+	display: grid;
+	grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
 	align-items: center;
-	justify-content: center;
-	gap: clamp(0.75rem, 2vw, 2rem);
+	gap: clamp(0.5rem, 1.5vw, 1.5rem);
+
+	& > span:first-child {
+		justify-self: end;
+	}
+
+	& > span:last-child {
+		justify-self: start;
+	}
 	margin-top: 0.25rem;
 	font-family: var(--f-display);
 	font-weight: 800;
-	font-size: clamp(2.8rem, 1.4rem + 6vw, 7rem);
+	font-size: clamp(2.6rem, 6.6vw, 5.5rem);
 	line-height: 0.9;
 	text-transform: uppercase;
 
+	/* phones: stack the words with the wheel centered between them */
 	@media (width < 40rem) {
-		flex-wrap: wrap;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.15em;
+		font-size: clamp(2.6rem, 13vw, 4rem);
 	}
 }
 
