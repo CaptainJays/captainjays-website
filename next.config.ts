@@ -5,6 +5,9 @@ import { ROUTES } from './src/lib/env'
 import { client } from './src/sanity/lib/client'
 
 const nextConfig: NextConfig = {
+	// self-contained server for the Docker image (Coolify)
+	output: 'standalone',
+
 	reactCompiler: true,
 
 	cacheComponents: true,
@@ -43,6 +46,11 @@ const nextConfig: NextConfig = {
 			}`,
 			{ blogDir: `/${ROUTES.blog}/` },
 		)
+			// a Sanity hiccup must not fail the whole build
+			.catch((err: unknown) => {
+				console.warn('[next.config] Sanity redirects unavailable:', err instanceof Error ? err.message : err)
+				return []
+			})
 
 		return [
 			{ source: '/index', destination: '/', permanent: true },
