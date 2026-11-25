@@ -1,6 +1,6 @@
 import { FRESH_CATEGORIES } from './fresh'
 import { FRIED_CATEGORIES, MENU_IMAGES } from './fried.generated'
-import type { MenuCategory, MenuKey } from './types'
+import type { MenuCategory, MenuItem, MenuKey } from './types'
 
 export type * from './types'
 export { MENU_IMAGES }
@@ -25,6 +25,41 @@ const FRIED_BLURBS: Record<string, string> = {
 	'spices-and-breading': 'Take the Captain Jay’s flavor home.',
 }
 
+const FRIED_COVERS: Record<string, string> = {
+	specials: 'surf-and-turf-feast',
+	combos: 'wings-10-pcs-combo',
+	sandwiches: 'chicken-sandwich',
+	'family-orders': 'family-20-wings-and-20-shrimp',
+	'wing-dings': '30-classic-wing-dings',
+	'whole-wings': '20-wings',
+	'legs-and-thighs': '10-legs-and-thighs',
+	tenders: '10-jumbo-tenders',
+	'fresh-fish': 'catfish-fillet',
+	shrimp: 'shrimp-15-pc-large-shrimp',
+	sides: 'french-fries',
+	desserts: 'strawberry-crunch-cake',
+	'meal-boxes': 'tenders-meal-box',
+	'half-pans': 'half-pan-mac-and-cheese',
+	condiments: '2oz-captain-jays-signature-sauce',
+	drinks: '2-liter-bottle',
+	'spices-and-breading': 'lemon-pepper-bottle-5-5oz',
+}
+
+/** Items from the 2026 menu boards that the online ordering menu doesn't list. */
+const EXTRA_FRIED: Record<string, MenuItem[]> = {
+	'meal-boxes': [
+		{
+			id: 'little-capns-meal',
+			name: 'Little Cap’n’s Meal',
+			description: 'Kid-size meal.',
+			sizes: ['4 Boneless Wings', '2 Drumsticks', '4 Fish Sticks'],
+			image: 'tenders-meal-box',
+		},
+	],
+	sides: [{ id: 'biscuits', name: 'Biscuits', sizes: ['2 pc', '3 pc', '6 pc', '12 pc'] }],
+	drinks: [{ id: 'lemonade-kool-aid', name: 'Lemonade & Kool-Aid' }],
+}
+
 export const MENUS: Record<
 	MenuKey,
 	{ key: MenuKey; title: string; short: string; tagline: string; description: string; categories: MenuCategory[] }
@@ -36,15 +71,20 @@ export const MENUS: Record<
 		tagline: 'Hot, crispy and fried to order.',
 		description:
 			'Wing dings, whole wings, jumbo tenders, legs & thighs, catfish, perch, whiting and shrimp, fried fresh to order with sides and desserts.',
-		categories: FRIED_CATEGORIES.map((c) => ({ ...c, blurb: c.blurb ?? FRIED_BLURBS[c.id] })),
+		categories: FRIED_CATEGORIES.map((c) => ({
+			...c,
+			blurb: c.blurb ?? FRIED_BLURBS[c.id],
+			cover: FRIED_COVERS[c.id],
+			items: [...c.items, ...(EXTRA_FRIED[c.id] ?? [])],
+		})),
 	},
 	fresh: {
 		key: 'fresh',
 		title: 'Fresh Market Menu',
 		short: 'Fresh',
-		tagline: 'You Buy, We Fry®.',
+		tagline: 'Coming soon.',
 		description:
-			'Fresh fish, shrimp and chicken by the piece. Buy it raw to cook at home, or let us fry it for you. EBT accepted on eligible fresh items at participating Fresh Market stores.',
+			'Fresh fish, shrimp and chicken by the piece, to cook at home or have us fry for you. The full Fresh Market menu is on its way.',
 		categories: FRESH_CATEGORIES,
 	},
 }
