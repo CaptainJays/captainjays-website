@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { groq } from 'next-sanity'
+import { MENU_KEYS, MENUS } from '@/content/menu'
 import { ROUTES } from '@/lib/env'
 import { sanityFetchMetadata } from '@/sanity/lib/live'
 
@@ -31,15 +32,6 @@ export default async function (): Promise<MetadataRoute.Sitemap> {
 				'lastModified': coalesce(publishDate, _updatedAt),
 				'priority': 0.4
 			},
-			'menus': [
-				{ 'url': $baseUrl + '/menu/fried', 'priority': 0.9, 'lastModified': *[_type in ['menu.category', 'menu.item']]|order(_updatedAt desc)[0]._updatedAt },
-				{ 'url': $baseUrl + '/menu/fresh', 'priority': 0.9, 'lastModified': *[_type in ['menu.category', 'menu.item']]|order(_updatedAt desc)[0]._updatedAt }
-			],
-			'categories': *[_type == 'menu.category' && defined(slug.current)]{
-				'url': $baseUrl + '/menu/' + menu + '/' + slug.current,
-				'lastModified': _updatedAt,
-				'priority': 0.7
-			},
 			'locationsIndex': [{ 'url': $baseUrl + '/locations', 'priority': 0.9 }],
 			'locations': *[_type == 'location' && defined(slug.current)]{
 				'url': $baseUrl + '/locations/' + slug.current,
@@ -54,5 +46,12 @@ export default async function (): Promise<MetadataRoute.Sitemap> {
 		perspective: 'published',
 	})) as Record<string, MetadataRoute.Sitemap>
 
-	return Object.values(data).flat()
+	// the menu is static data (src/content/menu), not Sanity
+	const base = process.env.NEXT_PUBLIC_BASE_URL
+	const menus: MetadataRoute.Sitemap = MENU_KEYS.flatMap((key) => [
+		{ url: `${base}/menu/${key}`, priority: 0.9 },
+		...MENUS[key].categories.map((c) => ({ url: `${base}/menu/${key}/${c.id}`, priority: 0.7 })),
+	])
+
+	return [...Object.values(data ?? {}).flat(), ...menus]
 }

@@ -229,8 +229,13 @@
 }
 .hp-nav.is-scrolled .hp-nav__inner::after { opacity: 1; }
 
-/* every page's first block slides under the floating nav; its own background fills the gap */
-#main-content > :nth-child(1 of section, header, article, div):not(.hp-hero) {
+/*
+ * Every page's first block slides under the floating nav, and a transparent top border
+ * (painted with that block's own background) makes room for it. If the first block is a
+ * plain wrapper whose first child is the real hero, the hero takes the border instead.
+ */
+#main-content > :nth-child(1 of section, header, article, div):not(.hp-hero):not(:has(> :is(header, section):first-child)),
+#main-content > :nth-child(1 of section, header, article, div):has(> :is(header, section):first-child) > :is(header, section):first-child {
 	border-top: calc(var(--hp-nav-pad) + var(--hp-nav-h)) solid transparent;
 }
 

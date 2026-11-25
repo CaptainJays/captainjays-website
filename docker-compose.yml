@@ -1,0 +1,27 @@
+# One-click deploy for Coolify (Docker Compose build pack).
+# Set these variables in Coolify's "Environment Variables" tab.
+# Same variables as before. The current site reads its pages, menus and stores
+# from Sanity, so NEXT_PUBLIC_SANITY_PROJECT_ID / _DATASET and
+# SANITY_API_READ_TOKEN must be set for the build to succeed.
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_BASE_URL: ${NEXT_PUBLIC_BASE_URL:-}
+        NEXT_PUBLIC_SANITY_ENABLED: ${NEXT_PUBLIC_SANITY_ENABLED:-false}
+        NEXT_PUBLIC_SANITY_PROJECT_ID: ${NEXT_PUBLIC_SANITY_PROJECT_ID:-}
+        NEXT_PUBLIC_SANITY_DATASET: ${NEXT_PUBLIC_SANITY_DATASET:-production}
+        NEXT_PUBLIC_SANITY_API_VERSION: ${NEXT_PUBLIC_SANITY_API_VERSION:-}
+        SANITY_API_READ_TOKEN: ${SANITY_API_READ_TOKEN:-}
+    environment:
+      NEXT_PUBLIC_BASE_URL: ${NEXT_PUBLIC_BASE_URL:-}
+      NEXT_PUBLIC_SANITY_ENABLED: ${NEXT_PUBLIC_SANITY_ENABLED:-false}
+      NEXT_PUBLIC_SANITY_PROJECT_ID: ${NEXT_PUBLIC_SANITY_PROJECT_ID:-}
+      NEXT_PUBLIC_SANITY_DATASET: ${NEXT_PUBLIC_SANITY_DATASET:-production}
+      NEXT_PUBLIC_SANITY_API_VERSION: ${NEXT_PUBLIC_SANITY_API_VERSION:-}
+      SANITY_API_READ_TOKEN: ${SANITY_API_READ_TOKEN:-}
+    expose:
+      - '3000'
+    restart: unless-stopped

@@ -1,4 +1,5 @@
 import { stegaClean } from 'next-sanity'
+import Link from 'next/link'
 import { orderUrl } from '@/lib/brand'
 import {
 	getDynamicFetchOptions,
@@ -36,6 +37,11 @@ async function CachedHeader({ perspective, stega }: DynamicFetchOptions) {
 		type: 'external',
 		external: orderUrl(site),
 	}) as SanityLinkType
+
+	// Rewards is a built-in page, so it stays in the nav even before Sanity lists it
+	const hasRewards = items.some(
+		(item) => item._type !== 'link.list' && /rewards/i.test(stegaClean((item as any).label ?? '') || ''),
+	)
 
 	return (
 		<NavShell
@@ -84,6 +90,13 @@ async function CachedHeader({ perspective, stega }: DynamicFetchOptions) {
 						</SanityLink>
 					</li>
 				),
+			)}
+			{!hasRewards && (
+				<li>
+					<Link href="/rewards" className="hp-nav__link">
+						Rewards
+					</Link>
+				</li>
 			)}
 		</NavShell>
 	)
