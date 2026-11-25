@@ -24,6 +24,9 @@ import Loading from '@/ui/loading'
 
 type Props = PageProps<'/[[...slug]]'>
 
+/** Local preview of a homepage redesign: set HOME_PAGE_SLUG=home-preview in .env.local. */
+const HOME_SLUG = process.env.HOME_PAGE_SLUG || 'index'
+
 export default async function Page({ params }: Props) {
 	const { isEnabled: isDraftMode } = await draftMode()
 	const showDrafts = isDraftMode || dev
@@ -130,7 +133,7 @@ async function getPage({
 	'use cache'
 	const { data } = await sanityFetch({
 		query: PAGE_QUERY,
-		params: { slug: slug ? slug.join('/') : 'index' },
+		params: { slug: slug ? slug.join('/') : HOME_SLUG },
 		perspective,
 		stega,
 	})
@@ -143,7 +146,7 @@ async function getPageMetadata({
 }: { slug?: string[] } & Pick<DynamicFetchOptions, 'perspective'>) {
 	return (await sanityFetchMetadata({
 		query: PAGE_QUERY,
-		params: { slug: slug ? slug.join('/') : 'index' },
+		params: { slug: slug ? slug.join('/') : HOME_SLUG },
 		perspective,
 	})) as PAGE_QUERY_RESULT
 }

@@ -15,6 +15,17 @@ import MenuShowcase from '@/modules/menu-showcase'
 import PromoCards from '@/modules/promo-cards'
 import StoreFinder from '@/modules/store-finder'
 import Ticker from '@/modules/ticker'
+import HomeHero from '@/modules/home.hero'
+import HomeMenuTabs from '@/modules/home.menu-tabs'
+import HomeFeature from '@/modules/home.feature'
+import HomePromoSlider from '@/modules/home.promo-slider'
+import HomeBuilder from '@/modules/home.builder'
+import HomeRewards from '@/modules/home.rewards'
+import HomeBento from '@/modules/home.bento'
+import HeroCentered from '@/modules/hero.centered'
+import SplitBlocks from '@/modules/split-blocks'
+import CtaBand from '@/modules/cta-band'
+import BlogNewsroom from '@/modules/blog-newsroom'
 import HeroCover from '@/modules/hero.cover'
 import HeroSplit from '@/modules/hero.split'
 import ImageGallery from '@/modules/image-gallery'
@@ -60,6 +71,17 @@ const MODULES_MAP = {
 	'promo-cards': PromoCards,
 	'store-finder': StoreFinder,
 	ticker: Ticker,
+	'home.hero': HomeHero,
+	'home.menu-tabs': HomeMenuTabs,
+	'home.feature': HomeFeature,
+	'home.promo-slider': HomePromoSlider,
+	'home.builder': HomeBuilder,
+	'home.rewards': HomeRewards,
+	'home.bento': HomeBento,
+	'hero.centered': HeroCentered,
+	'split-blocks': SplitBlocks,
+	'cta-band': CtaBand,
+	'blog-newsroom': BlogNewsroom,
 } as const
 
 export default function ({
@@ -80,6 +102,7 @@ export default function ({
 			case 'breadcrumbs':
 				return { currentPage: page || post }
 			case 'blog-index':
+			case 'blog-newsroom':
 			case 'blog-post-list':
 				return { perspective, stega }
 			default:

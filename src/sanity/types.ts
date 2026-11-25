@@ -93,12 +93,276 @@ export type PromoCardImage = {
 	_type: 'image'
 }
 
+export type PromoSlideImage = {
+	asset?: SanityImageAssetReference
+	media?: unknown // Unable to locate the referenced type "promoSlide.image.media" in schema
+	hotspot?: SanityImageHotspot
+	crop?: SanityImageCrop
+	alt?: string
+	_type: 'image'
+}
+
+export type BuilderItemImage = {
+	asset?: SanityImageAssetReference
+	media?: unknown // Unable to locate the referenced type "builderItem.image.media" in schema
+	hotspot?: SanityImageHotspot
+	crop?: SanityImageCrop
+	alt?: string
+	_type: 'image'
+}
+
+export type BentoCardImage = {
+	asset?: SanityImageAssetReference
+	media?: unknown // Unable to locate the referenced type "bentoCard.image.media" in schema
+	hotspot?: SanityImageHotspot
+	crop?: SanityImageCrop
+	alt?: string
+	_type: 'image'
+}
+
+export type SplitBlockImage = {
+	asset?: SanityImageAssetReference
+	media?: unknown // Unable to locate the referenced type "splitBlock.image.media" in schema
+	hotspot?: SanityImageHotspot
+	crop?: SanityImageCrop
+	alt?: string
+	_type: 'image'
+}
+
 export type LinkCardImage = {
 	asset?: SanityImageAssetReference
 	media?: unknown // Unable to locate the referenced type "link.card.image.media" in schema
 	hotspot?: SanityImageHotspot
 	crop?: SanityImageCrop
 	_type: 'image'
+}
+
+export type BlogPostReference = {
+	_ref: string
+	_type: 'reference'
+	_weak?: boolean
+	[internalGroqTypeReferenceTo]?: 'blog.post'
+}
+
+export type BlogNewsroom = {
+	_type: 'blog-newsroom'
+	attributes?: ModuleAttributes
+	heading?: string
+	image?: {
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	}
+	featured?: Array<
+		{
+			_key: string
+		} & BlogPostReference
+	>
+}
+
+export type CtaBand = {
+	_type: 'cta-band'
+	attributes?: ModuleAttributes
+	heading?: string
+	text?: string
+	ctas?: Array<
+		{
+			_key: string
+		} & Cta
+	>
+}
+
+export type SplitBlocks = {
+	_type: 'split-blocks'
+	attributes?: ModuleAttributes
+	blocks?: Array<{
+		image?: SplitBlockImage
+		heading?: string
+		text?: string
+		ctas?: Array<
+			{
+				_key: string
+			} & Cta
+		>
+		_type: 'splitBlock'
+		_key: string
+	}>
+}
+
+export type HeroCentered = {
+	_type: 'hero.centered'
+	attributes?: ModuleAttributes
+	heading?: string
+	text?: string
+	ctas?: Array<
+		{
+			_key: string
+		} & Cta
+	>
+	image?: {
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	}
+}
+
+export type HomeBento = {
+	_type: 'home.bento'
+	attributes?: ModuleAttributes
+	heading?: string
+	cards?: Array<{
+		label?: string
+		text?: string
+		image?: BentoCardImage
+		link?: Link
+		_type: 'bentoCard'
+		_key: string
+	}>
+}
+
+export type HomeRewards = {
+	_type: 'home.rewards'
+	attributes?: ModuleAttributes
+	bigImage?: {
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	}
+	smallImage?: {
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	}
+	eyebrow?: string
+	heading?: string
+	text?: string
+	ctas?: Array<
+		{
+			_key: string
+		} & Cta
+	>
+}
+
+export type HomeBuilder = {
+	_type: 'home.builder'
+	attributes?: ModuleAttributes
+	heading?: string
+	items?: Array<{
+		title?: string
+		text?: string
+		ctas?: Array<
+			{
+				_key: string
+			} & Cta
+		>
+		image?: BuilderItemImage
+		_type: 'builderItem'
+		_key: string
+	}>
+}
+
+export type HomePromoSlider = {
+	_type: 'home.promo-slider'
+	attributes?: ModuleAttributes
+	slides?: Array<{
+		image?: PromoSlideImage
+		studio?: boolean
+		eyebrow?: string
+		heading?: string
+		text?: string
+		ctas?: Array<
+			{
+				_key: string
+			} & Cta
+		>
+		tone?: 'gold' | 'sky' | 'blue' | 'red' | 'cream'
+		_type: 'promoSlide'
+		_key: string
+	}>
+}
+
+export type HomeFeature = {
+	_type: 'home.feature'
+	attributes?: ModuleAttributes
+	image?: {
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	}
+	eyebrow?: string
+	heading?: string
+	text?: string
+	ctas?: Array<
+		{
+			_key: string
+		} & Cta
+	>
+}
+
+export type MenuItemReference = {
+	_ref: string
+	_type: 'reference'
+	_weak?: boolean
+	[internalGroqTypeReferenceTo]?: 'menu.item'
+}
+
+export type HomeMenuTabs = {
+	_type: 'home.menu-tabs'
+	attributes?: ModuleAttributes
+	tabs?: Array<{
+		title?: string
+		items?: Array<
+			{
+				_key: string
+			} & MenuItemReference
+		>
+		_type: 'menuTab'
+		_key: string
+	}>
+}
+
+export type HomeHero = {
+	_type: 'home.hero'
+	attributes?: ModuleAttributes
+	heading?: string
+	text?: string
+	ctas?: Array<
+		{
+			_key: string
+		} & Cta
+	>
+	image?: {
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	}
+	mobileImage?: {
+		asset?: SanityImageAssetReference
+		media?: unknown
+		hotspot?: SanityImageHotspot
+		crop?: SanityImageCrop
+		alt?: string
+		_type: 'image'
+	}
+	sticker?: string
 }
 
 export type Ticker = {
@@ -133,13 +397,6 @@ export type PromoCards = {
 		_type: 'promoCard'
 		_key: string
 	}>
-}
-
-export type MenuItemReference = {
-	_ref: string
-	_type: 'reference'
-	_weak?: boolean
-	[internalGroqTypeReferenceTo]?: 'menu.item'
 }
 
 export type MenuShowcase = {
@@ -966,13 +1223,6 @@ export type BlogPostContent = {
 	sidebar?: Sidebar
 }
 
-export type BlogPostReference = {
-	_ref: string
-	_type: 'reference'
-	_weak?: boolean
-	[internalGroqTypeReferenceTo]?: 'blog.post'
-}
-
 export type BlogIndex = {
 	_type: 'blog-index'
 	attributes?: ModuleAttributes
@@ -1646,6 +1896,39 @@ export type GlobalModule = {
 		  } & Ticker)
 		| ({
 				_key: string
+		  } & HomeHero)
+		| ({
+				_key: string
+		  } & HomeMenuTabs)
+		| ({
+				_key: string
+		  } & HomeFeature)
+		| ({
+				_key: string
+		  } & HomePromoSlider)
+		| ({
+				_key: string
+		  } & HomeBuilder)
+		| ({
+				_key: string
+		  } & HomeRewards)
+		| ({
+				_key: string
+		  } & HomeBento)
+		| ({
+				_key: string
+		  } & HeroCentered)
+		| ({
+				_key: string
+		  } & SplitBlocks)
+		| ({
+				_key: string
+		  } & CtaBand)
+		| ({
+				_key: string
+		  } & BlogNewsroom)
+		| ({
+				_key: string
 		  } & BlogPostContent)
 	>
 	after?: Array<
@@ -1724,6 +2007,39 @@ export type GlobalModule = {
 		| ({
 				_key: string
 		  } & Ticker)
+		| ({
+				_key: string
+		  } & HomeHero)
+		| ({
+				_key: string
+		  } & HomeMenuTabs)
+		| ({
+				_key: string
+		  } & HomeFeature)
+		| ({
+				_key: string
+		  } & HomePromoSlider)
+		| ({
+				_key: string
+		  } & HomeBuilder)
+		| ({
+				_key: string
+		  } & HomeRewards)
+		| ({
+				_key: string
+		  } & HomeBento)
+		| ({
+				_key: string
+		  } & HeroCentered)
+		| ({
+				_key: string
+		  } & SplitBlocks)
+		| ({
+				_key: string
+		  } & CtaBand)
+		| ({
+				_key: string
+		  } & BlogNewsroom)
 		| ({
 				_key: string
 		  } & BlogPostContent)
@@ -1813,6 +2129,39 @@ export type Page = {
 		| ({
 				_key: string
 		  } & Ticker)
+		| ({
+				_key: string
+		  } & HomeHero)
+		| ({
+				_key: string
+		  } & HomeMenuTabs)
+		| ({
+				_key: string
+		  } & HomeFeature)
+		| ({
+				_key: string
+		  } & HomePromoSlider)
+		| ({
+				_key: string
+		  } & HomeBuilder)
+		| ({
+				_key: string
+		  } & HomeRewards)
+		| ({
+				_key: string
+		  } & HomeBento)
+		| ({
+				_key: string
+		  } & HeroCentered)
+		| ({
+				_key: string
+		  } & SplitBlocks)
+		| ({
+				_key: string
+		  } & CtaBand)
+		| ({
+				_key: string
+		  } & BlogNewsroom)
 	>
 	markdown?: Code
 	metadata?: Metadata
@@ -2272,11 +2621,27 @@ export type AllSanitySchemaTypes =
 	| SanityFileAssetReference
 	| Video
 	| PromoCardImage
+	| PromoSlideImage
+	| BuilderItemImage
+	| BentoCardImage
+	| SplitBlockImage
 	| LinkCardImage
+	| BlogPostReference
+	| BlogNewsroom
+	| CtaBand
+	| SplitBlocks
+	| HeroCentered
+	| HomeBento
+	| HomeRewards
+	| HomeBuilder
+	| HomePromoSlider
+	| HomeFeature
+	| MenuItemReference
+	| HomeMenuTabs
+	| HomeHero
 	| Ticker
 	| StoreFinder
 	| PromoCards
-	| MenuItemReference
 	| MenuShowcase
 	| HeroCarousel
 	| FeatureSplit
@@ -2302,7 +2667,6 @@ export type AllSanitySchemaTypes =
 	| Breadcrumbs
 	| BlogPostList
 	| BlogPostContent
-	| BlogPostReference
 	| BlogIndex
 	| AccordionList
 	| Table
@@ -2365,7 +2729,7 @@ export type AllSanitySchemaTypes =
 
 // Source: src/app/(frontend)/[[...slug]]/page.tsx
 // Variable: PAGE_QUERY
-// Query: *[_type == 'page' && metadata.slug.current == $slug][0]{		...,		'modules': (			// global moddules (before)			*[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].before[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	}, }			// path modules (before)			+ *[_type == 'global-module' && path != '*' && 	string::startsWith($slug, path)	&& 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].before[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	}, }			// page modules			+ modules[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	}, }			// path modules (after)			+ *[_type == 'global-module' && path != '*' && 	string::startsWith($slug, path)	&& 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].after[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	}, }			// global moddules (after)			+ *[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].after[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	}, }		)	}
+// Query: *[_type == 'page' && metadata.slug.current == $slug][0]{		...,		'modules': (			// global moddules (before)			*[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].before[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours,	storeNumber }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'home.hero' => {		image{ ..., asset-> },		mobileImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.menu-tabs' => {		tabs[]{			_key,			title,			'items': items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		},		'orderUrl': *[_type == 'site'][0].orderUrl	},		_type == 'home.feature' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.promo-slider' => {		slides[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.builder' => {		items[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.rewards' => {		bigImage{ ..., asset-> },		smallImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.bento' => {		cards[]{			...,			image{ ..., asset-> },			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'hero.centered' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'split-blocks' => {		blocks[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'blog-newsroom' => {		image{ ..., asset-> }	}, }			// path modules (before)			+ *[_type == 'global-module' && path != '*' && 	string::startsWith($slug, path)	&& 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].before[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours,	storeNumber }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'home.hero' => {		image{ ..., asset-> },		mobileImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.menu-tabs' => {		tabs[]{			_key,			title,			'items': items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		},		'orderUrl': *[_type == 'site'][0].orderUrl	},		_type == 'home.feature' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.promo-slider' => {		slides[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.builder' => {		items[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.rewards' => {		bigImage{ ..., asset-> },		smallImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.bento' => {		cards[]{			...,			image{ ..., asset-> },			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'hero.centered' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'split-blocks' => {		blocks[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'blog-newsroom' => {		image{ ..., asset-> }	}, }			// page modules			+ modules[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours,	storeNumber }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'home.hero' => {		image{ ..., asset-> },		mobileImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.menu-tabs' => {		tabs[]{			_key,			title,			'items': items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		},		'orderUrl': *[_type == 'site'][0].orderUrl	},		_type == 'home.feature' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.promo-slider' => {		slides[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.builder' => {		items[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.rewards' => {		bigImage{ ..., asset-> },		smallImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.bento' => {		cards[]{			...,			image{ ..., asset-> },			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'hero.centered' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'split-blocks' => {		blocks[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'blog-newsroom' => {		image{ ..., asset-> }	}, }			// path modules (after)			+ *[_type == 'global-module' && path != '*' && 	string::startsWith($slug, path)	&& 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].after[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours,	storeNumber }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'home.hero' => {		image{ ..., asset-> },		mobileImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.menu-tabs' => {		tabs[]{			_key,			title,			'items': items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		},		'orderUrl': *[_type == 'site'][0].orderUrl	},		_type == 'home.feature' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.promo-slider' => {		slides[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.builder' => {		items[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.rewards' => {		bigImage{ ..., asset-> },		smallImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.bento' => {		cards[]{			...,			image{ ..., asset-> },			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'hero.centered' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'split-blocks' => {		blocks[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'blog-newsroom' => {		image{ ..., asset-> }	}, }			// global moddules (after)			+ *[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].after[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours,	storeNumber }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'home.hero' => {		image{ ..., asset-> },		mobileImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.menu-tabs' => {		tabs[]{			_key,			title,			'items': items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		},		'orderUrl': *[_type == 'site'][0].orderUrl	},		_type == 'home.feature' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.promo-slider' => {		slides[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.builder' => {		items[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.rewards' => {		bigImage{ ..., asset-> },		smallImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.bento' => {		cards[]{			...,			image{ ..., asset-> },			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'hero.centered' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'split-blocks' => {		blocks[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'blog-newsroom' => {		image{ ..., asset-> }	}, }		)	}
 export type PAGE_QUERY_RESULT = {
 	_id: string
 	_type: 'page'
@@ -2484,6 +2848,48 @@ export type PAGE_QUERY_RESULT = {
 					} & BlogPostReference
 				>
 				postsPerPage?: number
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'blog-newsroom'
+				attributes?: ModuleAttributes
+				heading?: string
+				image: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				featured?: Array<
+					{
+						_key: string
+					} & BlogPostReference
+				>
 				ctas: null
 				sidebar: null
 		  }
@@ -2873,6 +3279,41 @@ export type PAGE_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'cta-band'
+				attributes?: ModuleAttributes
+				heading?: string
+				text?: string
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: PageReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal: {
+									_type: 'page'
+									title: string | null
+									slug: string | '/' | null
+								} | null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'custom-html'
 				attributes?: ModuleAttributes
 				html?: Code
@@ -3096,6 +3537,70 @@ export type PAGE_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'hero.centered'
+				attributes?: ModuleAttributes
+				heading?: string
+				text?: string
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: PageReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal: {
+									_type: 'page'
+									title: string | null
+									slug: string | '/' | null
+								} | null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				image: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'hero.cover'
 				attributes?: ModuleAttributes
 				eyebrow?: string
@@ -3255,6 +3760,519 @@ export type PAGE_QUERY_RESULT = {
 					afterContent?: boolean
 					_type: 'image'
 				}
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'home.bento'
+				attributes?: ModuleAttributes
+				heading?: string
+				cards: Array<{
+					label?: string
+					text?: string
+					image: {
+						asset: {
+							_id: string
+							_type: 'sanity.imageAsset'
+							_createdAt: string
+							_updatedAt: string
+							_rev: string
+							originalFilename?: string
+							label?: string
+							title?: string
+							description?: string
+							altText?: string
+							sha1hash?: string
+							extension?: string
+							mimeType?: string
+							size?: number
+							assetId?: string
+							uploadId?: string
+							path?: string
+							url?: string
+							metadata?: SanityImageMetadata
+							source?: SanityAssetSourceData
+						} | null
+						media?: unknown // Unable to locate the referenced type "bentoCard.image.media" in schema
+						hotspot?: SanityImageHotspot
+						crop?: SanityImageCrop
+						alt?: string
+						_type: 'image'
+					} | null
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: PageReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal: {
+									_type: 'page'
+									title: string | null
+									slug: string | '/' | null
+								} | null
+								external?: string
+								params?: string
+						  }
+						| null
+					_type: 'bentoCard'
+					_key: string
+				}> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'home.builder'
+				attributes?: ModuleAttributes
+				heading?: string
+				items: Array<{
+					title?: string
+					text?: string
+					ctas: Array<{
+						_key: string
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?: PageReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal: {
+										_type: 'page'
+										title: string | null
+										slug: string | '/' | null
+									} | null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					}> | null
+					image: {
+						asset: {
+							_id: string
+							_type: 'sanity.imageAsset'
+							_createdAt: string
+							_updatedAt: string
+							_rev: string
+							originalFilename?: string
+							label?: string
+							title?: string
+							description?: string
+							altText?: string
+							sha1hash?: string
+							extension?: string
+							mimeType?: string
+							size?: number
+							assetId?: string
+							uploadId?: string
+							path?: string
+							url?: string
+							metadata?: SanityImageMetadata
+							source?: SanityAssetSourceData
+						} | null
+						media?: unknown // Unable to locate the referenced type "builderItem.image.media" in schema
+						hotspot?: SanityImageHotspot
+						crop?: SanityImageCrop
+						alt?: string
+						_type: 'image'
+					} | null
+					_type: 'builderItem'
+					_key: string
+				}> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'home.feature'
+				attributes?: ModuleAttributes
+				image: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				eyebrow?: string
+				heading?: string
+				text?: string
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: PageReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal: {
+									_type: 'page'
+									title: string | null
+									slug: string | '/' | null
+								} | null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'home.hero'
+				attributes?: ModuleAttributes
+				heading?: string
+				text?: string
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: PageReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal: {
+									_type: 'page'
+									title: string | null
+									slug: string | '/' | null
+								} | null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				image: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				mobileImage: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				sticker?: string
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'home.menu-tabs'
+				attributes?: ModuleAttributes
+				tabs: Array<{
+					_key: string
+					title: string | null
+					items: Array<{
+						_id: string
+						title: string | null
+						description: string | null
+						options: Array<string> | null
+						badge: 'best-seller' | 'limited' | 'new' | 'spicy' | null
+						image: {
+							asset: {
+								_id: string
+								_type: 'sanity.imageAsset'
+								_createdAt: string
+								_updatedAt: string
+								_rev: string
+								originalFilename?: string
+								label?: string
+								title?: string
+								description?: string
+								altText?: string
+								sha1hash?: string
+								extension?: string
+								mimeType?: string
+								size?: number
+								assetId?: string
+								uploadId?: string
+								path?: string
+								url?: string
+								metadata?: SanityImageMetadata
+								source?: SanityAssetSourceData
+							} | null
+							media?: unknown
+							hotspot?: SanityImageHotspot
+							crop?: SanityImageCrop
+							alt?: string
+							_type: 'image'
+						} | null
+						category: {
+							title: string | null
+							slug: string | null
+							menu: 'fresh' | 'fried' | null
+						} | null
+					}> | null
+				}> | null
+				ctas: null
+				sidebar: null
+				orderUrl: string | null
+		  }
+		| {
+				_key: string
+				_type: 'home.promo-slider'
+				attributes?: ModuleAttributes
+				slides: Array<{
+					image: {
+						asset: {
+							_id: string
+							_type: 'sanity.imageAsset'
+							_createdAt: string
+							_updatedAt: string
+							_rev: string
+							originalFilename?: string
+							label?: string
+							title?: string
+							description?: string
+							altText?: string
+							sha1hash?: string
+							extension?: string
+							mimeType?: string
+							size?: number
+							assetId?: string
+							uploadId?: string
+							path?: string
+							url?: string
+							metadata?: SanityImageMetadata
+							source?: SanityAssetSourceData
+						} | null
+						media?: unknown // Unable to locate the referenced type "promoSlide.image.media" in schema
+						hotspot?: SanityImageHotspot
+						crop?: SanityImageCrop
+						alt?: string
+						_type: 'image'
+					} | null
+					studio?: boolean
+					eyebrow?: string
+					heading?: string
+					text?: string
+					ctas: Array<{
+						_key: string
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?: PageReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal: {
+										_type: 'page'
+										title: string | null
+										slug: string | '/' | null
+									} | null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					}> | null
+					tone?: 'blue' | 'cream' | 'gold' | 'red' | 'sky'
+					_type: 'promoSlide'
+					_key: string
+				}> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'home.rewards'
+				attributes?: ModuleAttributes
+				bigImage: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				smallImage: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				eyebrow?: string
+				heading?: string
+				text?: string
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: PageReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal: {
+									_type: 'page'
+									title: string | null
+									slug: string | '/' | null
+								} | null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
 				sidebar: null
 		  }
 		| {
@@ -3980,6 +4998,75 @@ export type PAGE_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'split-blocks'
+				attributes?: ModuleAttributes
+				blocks: Array<{
+					image: {
+						asset: {
+							_id: string
+							_type: 'sanity.imageAsset'
+							_createdAt: string
+							_updatedAt: string
+							_rev: string
+							originalFilename?: string
+							label?: string
+							title?: string
+							description?: string
+							altText?: string
+							sha1hash?: string
+							extension?: string
+							mimeType?: string
+							size?: number
+							assetId?: string
+							uploadId?: string
+							path?: string
+							url?: string
+							metadata?: SanityImageMetadata
+							source?: SanityAssetSourceData
+						} | null
+						media?: unknown // Unable to locate the referenced type "splitBlock.image.media" in schema
+						hotspot?: SanityImageHotspot
+						crop?: SanityImageCrop
+						alt?: string
+						_type: 'image'
+					} | null
+					heading?: string
+					text?: string
+					ctas: Array<{
+						_key: string
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?: PageReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal: {
+										_type: 'page'
+										title: string | null
+										slug: string | '/' | null
+									} | null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					}> | null
+					_type: 'splitBlock'
+					_key: string
+				}> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'stat-list'
 				attributes?: ModuleAttributes
 				eyebrow?: string
@@ -4147,6 +5234,7 @@ export type PAGE_QUERY_RESULT = {
 						_type: 'hoursRow'
 						_key: string
 					}> | null
+					storeNumber: string | null
 				}>
 		  }
 		| {
@@ -4343,7 +5431,7 @@ export type OG_QUERY_RESULT =
 
 // Source: src/app/(frontend)/blog/[slug]/page.tsx
 // Variable: BLOG_POST_QUERY
-// Query: *[_type == 'blog.post' && metadata.slug.current == $slug][0]{	...,	content[]{		...,		_type == 'image' => {			...,			asset->		},		_type == 'ctas' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},	'contentPlainText': pt::text(content),	'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{		style,		'text': pt::text(@)	},		'readTime': length(string::split(pt::text(content), ' ')) / 200,	categories[]->{		title,		slug	},	author->{		name,		title,		enableSchema,		'description': pt::text(content),		image{			...,			asset->		}	},	'modules': (		// global modules (before)		*[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].before[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	}, }		// path modules (before)		+ *[_type == 'global-module' && path == $blogDir].before[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	}, }		// path modules (after)		+ *[_type == 'global-module' && path == $blogDir].after[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	}, }		// global modules (after)		+ *[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].after[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	}, }	)}
+// Query: *[_type == 'blog.post' && metadata.slug.current == $slug][0]{	...,	content[]{		...,		_type == 'image' => {			...,			asset->		},		_type == 'ctas' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},	'contentPlainText': pt::text(content),	'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{		style,		'text': pt::text(@)	},		'readTime': length(string::split(pt::text(content), ' ')) / 200,	categories[]->{		title,		slug	},	author->{		name,		title,		enableSchema,		'description': pt::text(content),		image{			...,			asset->		}	},	'modules': (		// global modules (before)		*[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].before[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours,	storeNumber }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'home.hero' => {		image{ ..., asset-> },		mobileImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.menu-tabs' => {		tabs[]{			_key,			title,			'items': items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		},		'orderUrl': *[_type == 'site'][0].orderUrl	},		_type == 'home.feature' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.promo-slider' => {		slides[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.builder' => {		items[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.rewards' => {		bigImage{ ..., asset-> },		smallImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.bento' => {		cards[]{			...,			image{ ..., asset-> },			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'hero.centered' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'split-blocks' => {		blocks[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'blog-newsroom' => {		image{ ..., asset-> }	}, }		// path modules (before)		+ *[_type == 'global-module' && path == $blogDir].before[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours,	storeNumber }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'home.hero' => {		image{ ..., asset-> },		mobileImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.menu-tabs' => {		tabs[]{			_key,			title,			'items': items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		},		'orderUrl': *[_type == 'site'][0].orderUrl	},		_type == 'home.feature' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.promo-slider' => {		slides[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.builder' => {		items[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.rewards' => {		bigImage{ ..., asset-> },		smallImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.bento' => {		cards[]{			...,			image{ ..., asset-> },			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'hero.centered' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'split-blocks' => {		blocks[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'blog-newsroom' => {		image{ ..., asset-> }	}, }		// path modules (after)		+ *[_type == 'global-module' && path == $blogDir].after[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours,	storeNumber }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'home.hero' => {		image{ ..., asset-> },		mobileImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.menu-tabs' => {		tabs[]{			_key,			title,			'items': items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		},		'orderUrl': *[_type == 'site'][0].orderUrl	},		_type == 'home.feature' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.promo-slider' => {		slides[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.builder' => {		items[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.rewards' => {		bigImage{ ..., asset-> },		smallImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.bento' => {		cards[]{			...,			image{ ..., asset-> },			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'hero.centered' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'split-blocks' => {		blocks[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'blog-newsroom' => {		image{ ..., asset-> }	}, }		// global modules (after)		+ *[_type == 'global-module' && path == '*' && 	select(		defined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,		true	)].after[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours,	storeNumber }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'home.hero' => {		image{ ..., asset-> },		mobileImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.menu-tabs' => {		tabs[]{			_key,			title,			'items': items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		},		'orderUrl': *[_type == 'site'][0].orderUrl	},		_type == 'home.feature' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.promo-slider' => {		slides[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.builder' => {		items[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.rewards' => {		bigImage{ ..., asset-> },		smallImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.bento' => {		cards[]{			...,			image{ ..., asset-> },			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'hero.centered' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'split-blocks' => {		blocks[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'blog-newsroom' => {		image{ ..., asset-> }	}, }	)}
 export type BLOG_POST_QUERY_RESULT = {
 	_id: string
 	_type: 'blog.post'
@@ -4728,6 +5816,48 @@ export type BLOG_POST_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'blog-newsroom'
+				attributes?: ModuleAttributes
+				heading?: string
+				image: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				featured?: Array<
+					{
+						_key: string
+					} & BlogPostReference
+				>
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'blog-post-content'
 				attributes?: ModuleAttributes
 				sidebar: {
@@ -5112,6 +6242,41 @@ export type BLOG_POST_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'cta-band'
+				attributes?: ModuleAttributes
+				heading?: string
+				text?: string
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: PageReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal: {
+									_type: 'page'
+									title: string | null
+									slug: string | '/' | null
+								} | null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'custom-html'
 				attributes?: ModuleAttributes
 				html?: Code
@@ -5335,6 +6500,70 @@ export type BLOG_POST_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'hero.centered'
+				attributes?: ModuleAttributes
+				heading?: string
+				text?: string
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: PageReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal: {
+									_type: 'page'
+									title: string | null
+									slug: string | '/' | null
+								} | null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				image: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'hero.cover'
 				attributes?: ModuleAttributes
 				eyebrow?: string
@@ -5494,6 +6723,519 @@ export type BLOG_POST_QUERY_RESULT = {
 					afterContent?: boolean
 					_type: 'image'
 				}
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'home.bento'
+				attributes?: ModuleAttributes
+				heading?: string
+				cards: Array<{
+					label?: string
+					text?: string
+					image: {
+						asset: {
+							_id: string
+							_type: 'sanity.imageAsset'
+							_createdAt: string
+							_updatedAt: string
+							_rev: string
+							originalFilename?: string
+							label?: string
+							title?: string
+							description?: string
+							altText?: string
+							sha1hash?: string
+							extension?: string
+							mimeType?: string
+							size?: number
+							assetId?: string
+							uploadId?: string
+							path?: string
+							url?: string
+							metadata?: SanityImageMetadata
+							source?: SanityAssetSourceData
+						} | null
+						media?: unknown // Unable to locate the referenced type "bentoCard.image.media" in schema
+						hotspot?: SanityImageHotspot
+						crop?: SanityImageCrop
+						alt?: string
+						_type: 'image'
+					} | null
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: PageReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal: {
+									_type: 'page'
+									title: string | null
+									slug: string | '/' | null
+								} | null
+								external?: string
+								params?: string
+						  }
+						| null
+					_type: 'bentoCard'
+					_key: string
+				}> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'home.builder'
+				attributes?: ModuleAttributes
+				heading?: string
+				items: Array<{
+					title?: string
+					text?: string
+					ctas: Array<{
+						_key: string
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?: PageReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal: {
+										_type: 'page'
+										title: string | null
+										slug: string | '/' | null
+									} | null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					}> | null
+					image: {
+						asset: {
+							_id: string
+							_type: 'sanity.imageAsset'
+							_createdAt: string
+							_updatedAt: string
+							_rev: string
+							originalFilename?: string
+							label?: string
+							title?: string
+							description?: string
+							altText?: string
+							sha1hash?: string
+							extension?: string
+							mimeType?: string
+							size?: number
+							assetId?: string
+							uploadId?: string
+							path?: string
+							url?: string
+							metadata?: SanityImageMetadata
+							source?: SanityAssetSourceData
+						} | null
+						media?: unknown // Unable to locate the referenced type "builderItem.image.media" in schema
+						hotspot?: SanityImageHotspot
+						crop?: SanityImageCrop
+						alt?: string
+						_type: 'image'
+					} | null
+					_type: 'builderItem'
+					_key: string
+				}> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'home.feature'
+				attributes?: ModuleAttributes
+				image: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				eyebrow?: string
+				heading?: string
+				text?: string
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: PageReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal: {
+									_type: 'page'
+									title: string | null
+									slug: string | '/' | null
+								} | null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'home.hero'
+				attributes?: ModuleAttributes
+				heading?: string
+				text?: string
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: PageReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal: {
+									_type: 'page'
+									title: string | null
+									slug: string | '/' | null
+								} | null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				image: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				mobileImage: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				sticker?: string
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'home.menu-tabs'
+				attributes?: ModuleAttributes
+				tabs: Array<{
+					_key: string
+					title: string | null
+					items: Array<{
+						_id: string
+						title: string | null
+						description: string | null
+						options: Array<string> | null
+						badge: 'best-seller' | 'limited' | 'new' | 'spicy' | null
+						image: {
+							asset: {
+								_id: string
+								_type: 'sanity.imageAsset'
+								_createdAt: string
+								_updatedAt: string
+								_rev: string
+								originalFilename?: string
+								label?: string
+								title?: string
+								description?: string
+								altText?: string
+								sha1hash?: string
+								extension?: string
+								mimeType?: string
+								size?: number
+								assetId?: string
+								uploadId?: string
+								path?: string
+								url?: string
+								metadata?: SanityImageMetadata
+								source?: SanityAssetSourceData
+							} | null
+							media?: unknown
+							hotspot?: SanityImageHotspot
+							crop?: SanityImageCrop
+							alt?: string
+							_type: 'image'
+						} | null
+						category: {
+							title: string | null
+							slug: string | null
+							menu: 'fresh' | 'fried' | null
+						} | null
+					}> | null
+				}> | null
+				ctas: null
+				sidebar: null
+				orderUrl: string | null
+		  }
+		| {
+				_key: string
+				_type: 'home.promo-slider'
+				attributes?: ModuleAttributes
+				slides: Array<{
+					image: {
+						asset: {
+							_id: string
+							_type: 'sanity.imageAsset'
+							_createdAt: string
+							_updatedAt: string
+							_rev: string
+							originalFilename?: string
+							label?: string
+							title?: string
+							description?: string
+							altText?: string
+							sha1hash?: string
+							extension?: string
+							mimeType?: string
+							size?: number
+							assetId?: string
+							uploadId?: string
+							path?: string
+							url?: string
+							metadata?: SanityImageMetadata
+							source?: SanityAssetSourceData
+						} | null
+						media?: unknown // Unable to locate the referenced type "promoSlide.image.media" in schema
+						hotspot?: SanityImageHotspot
+						crop?: SanityImageCrop
+						alt?: string
+						_type: 'image'
+					} | null
+					studio?: boolean
+					eyebrow?: string
+					heading?: string
+					text?: string
+					ctas: Array<{
+						_key: string
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?: PageReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal: {
+										_type: 'page'
+										title: string | null
+										slug: string | '/' | null
+									} | null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					}> | null
+					tone?: 'blue' | 'cream' | 'gold' | 'red' | 'sky'
+					_type: 'promoSlide'
+					_key: string
+				}> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'home.rewards'
+				attributes?: ModuleAttributes
+				bigImage: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				smallImage: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				eyebrow?: string
+				heading?: string
+				text?: string
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: PageReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal: {
+									_type: 'page'
+									title: string | null
+									slug: string | '/' | null
+								} | null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
 				sidebar: null
 		  }
 		| {
@@ -6219,6 +7961,75 @@ export type BLOG_POST_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'split-blocks'
+				attributes?: ModuleAttributes
+				blocks: Array<{
+					image: {
+						asset: {
+							_id: string
+							_type: 'sanity.imageAsset'
+							_createdAt: string
+							_updatedAt: string
+							_rev: string
+							originalFilename?: string
+							label?: string
+							title?: string
+							description?: string
+							altText?: string
+							sha1hash?: string
+							extension?: string
+							mimeType?: string
+							size?: number
+							assetId?: string
+							uploadId?: string
+							path?: string
+							url?: string
+							metadata?: SanityImageMetadata
+							source?: SanityAssetSourceData
+						} | null
+						media?: unknown // Unable to locate the referenced type "splitBlock.image.media" in schema
+						hotspot?: SanityImageHotspot
+						crop?: SanityImageCrop
+						alt?: string
+						_type: 'image'
+					} | null
+					heading?: string
+					text?: string
+					ctas: Array<{
+						_key: string
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?: PageReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal: {
+										_type: 'page'
+										title: string | null
+										slug: string | '/' | null
+									} | null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					}> | null
+					_type: 'splitBlock'
+					_key: string
+				}> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'stat-list'
 				attributes?: ModuleAttributes
 				eyebrow?: string
@@ -6386,6 +8197,7 @@ export type BLOG_POST_QUERY_RESULT = {
 						_type: 'hoursRow'
 						_key: string
 					}> | null
+					storeNumber: string | null
 				}>
 		  }
 		| {
@@ -6774,7 +8586,7 @@ export type BLOG_RSS_QUERY_RESULT = {
 
 // Source: src/app/(frontend)/not-found.tsx
 // Variable: NOT_FOUND_QUERY
-// Query: *[_type == 'page' && metadata.slug.current == '404'][0]{		...,		modules[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	}, }	}
+// Query: *[_type == 'page' && metadata.slug.current == '404'][0]{		...,		modules[]{ 	...,	ctas[]{		...,		link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},	sidebar{ 	...,	modules[]{		...,		_type == 'callout' => {			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	} },		_type == 'form-module' => {		form->	},		_type == 'breadcrumbs' => {		crumbs[]{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }	},		_type == 'card-list' => {		cards[]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'image-gallery' => {		rows[]{			...,			images[]{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'logo-list' => {		logos[]->	},		_type == 'person-list' => {		people[]->{			name,			title,			content,			enableSchema,			image{				...,				asset->{					...,					metadata				}			}		}	},		_type == 'prose' => {		content[]{			...,			_type == 'image' => {				...,				asset->{					...,					metadata				}			},			_type == 'ctas' => {				ctas[]{					...,					link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }				}			}		},		'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{			style,			'text': pt::text(@)		}	},		_type == 'quote-list' => {		quotes[]->	},		_type == 'tabbed-content' => {		tabs[]{			...,			content[]{				...,				_type == 'image' => {					...,					asset->{						...,						metadata					}				}			},			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			}		}	},		_type == 'hero.carousel' => {		'slides': slides[			(!defined(startAt) || dateTime(startAt) <= dateTime(now()))			&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))		]{			...,			ctas[]{				...,				link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }			},			image{ ..., asset-> },			mobileImage{ ..., asset-> },			'videoUrl': video.asset->url		}	},		_type == 'menu-showcase' => {		'items': select(			count(items) > 0 => items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } },			*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		)	},		_type == 'promo-cards' => {		cards[]{			...,			image{ ..., asset-> },			cta{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'store-finder' => {		'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ 	_id,	title,	'slug': slug.current,	address,	city,	state,	zip,	phone,	geo,	formats,	ebt,	orderUrl,	acceptingOnlineOrders,	hours,	storeNumber }	},		_type == 'ticker' => {		items[]{			...,			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'home.hero' => {		image{ ..., asset-> },		mobileImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.menu-tabs' => {		tabs[]{			_key,			title,			'items': items[]->{ 	_id,	title,	description,	options,	badge,	image{ ..., asset-> },	'category': category->{ title, 'slug': slug.current, menu } }		},		'orderUrl': *[_type == 'site'][0].orderUrl	},		_type == 'home.feature' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.promo-slider' => {		slides[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.builder' => {		items[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'home.rewards' => {		bigImage{ ..., asset-> },		smallImage{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'home.bento' => {		cards[]{			...,			image{ ..., asset-> },			link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} }		}	},		_type == 'hero.centered' => {		image{ ..., asset-> },		ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }	},		_type == 'split-blocks' => {		blocks[]{			...,			image{ ..., asset-> },			ctas[]{ ..., link{ 	...,	type == 'internal' => {		internal->{			_type,			title,			'slug': select(				metadata.slug.current == 'index' => '/',				'/' + metadata.slug.current			)		}	} } }		}	},		_type == 'blog-newsroom' => {		image{ ..., asset-> }	}, }	}
 export type NOT_FOUND_QUERY_RESULT = {
 	_id: string
 	_type: 'page'
@@ -6893,6 +8705,48 @@ export type NOT_FOUND_QUERY_RESULT = {
 					} & BlogPostReference
 				>
 				postsPerPage?: number
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'blog-newsroom'
+				attributes?: ModuleAttributes
+				heading?: string
+				image: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				featured?: Array<
+					{
+						_key: string
+					} & BlogPostReference
+				>
 				ctas: null
 				sidebar: null
 		  }
@@ -7183,6 +9037,41 @@ export type NOT_FOUND_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'cta-band'
+				attributes?: ModuleAttributes
+				heading?: string
+				text?: string
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: PageReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal: {
+									_type: 'page'
+									title: string | null
+									slug: string | '/' | null
+								} | null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'custom-html'
 				attributes?: ModuleAttributes
 				html?: Code
@@ -7406,6 +9295,70 @@ export type NOT_FOUND_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'hero.centered'
+				attributes?: ModuleAttributes
+				heading?: string
+				text?: string
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: PageReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal: {
+									_type: 'page'
+									title: string | null
+									slug: string | '/' | null
+								} | null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				image: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'hero.cover'
 				attributes?: ModuleAttributes
 				eyebrow?: string
@@ -7565,6 +9518,519 @@ export type NOT_FOUND_QUERY_RESULT = {
 					afterContent?: boolean
 					_type: 'image'
 				}
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'home.bento'
+				attributes?: ModuleAttributes
+				heading?: string
+				cards: Array<{
+					label?: string
+					text?: string
+					image: {
+						asset: {
+							_id: string
+							_type: 'sanity.imageAsset'
+							_createdAt: string
+							_updatedAt: string
+							_rev: string
+							originalFilename?: string
+							label?: string
+							title?: string
+							description?: string
+							altText?: string
+							sha1hash?: string
+							extension?: string
+							mimeType?: string
+							size?: number
+							assetId?: string
+							uploadId?: string
+							path?: string
+							url?: string
+							metadata?: SanityImageMetadata
+							source?: SanityAssetSourceData
+						} | null
+						media?: unknown // Unable to locate the referenced type "bentoCard.image.media" in schema
+						hotspot?: SanityImageHotspot
+						crop?: SanityImageCrop
+						alt?: string
+						_type: 'image'
+					} | null
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: PageReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal: {
+									_type: 'page'
+									title: string | null
+									slug: string | '/' | null
+								} | null
+								external?: string
+								params?: string
+						  }
+						| null
+					_type: 'bentoCard'
+					_key: string
+				}> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'home.builder'
+				attributes?: ModuleAttributes
+				heading?: string
+				items: Array<{
+					title?: string
+					text?: string
+					ctas: Array<{
+						_key: string
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?: PageReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal: {
+										_type: 'page'
+										title: string | null
+										slug: string | '/' | null
+									} | null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					}> | null
+					image: {
+						asset: {
+							_id: string
+							_type: 'sanity.imageAsset'
+							_createdAt: string
+							_updatedAt: string
+							_rev: string
+							originalFilename?: string
+							label?: string
+							title?: string
+							description?: string
+							altText?: string
+							sha1hash?: string
+							extension?: string
+							mimeType?: string
+							size?: number
+							assetId?: string
+							uploadId?: string
+							path?: string
+							url?: string
+							metadata?: SanityImageMetadata
+							source?: SanityAssetSourceData
+						} | null
+						media?: unknown // Unable to locate the referenced type "builderItem.image.media" in schema
+						hotspot?: SanityImageHotspot
+						crop?: SanityImageCrop
+						alt?: string
+						_type: 'image'
+					} | null
+					_type: 'builderItem'
+					_key: string
+				}> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'home.feature'
+				attributes?: ModuleAttributes
+				image: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				eyebrow?: string
+				heading?: string
+				text?: string
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: PageReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal: {
+									_type: 'page'
+									title: string | null
+									slug: string | '/' | null
+								} | null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'home.hero'
+				attributes?: ModuleAttributes
+				heading?: string
+				text?: string
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: PageReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal: {
+									_type: 'page'
+									title: string | null
+									slug: string | '/' | null
+								} | null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
+				image: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				mobileImage: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				sticker?: string
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'home.menu-tabs'
+				attributes?: ModuleAttributes
+				tabs: Array<{
+					_key: string
+					title: string | null
+					items: Array<{
+						_id: string
+						title: string | null
+						description: string | null
+						options: Array<string> | null
+						badge: 'best-seller' | 'limited' | 'new' | 'spicy' | null
+						image: {
+							asset: {
+								_id: string
+								_type: 'sanity.imageAsset'
+								_createdAt: string
+								_updatedAt: string
+								_rev: string
+								originalFilename?: string
+								label?: string
+								title?: string
+								description?: string
+								altText?: string
+								sha1hash?: string
+								extension?: string
+								mimeType?: string
+								size?: number
+								assetId?: string
+								uploadId?: string
+								path?: string
+								url?: string
+								metadata?: SanityImageMetadata
+								source?: SanityAssetSourceData
+							} | null
+							media?: unknown
+							hotspot?: SanityImageHotspot
+							crop?: SanityImageCrop
+							alt?: string
+							_type: 'image'
+						} | null
+						category: {
+							title: string | null
+							slug: string | null
+							menu: 'fresh' | 'fried' | null
+						} | null
+					}> | null
+				}> | null
+				ctas: null
+				sidebar: null
+				orderUrl: string | null
+		  }
+		| {
+				_key: string
+				_type: 'home.promo-slider'
+				attributes?: ModuleAttributes
+				slides: Array<{
+					image: {
+						asset: {
+							_id: string
+							_type: 'sanity.imageAsset'
+							_createdAt: string
+							_updatedAt: string
+							_rev: string
+							originalFilename?: string
+							label?: string
+							title?: string
+							description?: string
+							altText?: string
+							sha1hash?: string
+							extension?: string
+							mimeType?: string
+							size?: number
+							assetId?: string
+							uploadId?: string
+							path?: string
+							url?: string
+							metadata?: SanityImageMetadata
+							source?: SanityAssetSourceData
+						} | null
+						media?: unknown // Unable to locate the referenced type "promoSlide.image.media" in schema
+						hotspot?: SanityImageHotspot
+						crop?: SanityImageCrop
+						alt?: string
+						_type: 'image'
+					} | null
+					studio?: boolean
+					eyebrow?: string
+					heading?: string
+					text?: string
+					ctas: Array<{
+						_key: string
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?: PageReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal: {
+										_type: 'page'
+										title: string | null
+										slug: string | '/' | null
+									} | null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					}> | null
+					tone?: 'blue' | 'cream' | 'gold' | 'red' | 'sky'
+					_type: 'promoSlide'
+					_key: string
+				}> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
+				_type: 'home.rewards'
+				attributes?: ModuleAttributes
+				bigImage: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				smallImage: {
+					asset: {
+						_id: string
+						_type: 'sanity.imageAsset'
+						_createdAt: string
+						_updatedAt: string
+						_rev: string
+						originalFilename?: string
+						label?: string
+						title?: string
+						description?: string
+						altText?: string
+						sha1hash?: string
+						extension?: string
+						mimeType?: string
+						size?: number
+						assetId?: string
+						uploadId?: string
+						path?: string
+						url?: string
+						metadata?: SanityImageMetadata
+						source?: SanityAssetSourceData
+					} | null
+					media?: unknown
+					hotspot?: SanityImageHotspot
+					crop?: SanityImageCrop
+					alt?: string
+					_type: 'image'
+				} | null
+				eyebrow?: string
+				heading?: string
+				text?: string
+				ctas: Array<{
+					_key: string
+					_type: 'cta'
+					link:
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal?: PageReference
+								external?: string
+								params?: string
+						  }
+						| {
+								_type: 'link'
+								label?: string
+								type?: 'external' | 'internal'
+								internal: {
+									_type: 'page'
+									title: string | null
+									slug: string | '/' | null
+								} | null
+								external?: string
+								params?: string
+						  }
+						| null
+					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+				}> | null
 				sidebar: null
 		  }
 		| {
@@ -8290,6 +10756,75 @@ export type NOT_FOUND_QUERY_RESULT = {
 		  }
 		| {
 				_key: string
+				_type: 'split-blocks'
+				attributes?: ModuleAttributes
+				blocks: Array<{
+					image: {
+						asset: {
+							_id: string
+							_type: 'sanity.imageAsset'
+							_createdAt: string
+							_updatedAt: string
+							_rev: string
+							originalFilename?: string
+							label?: string
+							title?: string
+							description?: string
+							altText?: string
+							sha1hash?: string
+							extension?: string
+							mimeType?: string
+							size?: number
+							assetId?: string
+							uploadId?: string
+							path?: string
+							url?: string
+							metadata?: SanityImageMetadata
+							source?: SanityAssetSourceData
+						} | null
+						media?: unknown // Unable to locate the referenced type "splitBlock.image.media" in schema
+						hotspot?: SanityImageHotspot
+						crop?: SanityImageCrop
+						alt?: string
+						_type: 'image'
+					} | null
+					heading?: string
+					text?: string
+					ctas: Array<{
+						_key: string
+						_type: 'cta'
+						link:
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal?: PageReference
+									external?: string
+									params?: string
+							  }
+							| {
+									_type: 'link'
+									label?: string
+									type?: 'external' | 'internal'
+									internal: {
+										_type: 'page'
+										title: string | null
+										slug: string | '/' | null
+									} | null
+									external?: string
+									params?: string
+							  }
+							| null
+						theme?: 'action-outline' | 'action' | 'ghost' | 'link'
+					}> | null
+					_type: 'splitBlock'
+					_key: string
+				}> | null
+				ctas: null
+				sidebar: null
+		  }
+		| {
+				_key: string
 				_type: 'stat-list'
 				attributes?: ModuleAttributes
 				eyebrow?: string
@@ -8457,6 +10992,7 @@ export type NOT_FOUND_QUERY_RESULT = {
 						_type: 'hoursRow'
 						_key: string
 					}> | null
+					storeNumber: string | null
 				}>
 		  }
 		| {
@@ -12249,13 +14785,13 @@ export type CATEGORIES_QUERY_RESULT = Array<{
 // Query TypeMap
 declare global {
 	interface SanityQueries {
-		"\n\t*[_type == 'page' && metadata.slug.current == $slug][0]{\n\t\t...,\n\t\t'modules': (\n\t\t\t// global moddules (before)\n\t\t\t*[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].before[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n }\n\t\t\t// path modules (before)\n\t\t\t+ *[_type == 'global-module' && path != '*' && \n\tstring::startsWith($slug, path)\n\t&& \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n\n].before[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n }\n\t\t\t// page modules\n\t\t\t+ modules[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n }\n\t\t\t// path modules (after)\n\t\t\t+ *[_type == 'global-module' && path != '*' && \n\tstring::startsWith($slug, path)\n\t&& \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n\n].after[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n }\n\t\t\t// global moddules (after)\n\t\t\t+ *[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].after[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n }\n\t\t)\n\t}\n": PAGE_QUERY_RESULT
+		"\n\t*[_type == 'page' && metadata.slug.current == $slug][0]{\n\t\t...,\n\t\t'modules': (\n\t\t\t// global moddules (before)\n\t\t\t*[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].before[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours,\n\tstoreNumber\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.hero' => {\n\t\timage{ ..., asset-> },\n\t\tmobileImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.menu-tabs' => {\n\t\ttabs[]{\n\t\t\t_key,\n\t\t\ttitle,\n\t\t\t'items': items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t},\n\t\t'orderUrl': *[_type == 'site'][0].orderUrl\n\t}\n,\n\t\n\t_type == 'home.feature' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.promo-slider' => {\n\t\tslides[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.builder' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.rewards' => {\n\t\tbigImage{ ..., asset-> },\n\t\tsmallImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.bento' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.centered' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'split-blocks' => {\n\t\tblocks[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'blog-newsroom' => {\n\t\timage{ ..., asset-> }\n\t}\n,\n }\n\t\t\t// path modules (before)\n\t\t\t+ *[_type == 'global-module' && path != '*' && \n\tstring::startsWith($slug, path)\n\t&& \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n\n].before[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours,\n\tstoreNumber\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.hero' => {\n\t\timage{ ..., asset-> },\n\t\tmobileImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.menu-tabs' => {\n\t\ttabs[]{\n\t\t\t_key,\n\t\t\ttitle,\n\t\t\t'items': items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t},\n\t\t'orderUrl': *[_type == 'site'][0].orderUrl\n\t}\n,\n\t\n\t_type == 'home.feature' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.promo-slider' => {\n\t\tslides[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.builder' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.rewards' => {\n\t\tbigImage{ ..., asset-> },\n\t\tsmallImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.bento' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.centered' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'split-blocks' => {\n\t\tblocks[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'blog-newsroom' => {\n\t\timage{ ..., asset-> }\n\t}\n,\n }\n\t\t\t// page modules\n\t\t\t+ modules[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours,\n\tstoreNumber\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.hero' => {\n\t\timage{ ..., asset-> },\n\t\tmobileImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.menu-tabs' => {\n\t\ttabs[]{\n\t\t\t_key,\n\t\t\ttitle,\n\t\t\t'items': items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t},\n\t\t'orderUrl': *[_type == 'site'][0].orderUrl\n\t}\n,\n\t\n\t_type == 'home.feature' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.promo-slider' => {\n\t\tslides[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.builder' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.rewards' => {\n\t\tbigImage{ ..., asset-> },\n\t\tsmallImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.bento' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.centered' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'split-blocks' => {\n\t\tblocks[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'blog-newsroom' => {\n\t\timage{ ..., asset-> }\n\t}\n,\n }\n\t\t\t// path modules (after)\n\t\t\t+ *[_type == 'global-module' && path != '*' && \n\tstring::startsWith($slug, path)\n\t&& \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n\n].after[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours,\n\tstoreNumber\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.hero' => {\n\t\timage{ ..., asset-> },\n\t\tmobileImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.menu-tabs' => {\n\t\ttabs[]{\n\t\t\t_key,\n\t\t\ttitle,\n\t\t\t'items': items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t},\n\t\t'orderUrl': *[_type == 'site'][0].orderUrl\n\t}\n,\n\t\n\t_type == 'home.feature' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.promo-slider' => {\n\t\tslides[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.builder' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.rewards' => {\n\t\tbigImage{ ..., asset-> },\n\t\tsmallImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.bento' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.centered' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'split-blocks' => {\n\t\tblocks[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'blog-newsroom' => {\n\t\timage{ ..., asset-> }\n\t}\n,\n }\n\t\t\t// global moddules (after)\n\t\t\t+ *[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].after[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours,\n\tstoreNumber\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.hero' => {\n\t\timage{ ..., asset-> },\n\t\tmobileImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.menu-tabs' => {\n\t\ttabs[]{\n\t\t\t_key,\n\t\t\ttitle,\n\t\t\t'items': items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t},\n\t\t'orderUrl': *[_type == 'site'][0].orderUrl\n\t}\n,\n\t\n\t_type == 'home.feature' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.promo-slider' => {\n\t\tslides[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.builder' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.rewards' => {\n\t\tbigImage{ ..., asset-> },\n\t\tsmallImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.bento' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.centered' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'split-blocks' => {\n\t\tblocks[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'blog-newsroom' => {\n\t\timage{ ..., asset-> }\n\t}\n,\n }\n\t\t)\n\t}\n": PAGE_QUERY_RESULT
 		"*[_type == 'page' && metadata.slug.current == $slug][0].markdown.code": PAGE_MD_QUERY_RESULT
 		"*[_type == 'blog.post' && metadata.slug.current == $slug][0].markdown.code": BLOG_POST_MD_QUERY_RESULT
 		"*[_type == $type && metadata.slug.current == $slug][0]{\n\t'title': coalesce(metadata.title, title),\n}": OG_QUERY_RESULT
-		"*[_type == 'blog.post' && metadata.slug.current == $slug][0]{\n\t...,\n\tcontent[]{\n\t\t...,\n\t\t_type == 'image' => {\n\t\t\t...,\n\t\t\tasset->\n\t\t},\n\t\t_type == 'ctas' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t},\n\t'contentPlainText': pt::text(content),\n\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\tstyle,\n\t\t'text': pt::text(@)\n\t},\n\t\n\t'readTime': length(string::split(pt::text(content), ' ')) / 200,\n\tcategories[]->{\n\t\ttitle,\n\t\tslug\n\t},\n\tauthor->{\n\t\tname,\n\t\ttitle,\n\t\tenableSchema,\n\t\t'description': pt::text(content),\n\t\timage{\n\t\t\t...,\n\t\t\tasset->\n\t\t}\n\t}\n,\n\t'modules': (\n\t\t// global modules (before)\n\t\t*[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].before[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n }\n\t\t// path modules (before)\n\t\t+ *[_type == 'global-module' && path == $blogDir].before[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n }\n\t\t// path modules (after)\n\t\t+ *[_type == 'global-module' && path == $blogDir].after[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n }\n\t\t// global modules (after)\n\t\t+ *[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].after[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n }\n\t)\n}": BLOG_POST_QUERY_RESULT
+		"*[_type == 'blog.post' && metadata.slug.current == $slug][0]{\n\t...,\n\tcontent[]{\n\t\t...,\n\t\t_type == 'image' => {\n\t\t\t...,\n\t\t\tasset->\n\t\t},\n\t\t_type == 'ctas' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t},\n\t'contentPlainText': pt::text(content),\n\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\tstyle,\n\t\t'text': pt::text(@)\n\t},\n\t\n\t'readTime': length(string::split(pt::text(content), ' ')) / 200,\n\tcategories[]->{\n\t\ttitle,\n\t\tslug\n\t},\n\tauthor->{\n\t\tname,\n\t\ttitle,\n\t\tenableSchema,\n\t\t'description': pt::text(content),\n\t\timage{\n\t\t\t...,\n\t\t\tasset->\n\t\t}\n\t}\n,\n\t'modules': (\n\t\t// global modules (before)\n\t\t*[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].before[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours,\n\tstoreNumber\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.hero' => {\n\t\timage{ ..., asset-> },\n\t\tmobileImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.menu-tabs' => {\n\t\ttabs[]{\n\t\t\t_key,\n\t\t\ttitle,\n\t\t\t'items': items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t},\n\t\t'orderUrl': *[_type == 'site'][0].orderUrl\n\t}\n,\n\t\n\t_type == 'home.feature' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.promo-slider' => {\n\t\tslides[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.builder' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.rewards' => {\n\t\tbigImage{ ..., asset-> },\n\t\tsmallImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.bento' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.centered' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'split-blocks' => {\n\t\tblocks[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'blog-newsroom' => {\n\t\timage{ ..., asset-> }\n\t}\n,\n }\n\t\t// path modules (before)\n\t\t+ *[_type == 'global-module' && path == $blogDir].before[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours,\n\tstoreNumber\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.hero' => {\n\t\timage{ ..., asset-> },\n\t\tmobileImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.menu-tabs' => {\n\t\ttabs[]{\n\t\t\t_key,\n\t\t\ttitle,\n\t\t\t'items': items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t},\n\t\t'orderUrl': *[_type == 'site'][0].orderUrl\n\t}\n,\n\t\n\t_type == 'home.feature' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.promo-slider' => {\n\t\tslides[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.builder' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.rewards' => {\n\t\tbigImage{ ..., asset-> },\n\t\tsmallImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.bento' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.centered' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'split-blocks' => {\n\t\tblocks[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'blog-newsroom' => {\n\t\timage{ ..., asset-> }\n\t}\n,\n }\n\t\t// path modules (after)\n\t\t+ *[_type == 'global-module' && path == $blogDir].after[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours,\n\tstoreNumber\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.hero' => {\n\t\timage{ ..., asset-> },\n\t\tmobileImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.menu-tabs' => {\n\t\ttabs[]{\n\t\t\t_key,\n\t\t\ttitle,\n\t\t\t'items': items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t},\n\t\t'orderUrl': *[_type == 'site'][0].orderUrl\n\t}\n,\n\t\n\t_type == 'home.feature' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.promo-slider' => {\n\t\tslides[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.builder' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.rewards' => {\n\t\tbigImage{ ..., asset-> },\n\t\tsmallImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.bento' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.centered' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'split-blocks' => {\n\t\tblocks[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'blog-newsroom' => {\n\t\timage{ ..., asset-> }\n\t}\n,\n }\n\t\t// global modules (after)\n\t\t+ *[_type == 'global-module' && path == '*' && \n\tselect(\n\t\tdefined(excludePaths) => count(excludePaths[string::startsWith($slug, @)]) == 0,\n\t\ttrue\n\t)\n].after[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours,\n\tstoreNumber\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.hero' => {\n\t\timage{ ..., asset-> },\n\t\tmobileImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.menu-tabs' => {\n\t\ttabs[]{\n\t\t\t_key,\n\t\t\ttitle,\n\t\t\t'items': items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t},\n\t\t'orderUrl': *[_type == 'site'][0].orderUrl\n\t}\n,\n\t\n\t_type == 'home.feature' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.promo-slider' => {\n\t\tslides[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.builder' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.rewards' => {\n\t\tbigImage{ ..., asset-> },\n\t\tsmallImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.bento' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.centered' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'split-blocks' => {\n\t\tblocks[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'blog-newsroom' => {\n\t\timage{ ..., asset-> }\n\t}\n,\n }\n\t)\n}": BLOG_POST_QUERY_RESULT
 		"{\n\t'blog': *[_type == 'page' && metadata.slug.current == $blogDir][0]{\n\t\tmetadata\n\t},\n\t'posts': *[_type == 'blog.post' && metadata.noIndex != true]|order(publishDate desc){\n\t\ttitle,\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\tpublishDate,\n\t\tcategories[]->{ title },\n\t\tauthor->{ name },\n\t\tmetadata\n\t}\n}": BLOG_RSS_QUERY_RESULT
-		"\n\t*[_type == 'page' && metadata.slug.current == '404'][0]{\n\t\t...,\n\t\tmodules[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n }\n\t}\n": NOT_FOUND_QUERY_RESULT
+		"\n\t*[_type == 'page' && metadata.slug.current == '404'][0]{\n\t\t...,\n\t\tmodules[]{ \n\t...,\n\tctas[]{\n\t\t...,\n\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t},\n\tsidebar{ \n\t...,\n\tmodules[]{\n\t\t...,\n\t\t_type == 'callout' => {\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n },\n\t\n\t_type == 'form-module' => {\n\t\tform->\n\t}\n,\n\t\n\t_type == 'breadcrumbs' => {\n\t\tcrumbs[]{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t}\n,\n\t\n\t_type == 'card-list' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'image-gallery' => {\n\t\trows[]{\n\t\t\t...,\n\t\t\timages[]{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'logo-list' => {\n\t\tlogos[]->\n\t}\n,\n\t\n\t_type == 'person-list' => {\n\t\tpeople[]->{\n\t\t\tname,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\tenableSchema,\n\t\t\timage{\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'prose' => {\n\t\tcontent[]{\n\t\t\t...,\n\t\t\t_type == 'image' => {\n\t\t\t\t...,\n\t\t\t\tasset->{\n\t\t\t\t\t...,\n\t\t\t\t\tmetadata\n\t\t\t\t}\n\t\t\t},\n\t\t\t_type == 'ctas' => {\n\t\t\t\tctas[]{\n\t\t\t\t\t...,\n\t\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t'headings': content[style in ['h2', 'h3', 'h4', 'h5', 'h6']]{\n\t\t\tstyle,\n\t\t\t'text': pt::text(@)\n\t\t}\n\t}\n,\n\t\n\t_type == 'quote-list' => {\n\t\tquotes[]->\n\t}\n,\n\t\n\t_type == 'tabbed-content' => {\n\t\ttabs[]{\n\t\t\t...,\n\t\t\tcontent[]{\n\t\t\t\t...,\n\t\t\t\t_type == 'image' => {\n\t\t\t\t\t...,\n\t\t\t\t\tasset->{\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tmetadata\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t}\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.carousel' => {\n\t\t'slides': slides[\n\t\t\t(!defined(startAt) || dateTime(startAt) <= dateTime(now()))\n\t\t\t&& (!defined(endAt) || dateTime(endAt) > dateTime(now()))\n\t\t]{\n\t\t\t...,\n\t\t\tctas[]{\n\t\t\t\t...,\n\t\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t\t},\n\t\t\timage{ ..., asset-> },\n\t\t\tmobileImage{ ..., asset-> },\n\t\t\t'videoUrl': video.asset->url\n\t\t}\n\t}\n,\n\t\n\t_type == 'menu-showcase' => {\n\t\t'items': select(\n\t\t\tcount(items) > 0 => items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n },\n\t\t\t*[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...16]{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t)\n\t}\n,\n\t\n\t_type == 'promo-cards' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tcta{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'store-finder' => {\n\t\t'locations': *[_type == 'location' && defined(slug.current)]|order(city asc, title asc){ \n\t_id,\n\ttitle,\n\t'slug': slug.current,\n\taddress,\n\tcity,\n\tstate,\n\tzip,\n\tphone,\n\tgeo,\n\tformats,\n\tebt,\n\torderUrl,\n\tacceptingOnlineOrders,\n\thours,\n\tstoreNumber\n }\n\t}\n,\n\t\n\t_type == 'ticker' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.hero' => {\n\t\timage{ ..., asset-> },\n\t\tmobileImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.menu-tabs' => {\n\t\ttabs[]{\n\t\t\t_key,\n\t\t\ttitle,\n\t\t\t'items': items[]->{ \n\t_id,\n\ttitle,\n\tdescription,\n\toptions,\n\tbadge,\n\timage{ ..., asset-> },\n\t'category': category->{ title, 'slug': slug.current, menu }\n }\n\t\t},\n\t\t'orderUrl': *[_type == 'site'][0].orderUrl\n\t}\n,\n\t\n\t_type == 'home.feature' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.promo-slider' => {\n\t\tslides[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.builder' => {\n\t\titems[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'home.rewards' => {\n\t\tbigImage{ ..., asset-> },\n\t\tsmallImage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'home.bento' => {\n\t\tcards[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tlink{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n }\n\t\t}\n\t}\n,\n\t\n\t_type == 'hero.centered' => {\n\t\timage{ ..., asset-> },\n\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t}\n,\n\t\n\t_type == 'split-blocks' => {\n\t\tblocks[]{\n\t\t\t...,\n\t\t\timage{ ..., asset-> },\n\t\t\tctas[]{ ..., link{ \n\t...,\n\ttype == 'internal' => {\n\t\tinternal->{\n\t\t\t_type,\n\t\t\ttitle,\n\t\t\t'slug': select(\n\t\t\t\tmetadata.slug.current == 'index' => '/',\n\t\t\t\t'/' + metadata.slug.current\n\t\t\t)\n\t\t}\n\t}\n } }\n\t\t}\n\t}\n,\n\t\n\t_type == 'blog-newsroom' => {\n\t\timage{ ..., asset-> }\n\t}\n,\n }\n\t}\n": NOT_FOUND_QUERY_RESULT
 		"{\n\t'site': *[_type == 'site'][0]{\n\t\ttitle\n\t},\n\t'home': *[_type == 'page' && metadata.slug.current == 'index'][0]{\n\t\t'description': metadata.description\n\t},\n\t'pages': *[_type == 'page'\n\t\t&& defined(metadata.slug.current)\n\t\t&& metadata.noIndex != true\n\t\t&& metadata.slug.current != '404'\n\t] | order(metadata.slug.current != 'index', metadata.slug.current asc) {\n\t\t'title': select(\n\t\t\tmetadata.slug.current == 'index' => coalesce(metadata.title, 'Home'),\n\t\t\tcoalesce(metadata.title, metadata.slug.current)\n\t\t),\n\t\t'slug': metadata.slug.current,\n\t\t'description': metadata.description,\n\t\t'hasMarkdown': length(markdown.code) > 0,\n\t},\n\t'posts': *[_type == 'blog.post'\n\t\t&& defined(metadata.slug.current)\n\t\t&& metadata.noIndex != true\n\t] | order(publishDate desc) {\n\t\t'title': coalesce(title, metadata.title),\n\t\t'slug': $blogDir + '/' + metadata.slug.current,\n\t\t'description': metadata.description,\n\t\t'hasMarkdown': length(markdown.code) > 0,\n\t},\n\t'categories': *[_type == 'menu.category' && defined(slug.current)] | order(menu asc, sortOrder asc) {\n\t\ttitle,\n\t\tmenu,\n\t\tblurb,\n\t\t'slug': slug.current,\n\t},\n\t'locations': *[_type == 'location' && defined(slug.current)] | order(city asc, title asc) {\n\t\ttitle,\n\t\tcity,\n\t\tstate,\n\t\tzip,\n\t\taddress,\n\t\tphone,\n\t\tebt,\n\t\t'slug': slug.current,\n\t\t'fresh': 'fresh-market' in formats,\n\t}\n}": AGENT_DIRECTIONS_QUERY_RESULT
 		"\n\t*[_type == 'blog.post' && !(_id in $featuredIds)]|order(publishDate desc){\n\t\t...,\n\t\t\n\t'readTime': length(string::split(pt::text(content), ' ')) / 200,\n\tcategories[]->{\n\t\ttitle,\n\t\tslug\n\t},\n\tauthor->{\n\t\tname,\n\t\ttitle,\n\t\tenableSchema,\n\t\t'description': pt::text(content),\n\t\timage{\n\t\t\t...,\n\t\t\tasset->\n\t\t}\n\t}\n,\n\t\t'slug': $blogDir + metadata.slug.current,\n\t}\n": BLOG_INDEX_QUERY_RESULT
 		"\n\t*[_type == 'blog.post' && _id in $featuredIds]{\n\t\t...,\n\t\t\n\t'readTime': length(string::split(pt::text(content), ' ')) / 200,\n\tcategories[]->{\n\t\ttitle,\n\t\tslug\n\t},\n\tauthor->{\n\t\tname,\n\t\ttitle,\n\t\tenableSchema,\n\t\t'description': pt::text(content),\n\t\timage{\n\t\t\t...,\n\t\t\tasset->\n\t\t}\n\t}\n,\n\t\t'slug': $blogDir + metadata.slug.current,\n\t}\n": BLOG_FEATURED_QUERY_RESULT

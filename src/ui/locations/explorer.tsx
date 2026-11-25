@@ -1,12 +1,9 @@
 'use client'
 
-import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import {
-	PiArrowRightBold,
 	PiArrowUpRightBold,
-	PiCaretDownBold,
 	PiCrosshairBold,
 	PiMagnifyingGlassBold,
 	PiNavigationArrowBold,
@@ -15,12 +12,8 @@ import {
 } from 'react-icons/pi'
 import {
 	addressLine,
-	DAYS,
-	detroitNow,
 	directionsUrl,
 	distanceMiles,
-	formatTime,
-	hoursFor,
 	isFreshMarket,
 	openStatus,
 	type LocationSummary,
@@ -28,22 +21,15 @@ import {
 import { cn } from '@/lib/utils'
 import css from './explorer.module.css'
 
-const LocationsMap = dynamic(() => import('./map'), {
-	ssr: false,
-	loading: () => <div className="size-full animate-pulse bg-white/5" />,
-})
-
-type Feature = 'open' | 'fresh' | 'ebt'
-type Sort = 'city' | 'number' | 'near'
+type Feature = 'fresh' | 'ebt'
 
 const EXAMPLES = [
 	'Southfield',
-	'#118',
+	'118',
 	'Gratiot',
 	'8 Mile',
 	'Warren',
 	'Grand Rapids',
-	'48221',
 ]
 
 const SYNONYMS: Record<string, string> = {
@@ -56,19 +42,6 @@ const SYNONYMS: Record<string, string> = {
 	mi: 'mile',
 	west: 'w',
 	east: 'e',
-	north: 'n',
-	south: 's',
-}
-
-/** lowercase, strip punctuation and brand words, map common spellings */
-function tokenize(s: string) {
-	return s
-		.toLowerCase()
-		.replace(/captain\s*jay['’]?s?/g, ' ')
-		.replace(/[#.,’'&()/-]/g, ' ')
-		.split(/\s+/)
-		.filter(Boolean)
-		.map((t) => SYNONYMS[t] ?? t)
 }
 
 const STOP = new Set([
@@ -83,25 +56,32 @@ const STOP = new Set([
 	'in',
 ])
 
-function haystack(l: LocationSummary) {
-	return tokenize(
+/** lowercase, strip punctuation and brand words, map common spellings */
+function tokenize(s: string) {
+	return s
+		.toLowerCase()
+		.replace(/captain\s*jay['’]?s?/g, ' ')
+		.replace(/[#.,’'&()/-]/g, ' ')
+		.split(/\s+/)
+		.filter((t) => t && !STOP.has(t))
+		.map((t) => SYNONYMS[t] ?? t)
+}
+
+const haystack = (l: LocationSummary) =>
+	tokenize(
 		[
 			l.title,
 			l.crossStreets,
 			l.address,
 			l.city,
-			l.state,
 			l.zip,
 			l.storeNumber,
 			l.region,
 			l.phone?.replace(/\D/g, ''),
-			isFreshMarket(l) && 'fresh market',
-			l.ebt && 'ebt',
 		]
 			.filter(Boolean)
 			.join(' '),
 	).join(' ')
-}
 
 function Highlight({ text, terms }: { text: string; terms: string[] }) {
 	if (!terms.length) return <>{text}</>
@@ -109,10 +89,9 @@ function Highlight({ text, terms }: { text: string; terms: string[] }) {
 		`(${terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`,
 		'gi',
 	)
-	const parts = text.split(re)
 	return (
 		<>
-			{parts.map((part, i) =>
+			{text.split(re).map((part, i) =>
 				i % 2 ? (
 					<mark key={i} className={css.mark}>
 						{part}
@@ -140,10 +119,9 @@ export default function Explorer({
 	initialFeature?: Feature | null
 }) {
 	const [query, setQuery] = useState('')
-	const deferredQuery = useDeferredValue(query)
+	const q = useDeferredValue(query)
 	const [city, setCity] = useState<string | null>(null)
 	const [feature, setFeature] = useState<Feature | null>(initialFeature ?? null)
-	const [sort, setSort] = useState<Sort>('city')
 	const [origin, setOrigin] = useState<{ lat: number; lng: number } | null>(
 		null,
 	)
@@ -151,30 +129,26 @@ export default function Explorer({
 		'idle',
 	)
 	const [now, setNow] = useState<Date | null>(null)
-	const [active, setActive] = useState<string | null>(null)
 	const [example, setExample] = useState(0)
-	const [focused, setFocused] = useState(false)
 	const input = useRef<HTMLInputElement>(null)
-	const resultsTop = useRef<HTMLDivElement>(null)
-	const hydrated = useRef(false)
+	const listTop = useRef<HTMLDivElement>(null)
+	const ready = useRef(false)
 
 	const hasGeo = locations.some((l) => l.geo?.lat && l.geo?.lng)
-	const hasHours = locations.some((l) => l.hours?.length)
-	const hasFresh = locations.some(isFreshMarket)
-	const hasEbt = locations.some((l) => l.ebt)
 
-	// read ?q= / ?city= once on mount, then keep the URL in sync (shareable searches)
+	// shareable ?q= and ?city=
 	useEffect(() => {
 		const params = new URLSearchParams(window.location.search)
-		const q = params.get('q')
-		const c = params.get('city')
-		if (q) setQuery(q)
-		if (c) setCity(c)
-		hydrated.current = true
+		if (params.get('q')) setQuery(params.get('q')!)
+		if (params.get('city')) setCity(params.get('city'))
+		ready.current = true
+		setNow(new Date())
+		const id = setInterval(() => setNow(new Date()), 60_000)
+		return () => clearInterval(id)
 	}, [])
 
 	useEffect(() => {
-		if (!hydrated.current) return
+		if (!ready.current) return
 		const params = new URLSearchParams(window.location.search)
 		query ? params.set('q', query) : params.delete('q')
 		city ? params.set('city', city) : params.delete('city')
@@ -187,31 +161,26 @@ export default function Explorer({
 	}, [query, city])
 
 	useEffect(() => {
-		setNow(new Date())
-		const id = setInterval(() => setNow(new Date()), 60_000)
-		return () => clearInterval(id)
-	}, [])
-
-	useEffect(() => {
-		if (query || focused) return
+		if (query) return
 		const id = setInterval(
 			() => setExample((i) => (i + 1) % EXAMPLES.length),
-			2400,
+			2200,
 		)
 		return () => clearInterval(id)
-	}, [query, focused])
+	}, [query])
 
-	// "/" focuses search, Esc clears it
+	// "/" jumps to search
 	useEffect(() => {
 		function onKey(e: KeyboardEvent) {
-			const target = e.target as HTMLElement
-			const typing = target.closest(
-				'input, textarea, select, [contenteditable]',
+			if (e.key !== '/') return
+			if (
+				(e.target as HTMLElement).closest(
+					'input, textarea, select, [contenteditable]',
+				)
 			)
-			if (e.key === '/' && !typing) {
-				e.preventDefault()
-				input.current?.focus()
-			}
+				return
+			e.preventDefault()
+			input.current?.focus()
 		}
 		window.addEventListener('keydown', onKey)
 		return () => window.removeEventListener('keydown', onKey)
@@ -229,61 +198,58 @@ export default function Explorer({
 		return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
 	}, [locations])
 
-	const rawTerms = useMemo(
+	const terms = useMemo(() => tokenize(q), [q])
+	const highlightTerms = useMemo(
 		() =>
-			deferredQuery
+			q
 				.replace(/captain\s*jay['’]?s?/gi, ' ')
 				.split(/[\s#,&]+/)
-				.filter((t) => t.length > 0 && !STOP.has(t.toLowerCase())),
-		[deferredQuery],
+				.filter((t) => t && !STOP.has(t.toLowerCase())),
+		[q],
 	)
 
-	const results = useMemo(() => {
-		const terms = tokenize(deferredQuery).filter((t) => !STOP.has(t))
-		return indexed
-			.filter(({ l, hay }) => {
-				if (city && l.city !== city) return false
-				if (feature === 'fresh' && !isFreshMarket(l)) return false
-				if (feature === 'ebt' && !l.ebt) return false
-				if (feature === 'open' && !(now && openStatus(l.hours, now)?.open))
-					return false
-				return terms.every((t) => hay.includes(t))
-			})
-			.map(({ l }) => ({
-				l,
-				status: now ? openStatus(l.hours, now) : null,
-				distance:
-					origin && l.geo?.lat && l.geo?.lng
-						? distanceMiles(origin, { lat: l.geo.lat, lng: l.geo.lng })
-						: null,
-				exact: terms.length > 0 && terms.includes(l.storeNumber ?? '-'),
-			}))
-			.sort((a, b) => {
-				if (a.exact !== b.exact) return a.exact ? -1 : 1
-				if (sort === 'near' && a.distance !== null && b.distance !== null)
-					return a.distance - b.distance
-				if (sort === 'number')
-					return Number(a.l.storeNumber ?? 999) - Number(b.l.storeNumber ?? 999)
-				return (
-					(a.l.city ?? '').localeCompare(b.l.city ?? '') ||
-					Number(a.l.storeNumber ?? 999) - Number(b.l.storeNumber ?? 999) ||
-					a.l.title.localeCompare(b.l.title)
-				)
-			})
-	}, [indexed, deferredQuery, city, feature, sort, origin, now])
+	const results = useMemo(
+		() =>
+			indexed
+				.filter(({ l, hay }) => {
+					if (city && l.city !== city) return false
+					if (feature === 'fresh' && !isFreshMarket(l)) return false
+					if (feature === 'ebt' && !l.ebt) return false
+					return terms.every((t) => hay.includes(t))
+				})
+				.map(({ l }) => ({
+					l,
+					exact: terms.includes(l.storeNumber ?? '-'),
+					distance:
+						origin && l.geo?.lat && l.geo?.lng
+							? distanceMiles(origin, { lat: l.geo.lat, lng: l.geo.lng })
+							: null,
+				}))
+				.sort(
+					(a, b) =>
+						Number(b.exact) - Number(a.exact) ||
+						(a.distance ?? 0) - (b.distance ?? 0) ||
+						Number(a.l.storeNumber ?? 999) - Number(b.l.storeNumber ?? 999),
+				),
+		[indexed, terms, city, feature, origin],
+	)
 
-	const grouped = useMemo(() => {
-		if (sort !== 'city' || results.some((r) => r.exact)) return null
-		const groups = new Map<string, typeof results>()
-		for (const r of results) {
-			const key = r.l.city ?? 'Other'
-			groups.set(key, [...(groups.get(key) ?? []), r])
-		}
-		// biggest cities first (Detroit), then A–Z
-		return [...groups].sort(
+	// group by city (biggest first) unless sorting by distance or showing an exact store #
+	const groups = useMemo(() => {
+		if (origin || results.some((r) => r.exact))
+			return [[null, results] as const]
+		const map = new Map<string, typeof results>()
+		for (const r of results)
+			map.set(r.l.city ?? 'Other', [...(map.get(r.l.city ?? 'Other') ?? []), r])
+		return [...map].sort(
 			(a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]),
 		)
-	}, [results, sort])
+	}, [results, origin])
+
+	function pickCity(c: string | null) {
+		setCity((prev) => (prev === c ? null : c))
+		listTop.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+	}
 
 	function locate() {
 		if (!navigator.geolocation) return setGeoState('denied')
@@ -291,8 +257,8 @@ export default function Explorer({
 		navigator.geolocation.getCurrentPosition(
 			(pos) => {
 				setOrigin({ lat: pos.coords.latitude, lng: pos.coords.longitude })
-				setSort('near')
 				setGeoState('idle')
+				listTop.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 			},
 			() => setGeoState('denied'),
 			{ timeout: 10_000, maximumAge: 300_000 },
@@ -303,157 +269,168 @@ export default function Explorer({
 		setQuery('')
 		setCity(null)
 		setFeature(null)
-		input.current?.focus()
+		setOrigin(null)
 	}
 
-	function pickCity(c: string | null) {
-		setCity((prev) => (prev === c ? null : c))
-		resultsTop.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-	}
-
-	const filtered = !!(query || city || feature)
-	let i = 0
-	const card = (r: (typeof results)[number]) => (
-		<li key={r.l._id} onMouseEnter={() => setActive(r.l._id)}>
-			<StoreCard
-				{...r}
-				index={i++}
-				terms={rawTerms}
-				active={active === r.l._id}
-				today={now ? detroitNow(now).day : null}
-				fallbackOrderUrl={fallbackOrderUrl}
-				fallbackPhone={fallbackPhone}
-			/>
-		</li>
-	)
+	const filtered = !!(query || city || feature || origin)
+	let index = 0
 
 	return (
 		<div className={css.root}>
-			{/* ---------- hero + search ---------- */}
+			{/* ---------- photo hero ---------- */}
 			<header className={css.hero}>
-				<div className="mx-auto w-full max-w-7xl px-4 pt-10 pb-10 md:px-8 md:pt-14 md:pb-12">
-					<p className={css.eyebrow}>
-						<span className={css.pulse} aria-hidden />
-						{locations.length} stores · {cities.length} cities · Since 2003
-					</p>
+				{/* eslint-disable-next-line @next/next/no-img-element */}
+				<img
+					src="/images/locations/interior.webp"
+					alt=""
+					className={css.heroBg}
+					fetchPriority="high"
+				/>
+				<div className="mx-auto grid w-full max-w-7xl gap-10 px-4 pt-12 pb-14 md:px-8 md:pt-16 md:pb-20 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+					<div>
+						<p
+							className={cn(
+								css.rise,
+								'text-xs font-extrabold tracking-[0.2em] text-[#b0b7bc] uppercase',
+							)}
+						>
+							{locations.length} stores · {cities.length} cities
+						</p>
+						<h1
+							className={cn(css.rise, css.title, 'mt-3')}
+							style={{ '--d': '100ms' } as React.CSSProperties}
+						>
+							Find your <em>Captain Jay’s</em>
+						</h1>
 
-					<h1 className={cn(css.title, 'mt-6')}>
-						<span
-							className={css.word}
-							style={{ '--i': 0 } as React.CSSProperties}
+						<form
+							role="search"
+							className={cn(css.rise, 'mt-8 max-w-xl')}
+							style={{ '--d': '250ms' } as React.CSSProperties}
+							onSubmit={(e) => {
+								e.preventDefault()
+								input.current?.blur()
+								listTop.current?.scrollIntoView({
+									behavior: 'smooth',
+									block: 'start',
+								})
+							}}
 						>
-							Find
-						</span>{' '}
-						<span
-							className={cn(css.word, css.outline)}
-							style={{ '--i': 1 } as React.CSSProperties}
-						>
-							your
-						</span>{' '}
-						<br className="sm:hidden" />
-						<span
-							className={cn(css.word, css.blue)}
-							style={{ '--i': 2 } as React.CSSProperties}
-						>
-							Captain
-						</span>{' '}
-						<span
-							className={cn(css.word, css.blue)}
-							style={{ '--i': 3 } as React.CSSProperties}
-						>
-							Jay’s
-						</span>
-					</h1>
-
-					<p
-						className={cn(
-							css.fadeUp,
-							'mt-5 max-w-xl text-lg text-[#b0b7bc] md:text-xl',
-						)}
-						style={{ '--d': '450ms' } as React.CSSProperties}
-					>
-						Fresh fish and chicken across Metro Detroit and Grand Rapids. Search
-						by store name, street, city, ZIP or store number.
-					</p>
-
-					<form
-						role="search"
-						className={cn(css.fadeUp, 'mt-8 max-w-3xl')}
-						style={{ '--d': '600ms' } as React.CSSProperties}
-						onSubmit={(e) => {
-							e.preventDefault()
-							input.current?.blur()
-							resultsTop.current?.scrollIntoView({
-								behavior: 'smooth',
-								block: 'start',
-							})
-						}}
-					>
-						<label className={css.search}>
-							<PiMagnifyingGlassBold
-								className="size-5 shrink-0 text-[#0076b6]"
-								aria-hidden
-							/>
-							<span className="sr-only">
-								Search stores by name, street, city, ZIP or store number
-							</span>
-							<input
-								ref={input}
-								type="search"
-								value={query}
-								onChange={(e) => setQuery(e.target.value)}
-								onFocus={() => setFocused(true)}
-								onBlur={() => setFocused(false)}
-								onKeyDown={(e) => e.key === 'Escape' && setQuery('')}
-								placeholder={`Try “${EXAMPLES[example]}”`}
-								autoComplete="off"
-								enterKeyHint="search"
-							/>
-							{query ? (
-								<button
-									type="button"
-									onClick={() => {
-										setQuery('')
-										input.current?.focus()
-									}}
-									className="grid size-9 shrink-0 place-items-center rounded-full bg-black/5 hover:bg-black/10"
-									aria-label="Clear search"
-								>
-									<PiXBold aria-hidden />
-								</button>
-							) : (
-								<span className={cn(css.kbd, 'max-sm:hidden')} aria-hidden>
-									/
+							<label className={css.search}>
+								<PiMagnifyingGlassBold
+									className="size-5 shrink-0 text-[#0076b6]"
+									aria-hidden
+								/>
+								<span className="sr-only">
+									Search by store name, street, city, ZIP or store number
 								</span>
+								<input
+									ref={input}
+									type="search"
+									value={query}
+									onChange={(e) => setQuery(e.target.value)}
+									onKeyDown={(e) => e.key === 'Escape' && setQuery('')}
+									placeholder={`Search “${EXAMPLES[example]}”`}
+									autoComplete="off"
+									enterKeyHint="search"
+								/>
+								{query && (
+									<button
+										type="button"
+										onClick={() => {
+											setQuery('')
+											input.current?.focus()
+										}}
+										className="grid size-10 shrink-0 place-items-center rounded-full bg-black/5 hover:bg-black/10"
+										aria-label="Clear search"
+									>
+										<PiXBold aria-hidden />
+									</button>
+								)}
+								{hasGeo && (
+									<button
+										type="button"
+										onClick={locate}
+										aria-busy={geoState === 'loading'}
+										className={cn(
+											css.order,
+											'flex-none max-sm:w-11 max-sm:px-0',
+										)}
+									>
+										<PiCrosshairBold aria-hidden />
+										<span className="max-sm:sr-only">
+											{geoState === 'loading' ? 'Finding…' : 'Near me'}
+										</span>
+									</button>
+								)}
+							</label>
+							{geoState === 'denied' && (
+								<p className="mt-3 text-sm text-white/80" role="status">
+									We couldn’t get your location. Type your city or ZIP instead.
+								</p>
 							)}
-							{hasGeo && (
+						</form>
+
+						<div
+							className={cn(css.rise, 'mt-5 flex flex-wrap gap-2')}
+							style={{ '--d': '400ms' } as React.CSSProperties}
+						>
+							{cities.slice(0, 5).map(([c]) => (
 								<button
+									key={c}
 									type="button"
-									onClick={locate}
-									aria-busy={geoState === 'loading'}
-									className={cn(
-										css.btnPrimary,
-										'shrink-0 max-sm:w-11 max-sm:px-0',
-									)}
+									className={css.quick}
+									onClick={() => pickCity(c)}
 								>
-									<PiCrosshairBold className="size-4" aria-hidden />
-									<span className="max-sm:sr-only">
-										{geoState === 'loading' ? 'Locating…' : 'Near me'}
-									</span>
+									{c}
 								</button>
-							)}
-						</label>
-						{geoState === 'denied' && (
-							<p className="mt-3 text-sm text-[#b0b7bc]" role="status">
-								We couldn’t get your location. Type your city or ZIP instead.
-							</p>
-						)}
-					</form>
+							))}
+						</div>
+					</div>
+
+					<div className="relative max-lg:hidden" aria-hidden>
+						<div className={css.photoStack}>
+							<div
+								className={css.photo}
+								style={
+									{
+										'--d': '300ms',
+										top: '0',
+										right: '4%',
+										width: '62%',
+										aspectRatio: '513/366',
+										rotate: '3deg',
+									} as React.CSSProperties
+								}
+							>
+								{/* eslint-disable-next-line @next/next/no-img-element */}
+								<img src="/images/locations/storefront.webp" alt="" />
+								<span className={css.photoTag}>Open late</span>
+							</div>
+							<div
+								className={css.photo}
+								style={
+									{
+										'--d': '500ms',
+										bottom: '0',
+										left: '2%',
+										width: '58%',
+										aspectRatio: '5/4',
+										rotate: '-4deg',
+									} as React.CSSProperties
+								}
+							>
+								{/* eslint-disable-next-line @next/next/no-img-element */}
+								<img src="/images/locations/food-box.webp" alt="" />
+								<span className={css.photoTag}>You buy, we fry</span>
+							</div>
+						</div>
+					</div>
 				</div>
 			</header>
 
-			{/* ---------- sticky filters ---------- */}
-			<div className={css.toolbar}>
+			{/* ---------- sticky city bar ---------- */}
+			<div className={css.bar}>
 				<div className="mx-auto flex w-full max-w-7xl items-center gap-3 px-4 py-3 md:px-8">
 					<div
 						className={cn(css.chips, 'min-w-0 grow')}
@@ -463,38 +440,11 @@ export default function Explorer({
 						<button
 							type="button"
 							className={css.chip}
-							aria-pressed={!city && !feature}
-							onClick={() => {
-								setCity(null)
-								setFeature(null)
-							}}
+							aria-pressed={!city}
+							onClick={() => setCity(null)}
 						>
-							All <span className={css.chipCount}>{locations.length}</span>
+							All <small>{locations.length}</small>
 						</button>
-						{hasHours && (
-							<FeatureChip
-								value="open"
-								label="Open now"
-								feature={feature}
-								setFeature={setFeature}
-							/>
-						)}
-						{hasFresh && (
-							<FeatureChip
-								value="fresh"
-								label="Fresh Market"
-								feature={feature}
-								setFeature={setFeature}
-							/>
-						)}
-						{hasEbt && (
-							<FeatureChip
-								value="ebt"
-								label="EBT"
-								feature={feature}
-								setFeature={setFeature}
-							/>
-						)}
 						{cities.map(([c, n]) => (
 							<button
 								key={c}
@@ -503,152 +453,117 @@ export default function Explorer({
 								aria-pressed={city === c}
 								onClick={() => pickCity(c)}
 							>
-								{c} <span className={css.chipCount}>{n}</span>
+								{c} <small>{n}</small>
 							</button>
 						))}
 					</div>
-					<label className="shrink-0 max-sm:hidden">
-						<span className="sr-only">Sort stores</span>
-						<select
-							className={css.select}
-							value={sort}
-							onChange={(e) => setSort(e.target.value as Sort)}
-						>
-							<option value="city">By city</option>
-							<option value="number">By store #</option>
-							{origin && <option value="near">Nearest</option>}
-						</select>
-					</label>
 				</div>
 			</div>
 
-			{/* ---------- results ---------- */}
+			{/* ---------- store list ---------- */}
 			<div
-				ref={resultsTop}
-				className={cn(
-					'mx-auto w-full max-w-7xl px-4 py-10 md:px-8 md:py-14',
-					hasGeo &&
-						'xl:grid xl:max-w-none xl:grid-cols-[minmax(0,1fr)_38vw] xl:gap-8 xl:py-0 xl:pr-0',
-				)}
-				style={{ scrollMarginTop: 'var(--header-height, 0px)' }}
+				ref={listTop}
+				className="mx-auto w-full max-w-7xl px-4 py-8 md:px-8 md:py-12"
+				style={{ scrollMarginTop: 'calc(var(--header-height, 0px) + 3.5rem)' }}
 			>
-				<div className={cn('space-y-10', hasGeo && 'xl:py-14')}>
-					<div className="flex flex-wrap items-baseline justify-between gap-3">
-						<p className="text-[#b0b7bc]" role="status" aria-live="polite">
-							<strong className={cn(css.count, 'text-2xl text-white')}>
-								<span key={results.length} className={css.countBump}>
-									{results.length}
-								</span>
-							</strong>{' '}
-							{results.length === 1 ? 'store' : 'stores'}
-							{city && <> in {city}</>}
-							{deferredQuery && <> matching “{deferredQuery}”</>}
-						</p>
-						{filtered && (
-							<button
-								type="button"
-								onClick={reset}
-								className="text-sm font-bold text-[#1a9be0] underline-offset-4 hover:underline"
-							>
-								Clear all
-							</button>
-						)}
-					</div>
-
-					{results.length === 0 ? (
-						<div className={cn(css.empty, 'p-8 text-center md:p-12')}>
-							<p className="font-display text-4xl uppercase">
-								No stores match that
-							</p>
-							<p className="mx-auto mt-2 max-w-md text-[#b0b7bc]">
-								Try a nearby city, a cross street like “7 Mile”, or a store
-								number like “118”.
-							</p>
-							<button
-								type="button"
-								onClick={reset}
-								className={cn(css.btnPrimary, 'mt-6')}
-							>
-								Show all {locations.length} stores
-							</button>
-						</div>
-					) : grouped ? (
-						grouped.map(([c, rows]) => (
-							<section
-								key={c}
-								aria-labelledby={`city-${c}`}
-								className="space-y-5"
-							>
-								<div className={css.cityHeading} id={`city-${c}`}>
-									<h2>{c}</h2>
-									<span className="text-sm font-bold text-[#b0b7bc]">
-										{rows.length} {rows.length === 1 ? 'store' : 'stores'}
-									</span>
-								</div>
-								<ul
-									className={cn(
-										'grid gap-4 sm:grid-cols-2',
-										hasGeo ? 'lg:grid-cols-2' : 'lg:grid-cols-3',
-									)}
-								>
-									{rows.map(card)}
-								</ul>
-							</section>
-						))
-					) : (
-						<ul
-							className={cn(
-								'grid gap-4 sm:grid-cols-2',
-								hasGeo ? 'lg:grid-cols-2' : 'lg:grid-cols-3',
-							)}
+				<div className="mb-6 flex items-baseline justify-between gap-3">
+					<p role="status" aria-live="polite" className="text-[#0c1116]/70">
+						<strong className="font-display text-3xl text-[#0c1116]">
+							<span key={results.length} className={css.countBump}>
+								{results.length}
+							</span>
+						</strong>{' '}
+						{results.length === 1 ? 'store' : 'stores'}
+						{city && <> in {city}</>}
+						{q && <> for “{q}”</>}
+					</p>
+					{filtered && (
+						<button
+							type="button"
+							onClick={reset}
+							className="text-sm font-bold text-[#0076b6] hover:underline"
 						>
-							{results.map(card)}
-						</ul>
+							Show all
+						</button>
 					)}
 				</div>
 
-				{hasGeo && (
-					<div className="relative mt-10 h-[60svh] overflow-hidden rounded-3xl xl:sticky xl:top-[calc(var(--header-height,0px)+3.6rem)] xl:mt-0 xl:h-[calc(100svh-var(--header-height,0px)-3.6rem)] xl:rounded-none">
-						<LocationsMap
-							locations={results.map((r) => r.l)}
-							active={active}
-							origin={origin}
-							onSelect={setActive}
-						/>
+				{results.length === 0 ? (
+					<div className="rounded-2xl bg-white p-10 text-center">
+						<p className="font-display text-4xl uppercase">No match</p>
+						<p className="mt-2 text-[#0c1116]/65">
+							Try a city, a street like “7 Mile”, or a store number like “118”.
+						</p>
+						<button
+							type="button"
+							onClick={reset}
+							className={cn(css.order, 'mt-6 inline-flex flex-none')}
+						>
+							Show all {locations.length} stores
+						</button>
+					</div>
+				) : (
+					<div className="space-y-8">
+						{groups.map(([c, rows]) => (
+							<section
+								key={c ?? 'all'}
+								aria-label={c ?? 'Stores'}
+								className="space-y-3"
+							>
+								{c && (
+									<h2 className={css.cityLabel}>
+										{c} · {rows.length}
+									</h2>
+								)}
+								<ul className="grid gap-3 lg:grid-cols-2">
+									{rows.map((r) => (
+										<Row
+											key={r.l._id}
+											{...r}
+											index={index++}
+											terms={highlightTerms}
+											now={now}
+											fallbackOrderUrl={fallbackOrderUrl}
+											fallbackPhone={fallbackPhone}
+										/>
+									))}
+								</ul>
+							</section>
+						))}
 					</div>
 				)}
 			</div>
 
-			{/* ---------- help band ---------- */}
+			{/* ---------- photo band ---------- */}
 			<section className={css.band}>
-				<div className="relative mx-auto flex w-full max-w-7xl flex-col items-start gap-6 px-4 py-14 md:flex-row md:items-center md:justify-between md:px-8 md:py-20">
-					<div>
-						<h2 className="font-display text-5xl leading-none uppercase md:text-6xl">
-							Can’t find your store?
-						</h2>
-						<p className="mt-2 text-lg text-white/85">
-							Call us at{' '}
-							<a
-								href={telHref(fallbackPhone)}
-								className="font-bold underline underline-offset-4"
-							>
-								{fallbackPhone}
-							</a>{' '}
-							and we’ll point you to the closest kitchen.
-						</p>
-					</div>
-					<div className="flex flex-wrap gap-3">
+				{/* eslint-disable-next-line @next/next/no-img-element */}
+				<img src="/images/locations/band.webp" alt="" loading="lazy" />
+				<div className="mx-auto w-full max-w-7xl px-4 py-16 md:px-8 md:py-24">
+					<h2 className="font-display max-w-xl text-5xl leading-[0.9] uppercase md:text-7xl">
+						Hot, fresh &amp; ready when you are
+					</h2>
+					<p className="mt-4 max-w-md text-lg text-white/85">
+						Not sure which store is closest? Call{' '}
+						<a
+							href={telHref(fallbackPhone)}
+							className="font-bold underline underline-offset-4"
+						>
+							{fallbackPhone}
+						</a>
+						.
+					</p>
+					<div className="mt-8 flex flex-wrap gap-3">
 						<a
 							href={fallbackOrderUrl}
-							className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-extrabold tracking-wider text-black uppercase transition-transform hover:-translate-y-0.5"
+							className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-7 text-sm font-extrabold tracking-wider text-[#00507c] uppercase transition-transform hover:-translate-y-0.5"
 						>
 							Order online <PiArrowUpRightBold aria-hidden />
 						</a>
 						<Link
 							href="/menu"
-							className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/60 px-6 text-sm font-extrabold tracking-wider uppercase transition-colors hover:bg-white/10"
+							className="inline-flex min-h-12 items-center rounded-full border border-white/70 px-7 text-sm font-extrabold tracking-wider uppercase transition-colors hover:bg-white/10"
 						>
-							See the menu <PiArrowRightBold aria-hidden />
+							See the menu
 						</Link>
 					</div>
 				</div>
@@ -657,205 +572,109 @@ export default function Explorer({
 	)
 }
 
-function FeatureChip({
-	value,
-	label,
-	feature,
-	setFeature,
-}: {
-	value: Feature
-	label: string
-	feature: Feature | null
-	setFeature: (f: Feature | null) => void
-}) {
-	return (
-		<button
-			type="button"
-			className={css.chip}
-			aria-pressed={feature === value}
-			onClick={() => setFeature(feature === value ? null : value)}
-		>
-			{label}
-		</button>
-	)
-}
-
-function StoreCard({
+function Row({
 	l,
-	status,
-	distance,
 	exact,
+	distance,
 	index,
 	terms,
-	active,
-	today,
+	now,
 	fallbackOrderUrl,
 	fallbackPhone,
 }: {
-	today: string | null
 	l: LocationSummary
-	status: { open: boolean; label: string } | null
-	distance: number | null
 	exact: boolean
+	distance: number | null
 	index: number
 	terms: string[]
-	active: boolean
+	now: Date | null
 	fallbackOrderUrl: string
 	fallbackPhone: string
 }) {
-	const canOrder = l.acceptingOnlineOrders !== false
-	const order = l.orderUrl || fallbackOrderUrl
+	const status = now ? openStatus(l.hours, now) : null
 	const phone = l.phone || fallbackPhone
-	const todays = today ? hoursFor(l.hours, today) : null
+	const canOrder = l.acceptingOnlineOrders !== false
 
 	return (
-		<article
-			className={css.card}
-			data-active={active || exact}
+		<li
+			className={css.row}
+			data-exact={exact}
 			style={{ '--i': index } as React.CSSProperties}
-			onPointerMove={(e) => {
-				const r = e.currentTarget.getBoundingClientRect()
-				e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
-				e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
-			}}
 		>
-			<div className="flex grow flex-col gap-4 p-5 md:p-6">
-				<div className="flex items-start justify-between gap-3">
-					{l.storeNumber ? (
-						<span
-							className={css.storeNo}
-							aria-label={`Store number ${l.storeNumber}`}
-						>
-							#<Highlight text={l.storeNumber} terms={terms} />
-						</span>
-					) : (
-						<span />
-					)}
-					<div className="flex flex-col items-end gap-1.5">
+			<span
+				className={css.num}
+				aria-label={l.storeNumber ? `Store ${l.storeNumber}` : undefined}
+			>
+				<span>
+					<small>NO.</small>
+					<Highlight text={l.storeNumber ?? '—'} terms={terms} />
+				</span>
+			</span>
+
+			<div className="min-w-0">
+				<h3 className="truncate text-lg leading-tight font-extrabold">
+					<Link href={`/locations/${l.slug}`} className="hover:text-[#0076b6]">
+						<Highlight text={l.title} terms={terms} />
+					</Link>
+				</h3>
+				<p className="truncate text-sm text-[#0c1116]/60">
+					<Highlight text={addressLine(l)} terms={terms} />
+				</p>
+				{(status || distance !== null || isFreshMarket(l)) && (
+					<p className="mt-1 flex flex-wrap gap-x-3">
 						{status && (
-							<span className={css.status} data-open={status.open}>
+							<span
+								className={css.open}
+								style={{ color: status.open ? '#15803d' : '#6b7280' }}
+							>
 								<span
-									className={cn(
-										'size-1.5 rounded-full',
-										status.open ? 'bg-[#6ee7a0]' : 'bg-[#b0b7bc]',
-									)}
+									className="size-1.5 rounded-full bg-current"
 									aria-hidden
 								/>
 								{status.label}
 							</span>
 						)}
-						{typeof distance === 'number' && (
-							<span className="text-xs font-bold text-[#b0b7bc]">
-								{distance.toFixed(1)} mi
-							</span>
+						{distance !== null && (
+							<span className={css.open}>{distance.toFixed(1)} mi</span>
 						)}
 						{isFreshMarket(l) && (
-							<span className="text-[0.6875rem] font-extrabold tracking-widest text-[#1a9be0] uppercase">
+							<span className={cn(css.open, 'text-[#0076b6]')}>
 								Fresh Market
 							</span>
 						)}
-					</div>
-				</div>
-
-				<div className="space-y-1">
-					<p className="text-xs font-bold tracking-[0.14em] text-[#b0b7bc] uppercase">
-						<Highlight text={l.city ?? ''} terms={terms} />
-						{l.ebt && ' · EBT'}
 					</p>
-					<h3 className="font-display text-3xl leading-none uppercase">
-						<Link
-							href={`/locations/${l.slug}`}
-							className="hover:text-[#1a9be0]"
-						>
-							<Highlight text={l.title} terms={terms} />
-						</Link>
-					</h3>
-					<address className="text-sm text-white/70 not-italic">
-						<Highlight text={addressLine(l)} terms={terms} />
-					</address>
-				</div>
-
-				<div className="mt-auto space-y-2 text-sm">
-					<a
-						href={telHref(phone)}
-						className="flex items-center gap-2 text-white/85 hover:text-[#1a9be0]"
-					>
-						<PiPhoneBold className="text-[#1a9be0]" aria-hidden />
-						{phone}
-						{!l.phone && (
-							<span className="text-xs text-[#b0b7bc]">(main line)</span>
-						)}
-					</a>
-					{l.hours?.length ? (
-						<details className={css.details}>
-							<summary className="flex items-center gap-2 text-white/85">
-								<span>
-									{todays?.closed || !todays?.opens
-										? 'Closed today'
-										: `Today ${formatTime(todays.opens)} – ${formatTime(todays.closes)}`}
-								</span>
-								<PiCaretDownBold
-									className={cn(css.caret, 'text-[#b0b7bc]')}
-									aria-hidden
-								/>
-								<span className="sr-only">Show weekly hours</span>
-							</summary>
-							<dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs text-white/70">
-								{DAYS.map((d) => {
-									const row = hoursFor(l.hours, d)
-									return (
-										<div
-											key={d}
-											className={cn(
-												'contents',
-												d === today && 'font-bold text-white',
-											)}
-										>
-											<dt>{d}</dt>
-											<dd>
-												{!row || row.closed || !row.opens
-													? 'Closed'
-													: `${formatTime(row.opens)} – ${formatTime(row.closes)}`}
-											</dd>
-										</div>
-									)
-								})}
-							</dl>
-						</details>
-					) : (
-						<p className="text-white/55">Call for today’s hours</p>
-					)}
-				</div>
+				)}
 			</div>
 
-			<div className="flex items-center gap-2 border-t border-white/10 p-4 md:px-6">
+			<div className={css.actions}>
 				{canOrder ? (
-					<a href={order} className={cn(css.btnPrimary, 'grow')}>
-						Order now
+					<a href={l.orderUrl || fallbackOrderUrl} className={css.order}>
+						Order
 					</a>
 				) : (
-					<span className="grow text-xs font-bold text-[#b0b7bc] uppercase">
-						Online ordering paused
+					<span className="grow self-center text-xs font-bold text-[#0c1116]/50 uppercase">
+						Ordering paused
 					</span>
 				)}
 				<a
 					href={directionsUrl(l)}
 					target="_blank"
 					rel="noopener noreferrer"
-					className={css.btnGhost}
-					aria-label={`Directions to Captain Jay’s ${l.title}`}
+					className={css.icon}
+					aria-label={`Directions to ${l.title}`}
+					title="Directions"
 				>
 					<PiNavigationArrowBold aria-hidden />
-					<span className="max-[380px]:sr-only">Directions</span>
 				</a>
-				<Link
-					href={`/locations/${l.slug}`}
-					className={css.btnIcon}
-					aria-label={`Store details for ${l.title}`}
+				<a
+					href={telHref(phone)}
+					className={css.icon}
+					aria-label={`Call ${phone}`}
+					title={`Call ${phone}`}
 				>
-					<PiArrowRightBold aria-hidden />
-				</Link>
+					<PiPhoneBold aria-hidden />
+				</a>
 			</div>
-		</article>
+		</li>
 	)
 }

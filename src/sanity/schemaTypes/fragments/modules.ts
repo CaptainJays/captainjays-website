@@ -30,6 +30,17 @@ export default ({ of = [] }: { of?: Array<{ type: string }> } = {}) =>
 			{ type: 'promo-cards' },
 			{ type: 'store-finder' },
 			{ type: 'ticker' },
+			{ type: 'home.hero' },
+			{ type: 'home.menu-tabs' },
+			{ type: 'home.feature' },
+			{ type: 'home.promo-slider' },
+			{ type: 'home.builder' },
+			{ type: 'home.rewards' },
+			{ type: 'home.bento' },
+			{ type: 'hero.centered' },
+			{ type: 'split-blocks' },
+			{ type: 'cta-band' },
+			{ type: 'blog-newsroom' },
 			...of,
 		],
 		options: {
@@ -44,8 +55,25 @@ export default ({ of = [] }: { of?: Array<{ type: string }> } = {}) =>
 				],
 				groups: [
 					{
+						name: 'homepage',
+						of: [
+							'home.hero',
+							'ticker',
+							'home.menu-tabs',
+							'home.feature',
+							'home.promo-slider',
+							'home.builder',
+							'home.rewards',
+							'home.bento',
+						],
+					},
+					{
 						name: "captain jay's",
 						of: [
+							'hero.centered',
+							'split-blocks',
+							'cta-band',
+							'blog-newsroom',
 							'hero.carousel',
 							'ticker',
 							'menu-showcase',
