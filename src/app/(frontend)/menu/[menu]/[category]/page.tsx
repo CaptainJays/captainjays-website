@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { isMenuKey, MENU_KEYS, MENUS } from '@/content/menu'
-import MenuExplorer from '@/ui/menu/menu-explorer'
+import CategoryView from '@/ui/menu/category-view'
 
 type Props = PageProps<'/menu/[menu]/[category]'>
 
 export default async function Page({ params }: Props) {
 	const { menu, category } = await params
-	if (!isMenuKey(menu) || !MENUS[menu].categories.some((c) => c.id === category)) notFound()
-	return <MenuExplorer initialMenu={menu} initialCategory={category} />
+	const cat = isMenuKey(menu) ? MENUS[menu].categories.find((c) => c.id === category) : undefined
+	if (!isMenuKey(menu) || !cat) notFound()
+	return <CategoryView menuKey={menu} cat={cat} />
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
