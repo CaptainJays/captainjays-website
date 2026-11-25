@@ -7,6 +7,7 @@ import type { HeroBrand } from '@/sanity/types'
 import { Headline } from '@/ui/brand/headline'
 import Photo from '@/ui/brand/photo'
 import CTAList from '@/ui/cta-list'
+import FoodLayers, { type FloatingItem } from '@/ui/motion/food-layers'
 import Parallax from '@/ui/motion/parallax'
 
 export default function ({
@@ -36,13 +37,16 @@ export default function ({
 						image={background?.asset ? background : image}
 						eager
 						sizes="100vw"
-						imgClassName="hero-kenburns object-[60%_85%]"
+						imgClassName="hero-kenburns object-[72%_60%]"
 					/>
 				</Parallax>
-				<div className="absolute inset-0 bg-linear-to-r from-navy via-navy/75 to-navy/10 max-md:bg-navy/70" />
+				<div className="absolute inset-0 bg-linear-to-r from-navy from-10% via-navy/70 via-45% to-transparent max-md:bg-navy/55" />
 				<div className="absolute inset-0 bg-linear-to-t from-navy via-transparent to-navy/40" />
 				<div className="texture-dots absolute inset-0" />
 			</div>
+
+			{/* real cut-out food floating in depth over the spread */}
+			{!image?.asset && !background?.asset && <FoodLayers items={FLOATING} className="-z-[5]" />}
 
 			<div className="section w-full pt-28 pb-14 md:pt-40 md:pb-20">
 				<div className="max-w-3xl space-y-7">
@@ -109,3 +113,12 @@ export default function ({
 		</Module>
 	)
 }
+
+/** Positions are tuned to the built-in hero photo (food on the right). */
+const FLOATING: FloatingItem[] = [
+	{ name: 'drumstick', className: 'top-[13%] right-[6%] w-[clamp(7rem,17vw,17rem)] max-md:top-[9%] max-md:right-[-4%]', depth: 1.3, rotate: -24 },
+	{ name: 'shrimp', className: 'top-[44%] left-[50%] w-[clamp(5rem,10vw,10rem)] max-md:hidden', depth: 0.8, rotate: 18 },
+	{ name: 'wedge', className: 'top-[18%] left-[52%] w-[clamp(3rem,5vw,5.5rem)] max-md:hidden', depth: 0.45, rotate: 28, blur: true },
+	{ name: 'wing', className: 'top-[30%] right-[30%] w-[clamp(5rem,9vw,9rem)] max-lg:hidden', depth: 0.6, rotate: 12 },
+	{ name: 'lemon', className: 'right-[-3%] bottom-[-5%] w-[clamp(8rem,16vw,16rem)] max-md:hidden', depth: 1.7, rotate: -10, blur: true },
+]

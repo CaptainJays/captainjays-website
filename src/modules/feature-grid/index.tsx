@@ -80,5 +80,5 @@ export default function ({
 const PHOTO_FOR: Record<string, string> = {
 	fish: 'fresh-market',
 	chicken: 'fryer',
-	combo: 'wings',
+	combo: 'spread',
 }
