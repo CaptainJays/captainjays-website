@@ -99,9 +99,8 @@ export default function ({
 				<div className="space-y-8 lg:sticky-below-header lg:[--offset:2rem]">
 					<header className="space-y-4">
 						{eyebrow && (
-							<p data-reveal className="technical inline-flex items-center gap-2 text-sm text-(--accent)">
-								<Spark className="size-4" />
-								{stegaClean(eyebrow)}
+							<p data-reveal className="eyebrow text-(--accent)">
+					{stegaClean(eyebrow)}
 							</p>
 						)}
 						<Headline as={props.isFirst ? 'h1' : 'h2'} text={title} data-reveal className="h1" style={{ '--i': 1 }} />

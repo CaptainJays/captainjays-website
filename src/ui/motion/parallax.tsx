@@ -9,11 +9,14 @@ import { useEffect, useRef } from 'react'
  */
 export default function Parallax({
 	speed = 0.12,
+	max = 80,
 	className,
 	children,
 	style,
 }: {
 	speed?: number
+	/** clamp in px so the layer never slides out of its frame */
+	max?: number
 	className?: string
 	children: React.ReactNode
 	style?: React.CSSProperties
@@ -30,7 +33,8 @@ export default function Parallax({
 			frame = 0
 			const r = el.getBoundingClientRect()
 			const center = r.top + r.height / 2 - window.innerHeight / 2
-			el.style.translate = `0 ${(-center * speed).toFixed(1)}px`
+			const y = Math.max(-max, Math.min(max, -center * speed))
+			el.style.translate = `0 ${y.toFixed(1)}px`
 		}
 		const onScroll = () => {
 			if (!frame) frame = requestAnimationFrame(update)
@@ -44,7 +48,7 @@ export default function Parallax({
 			window.removeEventListener('scroll', onScroll)
 			window.removeEventListener('resize', onScroll)
 		}
-	}, [speed])
+	}, [speed, max])
 
 	return (
 		<div ref={ref} className={className} style={style}>

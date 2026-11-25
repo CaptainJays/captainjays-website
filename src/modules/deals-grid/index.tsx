@@ -4,11 +4,10 @@ import { PiArrowRightBold, PiCrownSimpleFill } from 'react-icons/pi'
 import { cn } from '@/lib/utils'
 import { themeClass } from '@/lib/theme'
 import { Module } from '@/modules'
-import FoodArt from '@/ui/brand/food-art'
+import Photo from '@/ui/brand/photo'
 import { SectionHeader } from '@/ui/brand/headline'
 import CTAList from '@/ui/cta-list'
 import { CopyCode, Countdown, DealWindow } from '@/ui/deals/countdown'
-import Img from '@/ui/img'
 import SanityLink, { type SanityLinkType } from '@/ui/sanity-link'
 import Tilt from '@/ui/motion/tilt'
 
@@ -95,24 +94,14 @@ export default function ({
 export function DealCard({ deal }: { deal: DealCardData }) {
 	const tone = CARD_TONE[stegaClean(deal.theme) ?? 'blue'] ?? CARD_TONE.blue
 	return (
-		<Tilt max={7} as="article" className={cn(tone, 'group relative flex h-full flex-col overflow-hidden rounded-(--radius-card) shadow-pop')}>
+		<Tilt max={7} as="article" className={cn(tone, 'group photo-hover relative flex h-full flex-col overflow-hidden rounded-(--radius-card) shadow-pop')}>
 			<div className="relative grid aspect-[16/11] place-items-center overflow-hidden">
-				<div aria-hidden className="texture-dots absolute inset-0 opacity-25" />
-				{deal.image?.asset ? (
-					<Img
-						image={deal.image}
-						width={640}
-						alt={stegaClean(deal.image.alt) || stegaClean(deal.title) || ''}
-						className="tilt-pop size-full object-cover transition-transform duration-700 group-hover:scale-105"
-					/>
-				) : (
-					<FoodArt kind="combo" className="tilt-pop w-1/2" />
-				)}
+				<Photo name="deals" image={deal.image} alt={stegaClean(deal.title)} sizes="(min-width: 1024px) 33vw, 100vw" />
 				{deal.badge && (
 					<p className="technical absolute top-4 left-4 rounded-full bg-white px-3 py-1.5 text-xs text-navy shadow">{stegaClean(deal.badge)}</p>
 				)}
 				{deal.price && (
-					<p className="tilt-pop absolute -right-1 -bottom-1 grid size-28 rotate-[-10deg] place-items-center rounded-full bg-flame text-center font-display text-3xl leading-none text-white shadow-xl ring-4 ring-white transition-transform duration-500 ease-(--ease-spring) group-hover:rotate-0">
+					<p className="tilt-pop absolute right-4 bottom-4 grid size-24 place-items-center rounded-full bg-gold text-center font-display text-3xl leading-none text-navy shadow-xl">
 						<span className="px-2">{stegaClean(deal.price)}</span>
 					</p>
 				)}
@@ -143,27 +132,32 @@ export function DealCard({ deal }: { deal: DealCardData }) {
 /** Shown when there are no deals in Sanity yet. */
 function RewardsCard() {
 	return (
-		<div data-reveal="zoom" className="relative mx-auto grid max-w-4xl items-center gap-8 overflow-hidden rounded-(--radius-card) bg-gold p-8 text-navy shadow-pop md:grid-cols-[1fr_auto] md:p-12">
-			<div aria-hidden className="texture-dots absolute inset-0 opacity-30" />
-			<div className="relative space-y-4">
-				<p className="technical inline-flex items-center gap-2 text-sm">
-					<PiCrownSimpleFill /> Captain Jay&apos;s Rewards
+		<div className="relative isolate mx-auto grid max-w-6xl overflow-hidden rounded-(--radius-card) bg-navy-800 text-white ring-1 ring-white/10 md:grid-cols-2">
+			<div data-reveal="mask" className="relative aspect-square">
+				<Photo name="deals" alt="Our best seller: 8 pcs leg and thighs, only $8.99" sizes="(min-width: 768px) 50vw, 100vw" />
+			</div>
+			<div className="relative space-y-5 p-8 md:p-12 md:self-center">
+				<p data-reveal className="eyebrow text-gold">
+					<PiCrownSimpleFill className="-ml-1" /> Our best seller
 				</p>
-				<h3 className="h2">Exclusive deals live in the app</h3>
-				<p className="max-w-lg text-lg">
-					Earn points on every order and unlock members-only offers. Order online from your store to get started.
+				<h3 data-reveal style={{ '--i': 1 }} className="h1">
+					8 pc leg &amp; thigh
+					<span className="mt-2 block text-gold">only $8.99</span>
+				</h3>
+				<p data-reveal style={{ '--i': 2 }} className="max-w-lg text-lg text-white/75">
+					Golden, crispy and fried fresh to order. Join Captain Jay&apos;s Rewards in the app to earn points on every order and unlock members-only offers.
 				</p>
-				<div className="flex flex-wrap gap-3">
-					<Link href="/order" className="action">
+				<p data-reveal style={{ '--i': 2 }} className="text-xs text-white/50">
+					Price and availability may vary by store.
+				</p>
+				<div data-reveal style={{ '--i': 3 }} className="flex flex-wrap gap-3">
+					<Link href="/order" className="action-gold">
 						Order &amp; earn <PiArrowRightBold />
 					</Link>
 					<Link href="/deals" className="action-outline">
 						All deals
 					</Link>
 				</div>
-			</div>
-			<div className="relative mx-auto w-40 md:w-52">
-				<FoodArt kind="wings" className="w-full animate-float" />
 			</div>
 		</div>
 	)

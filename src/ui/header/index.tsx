@@ -30,7 +30,7 @@ async function CachedHeader({ perspective, stega }: DynamicFetchOptions) {
 	const blurb = site?.header?.blurb
 
 	return (
-		<Wrapper className="layout-header bg-background/85 max-md:header-open:bg-background max-md:header-open:shadow-xl md:has-[nav>details:open]:bg-background sticky top-0 z-30 border-b border-stroke backdrop-blur-md transition-colors">
+		<Wrapper className="layout-header bg-white/90 max-md:header-open:bg-background max-md:header-open:shadow-xl md:has-[nav>details:open]:bg-background sticky top-0 z-30 border-b border-stroke backdrop-blur-md transition-colors">
 			<div
 				className={cn(
 					css.root,
@@ -39,7 +39,7 @@ async function CachedHeader({ perspective, stega }: DynamicFetchOptions) {
 			>
 				<div className="max-md:header-open:bg-background sticky top-0 z-1 flex items-center justify-between gap-4 py-3 [grid-area:top]">
 					<Logo
-						className="max-w-max grow text-[0.95rem] has-[img]:-my-2 has-[img]:h-[2.6lh]"
+						className="max-w-max grow text-[0.95rem] has-[img]:-my-1 has-[img]:h-[3.4lh]"
 						perspective={perspective}
 						stega={stega}
 					/>

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import type { DynamicFetchOptions } from '@/sanity/lib/live'
 import { getSite } from '@/sanity/lib/queries'
-import Wordmark from './brand/wordmark'
+import NextImage from 'next/image'
 import Img from './img'
 
 export default async function ({
@@ -31,7 +31,15 @@ export default async function ({
 					alt={site?.title ?? ''}
 				/>
 			) : (
-				<Wordmark tone={style === 'light' ? 'light' : 'dark'} />
+				<NextImage
+					src="/brand/logo.png"
+					alt="Captain Jay's Fish & Chicken"
+					width={600}
+					height={419}
+					sizes="160px"
+					loading="eager"
+					className="inline-block h-full w-auto object-contain"
+				/>
 			)}
 		</Link>
 	)

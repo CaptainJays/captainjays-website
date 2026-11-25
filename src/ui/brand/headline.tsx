@@ -72,8 +72,7 @@ export function SectionHeader({
 			)}
 		>
 			{eyebrow && (
-				<p data-reveal className="technical inline-flex items-center gap-2 text-sm text-(--accent)">
-					<Spark className="size-4" />
+				<p data-reveal className="eyebrow text-(--accent)">
 					{stegaClean(eyebrow)}
 				</p>
 			)}

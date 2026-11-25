@@ -5,16 +5,16 @@
 	 * Swap brand colors here and everything (buttons, sections, badges,
 	 * cards, focus rings, Studio-picked section themes) follows.
 	 */
-	--color-brand: #1e22aa; /* Captain Jay's royal blue (verified theme color) */
-	--color-brand-400: #4a4fe0;
-	--color-brand-600: #181b8c;
-	--color-brand-700: #11136a;
-	--color-navy: #0a0c3f; /* deep night-sea navy */
-	--color-navy-800: #12155a;
-	--color-gold: #ffc72c; /* lemon pepper gold */
-	--color-gold-600: #f2b200;
-	--color-flame: #e4252b; /* hot sauce red, used sparingly */
-	--color-cream: #fff8ec; /* warm paper */
+	--color-brand: #2a1499; /* logo ship-wheel purple-blue */
+	--color-brand-400: #4c3ad0;
+	--color-brand-600: #210f80;
+	--color-brand-700: #180a63;
+	--color-navy: #0e0a36; /* deep night-sea navy */
+	--color-navy-800: #17114f;
+	--color-gold: #f7c31b; /* logo wheel gold */
+	--color-gold-600: #e2ac00;
+	--color-flame: #c4122f; /* logo red, used sparingly */
+	--color-cream: #f8f4ec; /* warm paper */
 	--color-ink: #12131f;
 
 	--font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
@@ -27,7 +27,7 @@
 
 	--color-primary: var(--color-brand);
 
-	--radius-card: 1.75rem;
+	--radius-card: 1.25rem;
 	--shadow-pop: 0 1px 0 0 rgb(0 0 0 / 0.04), 0 18px 40px -18px rgb(11 29 58 / 0.35);
 	--shadow-glow: 0 10px 40px -10px color-mix(in oklab, var(--color-brand) 60%, transparent);
 
@@ -193,7 +193,7 @@
 }
 
 @utility h0 {
-	@apply h-base text-[clamp(3rem,9vw,7.5rem)] leading-[0.88];
+	@apply h-base text-[clamp(3rem,8vw,6.75rem)] leading-[0.9];
 }
 
 @utility h1 {
@@ -243,30 +243,32 @@
 	gap: 0.5em;
 	padding: 0.85em 1.6em;
 	border-radius: 999px;
-	font-weight: 800;
-	letter-spacing: 0.02em;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	font-size: 0.875rem;
 	line-height: 1.1;
 	white-space: nowrap;
 	text-decoration: none;
 	transition:
-		translate 0.35s var(--ease-spring),
+		translate 0.45s var(--ease-out-expo),
 		box-shadow 0.35s var(--ease-out-expo),
 		background-color 0.2s,
 		color 0.2s,
 		border-color 0.2s;
-	@apply active:scale-97 hover:-translate-y-0.5;
+	@apply active:scale-98 hover:-translate-y-px;
 }
 
 @utility action {
-	@apply action-base bg-brand text-white shadow-glow hover:bg-brand-600;
+	@apply action-base bg-brand text-white hover:bg-brand-600;
 }
 
 @utility action-red {
-	@apply action-base bg-flame text-white hover:brightness-110 shadow-[0_10px_30px_-10px_rgb(228_37_43/0.7)];
+	@apply action-base bg-flame text-white hover:brightness-110;
 }
 
 @utility action-gold {
-	@apply action-base bg-gold text-navy hover:bg-gold-600 shadow-[0_10px_30px_-10px_rgb(255_199_44/0.7)];
+	@apply action-base bg-gold text-navy hover:bg-gold-600;
 }
 
 @utility action-navy {
@@ -347,8 +349,36 @@
 
 /* subtle paper grain + wave pattern used on brand sections */
 @utility texture-dots {
-	background-image: radial-gradient(color-mix(in oklab, currentColor 14%, transparent) 1px, transparent 1px);
-	background-size: 18px 18px;
+	/* fine film grain (was a dot pattern) */
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	mix-blend-mode: overlay;
+	opacity: 0.12 !important;
+}
+
+/* photography */
+@utility photo-fallback {
+	/* warm studio backdrop shown until a real photo is in place */
+	background:
+		radial-gradient(60% 55% at 62% 58%, rgb(255 190 92 / 0.55), transparent 70%),
+		radial-gradient(40% 35% at 30% 30%, rgb(255 199 44 / 0.18), transparent 70%),
+		linear-gradient(160deg, #1b1a2e 0%, #0b0c1d 100%);
+}
+
+@utility photo-shade {
+	/* legible text over photos */
+	background: linear-gradient(to top, rgb(6 7 30 / 0.92) 0%, rgb(6 7 30 / 0.55) 40%, rgb(6 7 30 / 0.05) 75%);
+}
+
+@utility eyebrow {
+	@apply inline-flex items-center gap-3 font-sans text-xs font-bold tracking-[0.28em] uppercase;
+
+	&::before {
+		content: '';
+		width: 2rem;
+		height: 2px;
+		background: currentColor;
+		opacity: 0.6;
+	}
 }
 
 @utility prose {
@@ -639,6 +669,32 @@
 			filter: blur(12px);
 		}
 
+		html.js [data-reveal='mask'] {
+			opacity: 1;
+			translate: 0;
+			clip-path: inset(12% 12% 12% 12% round var(--radius-card));
+			transition: clip-path 1.4s var(--ease-out-expo);
+			transition-delay: calc(var(--i, 0) * 90ms);
+
+			& .photo > * {
+				scale: 1.25;
+				transition: scale 2.2s var(--ease-out-expo);
+			}
+		}
+
+		html.js [data-reveal='mask'].is-inview {
+			clip-path: inset(0 0 0 0 round var(--radius-card));
+
+			& .photo > * {
+				scale: 1;
+			}
+		}
+
+		html.js [data-reveal='lines'] {
+			translate: 0 0.6em;
+			filter: blur(6px);
+		}
+
 		/* failsafe: never leave content hidden if the observer didn't run */
 		html.js [data-reveal]:not(.is-inview) {
 			animation: reveal-failsafe 0.8s 3.5s forwards;
@@ -650,6 +706,7 @@
 				translate: 0 0;
 				scale: 1;
 				filter: none;
+				clip-path: none;
 			}
 		}
 
@@ -696,11 +753,40 @@
 
 /* wavy bottom edge for brand sections */
 @utility wave-bottom {
-	--wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1200v20c-100 0-100 20-200 20S900 20 800 20 700 40 600 40 500 20 400 20 300 40 200 40 100 20 0 20z'/%3E%3C/svg%3E");
-	mask: linear-gradient(#000 0 0) top / 100% calc(100% - 39px) no-repeat, var(--wave) bottom / 100% 40px no-repeat;
+	--edge: flat; /* kept for compatibility: clean straight edge */
 }
 
 @utility wave-top {
-	--wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40h1200V20c-100 0-100-20-200-20S900 20 800 20 700 0 600 0 500 20 400 20 300 0 200 0 100 20 0 20z'/%3E%3C/svg%3E");
-	mask: var(--wave) top / 100% 40px no-repeat, linear-gradient(#000 0 0) bottom / 100% calc(100% - 39px) no-repeat;
+	--edge: flat; /* kept for compatibility: clean straight edge */
+}
+
+/* slow cinematic push-in on hero photography */
+@utility hero-kenburns {
+	@media (prefers-reduced-motion: no-preference) {
+		animation: kenburns 18s var(--ease-out-expo) both;
+	}
+}
+
+@keyframes kenburns {
+	from {
+		scale: 1.14;
+		filter: brightness(0.7) saturate(0.9);
+	}
+
+	to {
+		scale: 1;
+		filter: none;
+	}
+}
+
+/* image zoom on card hover */
+@utility photo-hover {
+	& .photo > * {
+		transition: scale 1.2s var(--ease-out-expo), filter 0.6s;
+	}
+
+	&:hover .photo > *,
+	&:focus-visible .photo > * {
+		scale: 1.06;
+	}
 }

@@ -1,4 +1,4 @@
-import type { FoodKind } from '@/ui/brand/food-art'
+type FoodKind = string
 
 /**
  * Placeholder menu categories (from the public captainjays.net menus).
