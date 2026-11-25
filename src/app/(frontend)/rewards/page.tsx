@@ -225,7 +225,7 @@ export default function RewardsPage() {
 								<svg viewBox="-210 -210 420 420">
 									
 									<g className={css.spin}>
-										<HelmGroup fill="#0076b6" outline={null} hub="#fff" />
+										<HelmGroup fill="#fcc917" outline="#2a211c" hub="#faac30" />
 									</g>
 								</svg>
 							</span>
