@@ -1,12 +1,12 @@
 import { groq } from 'next-sanity'
 import type { HoursRow, LocationSummary } from '@/lib/locations'
-import { sanityFetch, type DynamicFetchOptions } from '@/sanity/lib/live'
 import { MENU_ITEM_FRAGMENT } from '@/sanity/lib/fragments'
+import type { DynamicFetchOptions } from '@/sanity/lib/live'
 import { LOCATION_SUMMARY_FRAGMENT } from '@/sanity/lib/location-queries'
 import type { MenuItemCard } from '@/ui/menu-card'
+import { FALLBACK_LOCATIONS } from './stores'
 
 export type LocationDetail = LocationSummary & {
-	storeNumber?: string | null
 	services?: string[] | null
 	hours?: HoursRow[] | null
 	hoursNote?: string | null
@@ -35,18 +35,50 @@ const LOCATION_QUERY = groq`{
 	'favorites': *[_type == 'menu.item' && featured == true]|order(sortOrder asc)[0...4]{ ${MENU_ITEM_FRAGMENT} }
 }`
 
+/** Sanity locations, or the built-in store list when Sanity is unreachable or empty. */
 export async function getLocations(options: DynamicFetchOptions) {
 	'use cache'
-	const { data } = await sanityFetch({ query: LOCATIONS_QUERY, ...options })
-	return (data ?? []) as LocationSummary[]
+	try {
+		const { sanityFetch } = await import('@/sanity/lib/live')
+		const { data } = await sanityFetch({ query: LOCATIONS_QUERY, ...options })
+		if (Array.isArray(data) && data.length) return data as LocationSummary[]
+	} catch (error) {
+		console.warn(
+			'[locations] Sanity fetch failed, using built-in stores',
+			error,
+		)
+	}
+	return FALLBACK_LOCATIONS
 }
 
-export async function getLocation({ slug, ...options }: { slug: string } & DynamicFetchOptions) {
+export async function getLocation({
+	slug,
+	...options
+}: { slug: string } & DynamicFetchOptions) {
 	'use cache'
-	const { data } = await sanityFetch({ query: LOCATION_QUERY, params: { slug }, ...options })
-	return data as {
+	type Result = {
 		location: LocationDetail | null
 		all: LocationSummary[]
 		favorites: MenuItemCard[]
 	}
+	let data: Result | null = null
+	try {
+		const { sanityFetch } = await import('@/sanity/lib/live')
+		data = (
+			await sanityFetch({ query: LOCATION_QUERY, params: { slug }, ...options })
+		).data as Result
+	} catch (error) {
+		console.warn(
+			'[locations] Sanity fetch failed, using built-in stores',
+			error,
+		)
+	}
+	if (data?.location) return data
+	return {
+		location:
+			(FALLBACK_LOCATIONS.find((l) => l.slug === slug) as
+				LocationDetail | undefined) ?? null,
+		all: data?.all?.length ? data.all : FALLBACK_LOCATIONS,
+		favorites: data?.favorites ?? [],
+	} satisfies Result
 }
