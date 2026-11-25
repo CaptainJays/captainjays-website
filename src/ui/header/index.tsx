@@ -1,6 +1,5 @@
 import { stegaClean } from 'next-sanity'
 import Link from 'next/link'
-import { orderUrl } from '@/lib/brand'
 import {
 	getDynamicFetchOptions,
 	type DynamicFetchOptions,
@@ -32,10 +31,11 @@ async function CachedHeader({ perspective, stega }: DynamicFetchOptions) {
 	const site = await getSite({ perspective, stega })
 	const items = (site?.header?.items ?? []) as NavItem[]
 	const ctas = (site?.ctas ?? []) as (Cta & { _key: string })[]
+	// "Order" falls back to our own store picker; each store there links to its ordering page
 	const primary = (ctas[0]?.link ?? {
 		label: 'Order',
 		type: 'external',
-		external: orderUrl(site),
+		external: '/locations',
 	}) as SanityLinkType
 
 	// Rewards is a built-in page, so it stays in the nav even before Sanity lists it
