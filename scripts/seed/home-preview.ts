@@ -130,17 +130,6 @@ async function run() {
 					ctas: cta(ext('Shop seasonings', site?.shopUrl || 'https://captainjays.net')),
 					tone: 'sky',
 				},
-				{
-					_key: key(),
-					_type: 'promoSlide',
-					image: await img('special-50-wings', '50 wings with family fries and a 2-liter'),
-					studio: true,
-					eyebrow: 'Game day',
-					heading: '20 or 50 wings',
-					text: 'With family fries and a 2-liter. Game day, handled.',
-					ctas: cta(ext('Order now', ORDER)),
-					tone: 'red',
-				},
 			],
 		},
 		{

@@ -25,6 +25,7 @@ import HomeBento from '@/modules/home.bento'
 import HeroCentered from '@/modules/hero.centered'
 import SplitBlocks from '@/modules/split-blocks'
 import CtaBand from '@/modules/cta-band'
+import BlogNewsroom from '@/modules/blog-newsroom'
 import HeroCover from '@/modules/hero.cover'
 import HeroSplit from '@/modules/hero.split'
 import ImageGallery from '@/modules/image-gallery'
@@ -80,6 +81,7 @@ const MODULES_MAP = {
 	'hero.centered': HeroCentered,
 	'split-blocks': SplitBlocks,
 	'cta-band': CtaBand,
+	'blog-newsroom': BlogNewsroom,
 } as const
 
 export default function ({
@@ -100,6 +102,7 @@ export default function ({
 			case 'breadcrumbs':
 				return { currentPage: page || post }
 			case 'blog-index':
+			case 'blog-newsroom':
 			case 'blog-post-list':
 				return { perspective, stega }
 			default:

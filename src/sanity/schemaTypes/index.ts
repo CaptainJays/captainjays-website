@@ -36,6 +36,7 @@ import homeBento from '@/modules/home.bento/schema'
 import heroCentered from '@/modules/hero.centered/schema'
 import splitBlocks from '@/modules/split-blocks/schema'
 import ctaBand from '@/modules/cta-band/schema'
+import blogNewsroom from '@/modules/blog-newsroom/schema'
 // documents
 import announcement from './documents/announcement'
 import blogCategory from './documents/blog.category'
@@ -131,6 +132,7 @@ export const schema: SchemaPluginOptions = {
 		heroCentered,
 		splitBlocks,
 		ctaBand,
+		blogNewsroom,
 	],
 
 	templates: (templates) =>

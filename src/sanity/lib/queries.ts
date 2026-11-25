@@ -15,6 +15,7 @@ import { HOME_REWARDS_QUERY } from '@/modules/home.rewards/query'
 import { HOME_BENTO_QUERY } from '@/modules/home.bento/query'
 import { HERO_CENTERED_QUERY } from '@/modules/hero.centered/query'
 import { SPLIT_BLOCKS_QUERY } from '@/modules/split-blocks/query'
+import { BLOG_NEWSROOM_QUERY } from '@/modules/blog-newsroom/query'
 import { FORM_MODULE_QUERY } from '@/modules/form-module/query'
 import { IMAGE_GALLERY_QUERY } from '@/modules/image-gallery/query'
 import { LOGO_LIST_QUERY } from '@/modules/logo-list/query'
@@ -156,6 +157,7 @@ export const MODULES_QUERY = groq`
 	${HOME_BENTO_QUERY},
 	${HERO_CENTERED_QUERY},
 	${SPLIT_BLOCKS_QUERY},
+	${BLOG_NEWSROOM_QUERY},
 `
 
 /* queries */

@@ -1,4 +1,6 @@
 import { PortableText } from 'next-sanity'
+import Link from 'next/link'
+import { ROUTES } from '@/lib/env'
 import { cn } from '@/lib/utils'
 import { Module } from '@/modules'
 import AccordionList from '@/modules/accordion-list'
@@ -32,43 +34,44 @@ export default function ({
 
 	return (
 		<>
-			<Module as="article" {...props}>
-				<header className="section relative text-center">
+			<Module as="article" className="hp-post" {...props}>
+				{/* cava.com-style: inset photo, bold headline, then a calm reading column */}
+				<div className="hp-post__hero">
 					<Img
 						image={post.metadata?.image}
-						imageOptions={{ blur: 30 }}
-						width={1000}
-						className="absolute inset-0 size-full object-cover opacity-10 delay-1000 duration-2000 starting:opacity-0"
-						alt={post.metadata?.title ?? ''}
-						draggable={false}
+						width={2400}
+						sizes="100vw"
+						alt=""
 						loading="eager"
 					/>
+				</div>
 
-					<div className="relative mx-auto max-w-5xl space-y-4">
-						<h1 className="h1 text-balance">
-							{post.title || post.metadata?.title}
-						</h1>
-
-						<div className="gap-x-lh gap-y-ch flex flex-wrap items-center justify-center">
-							<Byline author={post.author as unknown as Person} />
-							<Categories
-								categories={post.categories as BlogCategory[]}
-								linked
-							/>
-							<Date date={post.publishDate} />
-							<span>{Math.ceil(post.readTime)} min read</span>
-						</div>
+				<header className="hp-post__head">
+					<p className="hp-post__meta">
+						<Link href={`/${ROUTES.blog}`} className="hp-post__back">
+							News &amp; Stories
+						</Link>
+						<span aria-hidden="true">·</span>
+						<Date date={post.publishDate} />
+						<span aria-hidden="true">·</span>
+						<span>{Math.max(1, Math.ceil(post.readTime))} min read</span>
+					</p>
+					<h1 className="hp-post__title">{post.title || post.metadata?.title}</h1>
+					{post.metadata?.description && <p className="hp-post__lede">{post.metadata.description}</p>}
+					<div className="hp-post__byline">
+						<Byline author={post.author as unknown as Person} />
+						<Categories categories={post.categories as BlogCategory[]} linked />
 					</div>
 				</header>
 
-				<section className="post-content section gap-lh flex max-md:flex-col md:items-start">
+				<section className="post-content hp-post__body-wrap gap-lh flex max-md:flex-col md:items-start">
 					<Sidebar
 						{...sidebar}
 						headings={post.headings}
 						className="max-md:p-ch max-md:bg-current/5"
 					/>
 
-					<div className={cn(css.body, 'prose mx-auto grid w-full max-w-4xl')}>
+					<div className={cn(css.body, 'prose hp-post__body mx-auto grid w-full')}>
 						<PortableText
 							value={post.content ?? []}
 							components={{
@@ -101,6 +104,11 @@ export default function ({
 						/>
 					</div>
 				</section>
+				<footer className="hp-post__foot">
+					<Link href={`/${ROUTES.blog}`} className="hp-btn hp-btn--primary hp-btn--lg">
+						All stories
+					</Link>
+				</footer>
 			</Module>
 
 			<Schema post={post} />

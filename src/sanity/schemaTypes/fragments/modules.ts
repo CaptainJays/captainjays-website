@@ -40,6 +40,7 @@ export default ({ of = [] }: { of?: Array<{ type: string }> } = {}) =>
 			{ type: 'hero.centered' },
 			{ type: 'split-blocks' },
 			{ type: 'cta-band' },
+			{ type: 'blog-newsroom' },
 			...of,
 		],
 		options: {
@@ -72,6 +73,7 @@ export default ({ of = [] }: { of?: Array<{ type: string }> } = {}) =>
 							'hero.centered',
 							'split-blocks',
 							'cta-band',
+							'blog-newsroom',
 							'hero.carousel',
 							'ticker',
 							'menu-showcase',
