@@ -18,6 +18,7 @@ import heroSplit from '@/modules/hero.split/schema'
 import imageGallery from '@/modules/image-gallery/schema'
 import locationFinder from '@/modules/location-finder/schema'
 import logoList from '@/modules/logo-list/schema'
+import flavorStage from '@/modules/flavor-stage/schema'
 import marquee from '@/modules/marquee/schema'
 import menuShowcase from '@/modules/menu-showcase/schema'
 import personList from '@/modules/person-list/schema'
@@ -110,6 +111,7 @@ export const schema: SchemaPluginOptions = {
 		imageGallery,
 		locationFinder,
 		logoList,
+		flavorStage,
 		marquee,
 		menuShowcase,
 		personList,

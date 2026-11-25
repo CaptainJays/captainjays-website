@@ -988,3 +988,145 @@ html[data-scrolled] .layout-header {
 	background: var(--color-navy);
 	color: white;
 }
+
+/* ───────────── Real food cut-outs: floating 3D layers + flavor stage ───────────── */
+
+.food-layer {
+	transform: translate3d(
+			calc(var(--px, 0) * var(--d) * -46px),
+			calc(var(--py, 0) * var(--d) * -46px + var(--sy, 0) * var(--d) * -140px),
+			0
+		)
+		rotate(var(--r));
+	filter: drop-shadow(0 28px 26px rgb(4 2 24 / 0.55)) drop-shadow(0 6px 8px rgb(4 2 24 / 0.35));
+	will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.food-layer {
+		animation: food-in 1.4s var(--ease-out-expo) both;
+		animation-delay: calc(0.35s + var(--d) * 0.25s);
+	}
+
+	.food-layer-drift {
+		animation: food-drift 10s ease-in-out infinite alternate;
+		animation-delay: var(--delay);
+	}
+}
+
+@keyframes food-in {
+	from {
+		opacity: 0;
+		scale: 0.82;
+		translate: 0 40px;
+	}
+}
+
+@keyframes food-drift {
+	from {
+		translate: 0 -7px;
+		rotate: -2.5deg;
+	}
+
+	to {
+		translate: 0 7px;
+		rotate: 2.5deg;
+	}
+}
+
+.flavor-stage {
+	--e: 1;
+	--p: 1;
+	height: 240svh;
+	background:
+		radial-gradient(60% 50% at 70% 55%, color-mix(in oklab, var(--color-brand) 55%, transparent), transparent 70%),
+		var(--color-navy);
+
+	@media (width < 64rem) {
+		height: 210svh;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		height: auto;
+	}
+}
+
+.flavor-stage-sticky {
+	position: sticky;
+	top: 0;
+	height: 100svh;
+	min-height: 34rem;
+	overflow: hidden;
+	padding-block: 6rem 2rem;
+
+	& > .section {
+		@media (width < 64rem) {
+			grid-template-rows: auto minmax(0, 1fr);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		position: relative;
+		height: auto;
+		min-height: 0;
+
+		& .flavor-scene {
+			height: min(70svh, 40rem);
+		}
+	}
+}
+
+.flavor-copy {
+	@media (width >= 64rem) {
+		opacity: calc(0.25 + var(--e) * 0.75);
+		translate: 0 calc((1 - var(--e)) * 2.5rem);
+	}
+}
+
+.flavor-scene {
+	container-type: size;
+	perspective: 1400px;
+	transform-style: preserve-3d;
+}
+
+.flavor-item {
+	--x: calc(var(--fx) * (1 - var(--e)) + var(--tx) * var(--e));
+	--y: calc(var(--fy) * (1 - var(--e)) + var(--ty) * var(--e) - var(--p) * 2.5);
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: calc(var(--size) * 1cqmin);
+	opacity: calc(0.1 + var(--e) * 0.9);
+	transform: translate(-50%, -50%) translate(calc(var(--x) * 1cqmin), calc(var(--y) * 1cqmin))
+		rotate(calc(var(--fr) * (1 - var(--e)) + var(--tr) * var(--e))) rotateY(calc(var(--tilt) * (1 - var(--e))))
+		scale(calc(0.7 + var(--e) * 0.3));
+	filter: drop-shadow(0 26px 24px rgb(4 2 24 / 0.6)) drop-shadow(0 4px 6px rgb(4 2 24 / 0.4));
+	will-change: transform, opacity;
+}
+
+.flavor-glow {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 85cqmin;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: radial-gradient(circle, color-mix(in oklab, var(--color-gold) 38%, transparent), transparent 62%);
+	transform: translate(-50%, -50%) scale(calc(0.5 + var(--e) * 0.5));
+	opacity: calc(var(--e) * 0.8);
+}
+
+.flavor-ring {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 62cqmin;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	border: 1px solid color-mix(in oklab, var(--color-gold) 45%, transparent);
+	box-shadow:
+		0 0 60px color-mix(in oklab, var(--color-gold) 18%, transparent),
+		inset 0 0 40px color-mix(in oklab, var(--color-gold) 12%, transparent);
+	transform: translate(-50%, -50%) translateY(15cqmin) rotateX(76deg) scale(calc(0.4 + var(--e) * 0.6));
+	opacity: var(--e);
+}

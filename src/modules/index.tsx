@@ -18,6 +18,7 @@ import HeroSplit from '@/modules/hero.split'
 import ImageGallery from '@/modules/image-gallery'
 import LocationFinder from '@/modules/location-finder'
 import LogoList from '@/modules/logo-list'
+import FlavorStage from '@/modules/flavor-stage'
 import Marquee from '@/modules/marquee'
 import MenuShowcase from '@/modules/menu-showcase'
 import PersonList from '@/modules/person-list'
@@ -48,6 +49,7 @@ const MODULES_MAP = {
 	'deals-grid': DealsGrid,
 	'embed-section': EmbedSection,
 	'feature-grid': FeatureGrid,
+	'flavor-stage': FlavorStage,
 	'form-module': FormModule,
 	'hero.cover': HeroCover,
 	'hero.brand': HeroBrand,

@@ -3681,6 +3681,10 @@
               },
               {
                 "type": "string",
+                "value": "full"
+              },
+              {
+                "type": "string",
                 "value": "featured"
               },
               {
@@ -3880,6 +3884,98 @@
               {
                 "type": "string",
                 "value": "gold"
+              }
+            ]
+          },
+          "optional": true
+        }
+      }
+    }
+  },
+  {
+    "name": "flavor-stage",
+    "type": "type",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "_type": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string",
+            "value": "flavor-stage"
+          }
+        },
+        "attributes": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "module-attributes"
+          },
+          "optional": true
+        },
+        "eyebrow": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
+        "title": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
+        "text": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
+        "ctas": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "array",
+            "of": {
+              "type": "object",
+              "attributes": {
+                "_key": {
+                  "type": "objectAttribute",
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              },
+              "rest": {
+                "type": "inline",
+                "name": "cta"
+              }
+            }
+          },
+          "optional": true
+        },
+        "hero": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "bottle-lemonpepper"
+              },
+              {
+                "type": "string",
+                "value": "bottle-cajun"
+              },
+              {
+                "type": "string",
+                "value": "bottle-shrimp"
+              },
+              {
+                "type": "string",
+                "value": "bottle-fish"
               }
             ]
           },
@@ -12579,6 +12675,21 @@
                 },
                 "rest": {
                   "type": "inline",
+                  "name": "flavor-stage"
+                }
+              },
+              {
+                "type": "object",
+                "attributes": {
+                  "_key": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "rest": {
+                  "type": "inline",
                   "name": "feature-grid"
                 }
               },
@@ -13012,6 +13123,21 @@
                 "rest": {
                   "type": "inline",
                   "name": "promo-banner"
+                }
+              },
+              {
+                "type": "object",
+                "attributes": {
+                  "_key": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "rest": {
+                  "type": "inline",
+                  "name": "flavor-stage"
                 }
               },
               {
@@ -13503,6 +13629,21 @@
                 "rest": {
                   "type": "inline",
                   "name": "promo-banner"
+                }
+              },
+              {
+                "type": "object",
+                "attributes": {
+                  "_key": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "rest": {
+                  "type": "inline",
+                  "name": "flavor-stage"
                 }
               },
               {
