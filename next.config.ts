@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
 	images: {
 		qualities: [60, 75, 90],
 		formats: ['image/avif', 'image/webp'],
-		localPatterns: [{ pathname: '/api/og' }],
+		localPatterns: [{ pathname: '/api/og' }, { pathname: '/images/**' }, { pathname: '/brand/**' }],
 		remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io' }],
 	},
 

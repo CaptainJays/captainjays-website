@@ -30,8 +30,10 @@ export const NAV = [
 	{ label: 'Menu', href: '/menu' },
 	{ label: 'Deals', href: '/deals' },
 	{ label: 'Locations', href: '/locations' },
+	{ label: 'Retail Store', href: '/retail' },
 	{ label: 'Our Story', href: '/about' },
 	{ label: 'Careers', href: '/careers' },
+	{ label: 'Talk to Us', href: '/feedback' },
 ]
 
 export const FOOTER_NAV = [
@@ -42,7 +44,8 @@ export const FOOTER_NAV = [
 			{ label: 'Menu', href: '/menu' },
 			{ label: 'Fresh market', href: '/menu#fresh-market' },
 			{ label: 'Deals & rewards', href: '/deals' },
-			{ label: 'Shop seasonings', href: 'https://captainjaysretail.net' },
+			{ label: 'Retail store', href: '/retail' },
+			{ label: 'Shop seasonings online', href: 'https://captainjaysretail.net' },
 		],
 	},
 	{

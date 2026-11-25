@@ -2,13 +2,11 @@ import { stegaClean } from 'next-sanity'
 import { cn } from '@/lib/utils'
 import { themeClass } from '@/lib/theme'
 import { Module } from '@/modules'
-import { Sticker } from '@/modules/hero.brand'
-import FoodArt from '@/ui/brand/food-art'
-import { Headline, Spark } from '@/ui/brand/headline'
+import { guessPhoto } from '@/content/photos'
+import { Headline } from '@/ui/brand/headline'
+import Photo from '@/ui/brand/photo'
 import CTAList from '@/ui/cta-list'
-import Img from '@/ui/img'
 import Parallax from '@/ui/motion/parallax'
-import Tilt from '@/ui/motion/tilt'
 
 export default function ({
 	eyebrow,
@@ -18,6 +16,7 @@ export default function ({
 	stats,
 	image,
 	illustration,
+	photo: photoKey,
 	layout: l,
 	sticker,
 	theme,
@@ -30,18 +29,18 @@ export default function ({
 	stats?: { _key: string; value?: string | null; label?: string | null }[] | null
 	image?: any
 	illustration?: string | null
+	photo?: string | null
 	layout?: string | null
 	sticker?: string | null
 	theme?: string | null
 } & Record<string, any>) {
 	const layout = stegaClean(l) ?? 'right'
-	const full = layout === 'full' && image?.asset
+	const full = layout === 'full'
 
 	const copy = (
 		<div className="relative space-y-6">
 			{eyebrow && (
-				<p data-reveal className="technical inline-flex items-center gap-2 text-sm text-(--accent)">
-					<Spark className="size-4" />
+				<p data-reveal className="eyebrow text-(--accent)">
 					{stegaClean(eyebrow)}
 				</p>
 			)}
@@ -71,34 +70,29 @@ export default function ({
 	if (full)
 		return (
 			<Module className="relative isolate overflow-hidden bg-navy text-white" {...props}>
-				<Parallax speed={0.15} className="absolute -inset-y-24 inset-x-0 -z-10">
-					<Img image={image} width={1920} alt={stegaClean(image.alt) ?? ''} className="size-full object-cover" sizes="100vw" />
+				<Parallax speed={0.15} max={90} className="absolute -inset-y-24 inset-x-0 -z-10">
+					<Photo name={guessPhoto(stegaClean(photoKey), stegaClean(illustration))} image={image} sizes="100vw" />
 				</Parallax>
-				<div className="absolute inset-0 -z-10 bg-linear-to-r from-navy via-navy/80 to-transparent" />
+				<div className="absolute inset-0 -z-10 bg-linear-to-r from-navy from-30% via-navy/85 to-navy/10" />
 				<div className="section [--accent:var(--color-gold)] md:py-36">{copy}</div>
 			</Module>
 		)
 
+	const photo = guessPhoto(stegaClean(photoKey), stegaClean(illustration))
+
 	return (
 		<Module className={cn(themeClass(theme, 'gold'), 'relative overflow-hidden')} {...props}>
-			<div aria-hidden className="texture-dots absolute inset-0 opacity-25" />
-			<div className={cn('section relative grid items-center gap-12 md:grid-cols-2')}>
+			<div className="section relative grid items-center gap-10 md:grid-cols-2 md:gap-16">
 				<div className={cn(layout === 'left' && 'md:order-last')}>{copy}</div>
-				<div data-reveal={layout === 'left' ? 'left' : 'right'} className="relative mx-auto w-full max-w-lg">
-					<div aria-hidden className="absolute inset-[6%] rounded-full bg-white/30 blur-2xl" />
-					<Tilt max={12} className="relative">
-						{image?.asset ? (
-							<Img
-								image={image}
-								width={800}
-								alt={stegaClean(image.alt) ?? ''}
-								className="tilt-pop h-auto w-full rounded-(--radius-card) object-cover shadow-2xl"
-							/>
-						) : (
-							<FoodArt kind={illustration} className="tilt-pop mx-auto h-auto w-4/5 animate-float" />
-						)}
-					</Tilt>
-					{sticker && <Sticker text={stegaClean(sticker)} className="absolute -right-2 -bottom-4 w-1/3" />}
+				<div data-reveal="mask" className="relative aspect-[4/5] w-full overflow-hidden rounded-(--radius-card) bg-navy shadow-2xl md:aspect-[5/6]">
+					<Parallax speed={0.08} max={28} className="absolute -inset-y-8 inset-x-0">
+						<Photo name={photo} image={image} sizes="(min-width: 768px) 50vw, 100vw" />
+					</Parallax>
+					{sticker && (
+						<p className="absolute bottom-5 left-5 rounded-full bg-white/90 px-4 py-2 text-[0.7rem] font-bold tracking-[0.2em] text-navy uppercase backdrop-blur">
+							{stegaClean(sticker).replace(/[•\s]+$/, '').split('•')[0].trim()}
+						</p>
+					)}
 				</div>
 			</div>
 		</Module>

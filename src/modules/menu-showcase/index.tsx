@@ -5,11 +5,10 @@ import { DEFAULT_MENU_CATEGORIES } from '@/content/menu'
 import { cn } from '@/lib/utils'
 import { themeClass } from '@/lib/theme'
 import { Module } from '@/modules'
-import FoodArt, { guessFoodKind } from '@/ui/brand/food-art'
+import { guessPhoto } from '@/content/photos'
+import Photo from '@/ui/brand/photo'
 import { SectionHeader } from '@/ui/brand/headline'
 import CTAList from '@/ui/cta-list'
-import Img from '@/ui/img'
-import Tilt from '@/ui/motion/tilt'
 
 export type MenuItemCard = {
 	_id: string
@@ -32,15 +31,6 @@ export type MenuCategoryCard = {
 	image?: any
 	items?: MenuItemCard[] | null
 	tone?: string
-}
-
-const TONES = ['gold', 'blue', 'red', 'navy', 'white'] as const
-const TONE_CLASS: Record<(typeof TONES)[number], string> = {
-	gold: 'bg-gold text-navy',
-	blue: 'bg-brand text-white',
-	red: 'bg-flame text-white',
-	navy: 'bg-navy text-white',
-	white: 'bg-white text-ink',
 }
 
 export default function ({
@@ -94,54 +84,48 @@ export function CategoryTiles({ categories }: { categories?: MenuCategoryCard[] 
 	const missing = (4 - ((list.length + 3) % 4)) % 4
 
 	return (
-		<ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+		<ul className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
 			{list.map((cat, i) => {
-				const tone = (cat.tone as (typeof TONES)[number]) ?? TONES[i % TONES.length]
 				const slug = stegaClean(cat.slug)
 				return (
 					<li
 						key={cat._id ?? slug}
-						data-reveal="zoom"
+						data-reveal="mask"
 						style={{ '--i': i % 4 }}
 						className={cn(
-							i === 0 && 'sm:col-span-2 sm:row-span-2',
+							i === 0 && 'col-span-2 lg:row-span-2',
 							i === list.length - 1 && i > 0 && missing === 1 && 'lg:col-span-2',
 							i === list.length - 1 && i > 0 && missing === 2 && 'lg:col-span-3',
 							i === list.length - 1 && i > 0 && missing === 3 && 'lg:col-span-4',
+							i === list.length - 1 && (list.length - 1) % 2 === 1 && 'max-lg:col-span-2',
 						)}
 					>
-						<Tilt max={8} className="group h-full">
-							<Link
-								href={`/menu#${slug}`}
-								className={cn(
-									TONE_CLASS[tone],
-									'relative flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-(--radius-card) p-6 no-underline shadow-pop transition-shadow hover:shadow-2xl',
-									i === 0 && 'sm:min-h-[34rem]',
+						<Link
+							href={`/menu#${slug}`}
+							className={cn(
+								'group photo-hover relative isolate flex h-full min-h-56 flex-col justify-end overflow-hidden rounded-(--radius-card) bg-navy p-4 text-white no-underline sm:min-h-72 md:p-8',
+								i === 0 && 'min-h-80 sm:min-h-[36rem]',
+							)}
+						>
+							<Photo
+								name={guessPhoto(cat.icon, slug, cat.title)}
+								image={cat.image}
+								alt={stegaClean(cat.title)}
+								sizes={i === 0 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw'}
+								className="-z-10"
+							/>
+							<div aria-hidden className="photo-shade absolute inset-0 -z-10" />
+							<div className="space-y-2">
+								<h3 className={cn(i === 0 ? 'h2' : 'h4 max-sm:text-lg')}>{stegaClean(cat.title)}</h3>
+								{cat.description && (
+									<p className={cn('max-w-sm text-white/75', i !== 0 && 'text-sm max-sm:hidden')}>{stegaClean(cat.description)}</p>
 								)}
-							>
-								<div aria-hidden className="texture-dots absolute inset-0 opacity-30" />
-								<div
-									className={cn(
-										'tilt-pop absolute transition-transform duration-700 ease-(--ease-spring) group-hover:scale-110 group-hover:-rotate-6',
-										i === 0 ? 'top-4 right-4 w-2/5 sm:top-6 sm:right-6 sm:w-3/5' : '-top-2 -right-4 w-2/5 sm:w-1/2',
-									)}
-								>
-									{cat.image?.asset ? (
-										<Img image={cat.image} width={480} alt={stegaClean(cat.image.alt) || stegaClean(cat.title) || ''} className="h-auto w-full drop-shadow-2xl" />
-									) : (
-										<FoodArt kind={cat.icon || guessFoodKind(cat.title)} className="h-auto w-full" />
-									)}
-								</div>
-								<div className="relative z-1 space-y-2">
-									<h3 className={cn(i === 0 ? 'h2' : 'h4')}>{stegaClean(cat.title)}</h3>
-									{cat.description && <p className={cn('max-w-sm opacity-85', i !== 0 && 'text-sm')}>{stegaClean(cat.description)}</p>}
-									<span className="inline-flex items-center gap-1 pt-1 text-sm font-extrabold uppercase">
-										See the menu
-										<PiArrowUpRightBold className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-									</span>
-								</div>
-							</Link>
-						</Tilt>
+								<span className="inline-flex items-center gap-1.5 pt-2 text-xs font-bold tracking-[0.2em] text-gold uppercase">
+									Explore
+									<PiArrowUpRightBold className="transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
+								</span>
+							</div>
+						</Link>
 					</li>
 				)
 			})}
@@ -161,23 +145,20 @@ export function ItemGrid({ items }: { items: MenuItemCard[] }) {
 	)
 }
 
-export function MenuItemTile({ item, index = 0 }: { item: MenuItemCard; index?: number }) {
-	const tone = TONES[index % 4]
+export function MenuItemTile({ item }: { item: MenuItemCard; index?: number }) {
 	return (
-		<Tilt max={8} as="article" className="group card h-full overflow-hidden">
-			<div className={cn(TONE_CLASS[tone], 'relative grid aspect-[4/3] place-items-center overflow-hidden')}>
-				<div aria-hidden className="texture-dots absolute inset-0 opacity-30" />
-				<div className="tilt-pop w-3/4 transition-transform duration-700 ease-(--ease-spring) group-hover:scale-110 group-hover:rotate-3">
-					{item.image?.asset ? (
-						<Img image={item.image} width={520} alt={stegaClean(item.image.alt) || stegaClean(item.name) || ''} className="h-auto max-h-56 w-full object-contain drop-shadow-2xl" />
-					) : (
-						<FoodArt kind={item.category?.icon || guessFoodKind(item.name)} className="mx-auto h-auto w-2/3" />
-					)}
-				</div>
+		<article className="group photo-hover card h-full overflow-hidden">
+			<div className="relative aspect-[4/3] overflow-hidden bg-navy">
+				<Photo
+					name={guessPhoto(item.category?.icon, item.category?.slug, item.name)}
+					image={item.image}
+					alt={stegaClean(item.name)}
+					sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+				/>
 				{!!item.badges?.length && (
 					<ul className="absolute top-4 left-4 flex flex-wrap gap-1.5">
 						{item.badges.map((b) => (
-							<li key={b} className="technical rounded-full bg-white px-3 py-1 text-[0.7rem] text-navy shadow">
+							<li key={b} className="rounded-full bg-white/95 px-3 py-1 text-[0.7rem] font-bold tracking-wider text-navy uppercase shadow">
 								{stegaClean(b)}
 							</li>
 						))}
@@ -192,7 +173,7 @@ export function MenuItemTile({ item, index = 0 }: { item: MenuItemCard; index?: 
 				{item.description && <p className="text-sm text-ink/70">{stegaClean(item.description)}</p>}
 				{item.calories && <p className="text-xs text-ink/50">{stegaClean(item.calories)} cal</p>}
 			</div>
-		</Tilt>
+		</article>
 	)
 }
 
@@ -243,7 +224,7 @@ export function FullMenu({ categories }: { categories?: MenuCategoryCard[] | nul
 					<a
 						key={stegaClean(c.slug)}
 						href={`#${stegaClean(c.slug)}`}
-						className="shrink-0 rounded-full bg-white px-4 py-2 text-sm font-bold whitespace-nowrap text-ink no-underline shadow-pop hover:bg-gold"
+						className="shrink-0 rounded-full bg-white px-4 py-2 text-sm font-bold whitespace-nowrap text-ink no-underline shadow-pop hover:bg-navy hover:text-white transition-colors"
 					>
 						{stegaClean(c.title)}
 					</a>
@@ -252,21 +233,18 @@ export function FullMenu({ categories }: { categories?: MenuCategoryCard[] | nul
 
 			<div className="space-y-20">
 				{list.map((c, ci) => {
-					const tone = (c.tone as (typeof TONES)[number]) ?? TONES[ci % TONES.length]
 					return (
 						<section key={stegaClean(c.slug)} id={stegaClean(c.slug) ?? undefined} className="scroll-mt-36 space-y-8">
-							<header data-reveal className={cn(TONE_CLASS[tone], 'relative grid items-center gap-6 overflow-hidden rounded-(--radius-card) p-8 shadow-pop md:grid-cols-[1fr_14rem] md:p-10')}>
-								<div aria-hidden className="texture-dots absolute inset-0 opacity-25" />
-								<div className="relative space-y-3">
-									<h2 className="h2">{stegaClean(c.title)}</h2>
-									{c.description && <p className="max-w-xl text-lg opacity-90">{stegaClean(c.description)}</p>}
-								</div>
-								<div className="relative mx-auto w-40 md:w-full">
-									{c.image?.asset ? (
-										<Img image={c.image} width={420} alt={stegaClean(c.image.alt) || stegaClean(c.title) || ''} className="h-auto w-full drop-shadow-2xl" />
-									) : (
-										<FoodArt kind={c.icon || guessFoodKind(c.title)} className="h-auto w-full animate-float" />
-									)}
+							<header
+								data-reveal="mask"
+								className="relative isolate flex min-h-64 items-end overflow-hidden rounded-(--radius-card) bg-navy p-8 text-white md:min-h-80 md:p-12"
+							>
+								<Photo name={guessPhoto(c.icon, c.slug, c.title)} image={c.image} alt={stegaClean(c.title)} sizes="100vw" className="-z-10" />
+								<div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-navy/95 via-navy/60 to-transparent" />
+								<div className="max-w-xl space-y-3">
+									<p className="eyebrow text-gold">{ci + 1 < 10 ? `0${ci + 1}` : ci + 1}</p>
+									<h2 className="h1">{stegaClean(c.title)}</h2>
+									{c.description && <p className="text-lg text-white/80">{stegaClean(c.description)}</p>}
 								</div>
 							</header>
 							{c.items?.length ? (

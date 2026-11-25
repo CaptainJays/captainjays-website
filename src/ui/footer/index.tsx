@@ -10,7 +10,6 @@ import {
 	type DynamicFetchOptions,
 } from '@/sanity/lib/live'
 import { getSite } from '@/sanity/lib/queries'
-import FoodArt from '@/ui/brand/food-art'
 import OrderButton from '@/ui/locations/order-button'
 import Logo from '@/ui/logo'
 import SocialNavigation from '@/ui/social-navigation'
@@ -52,7 +51,6 @@ async function CachedFooter({ perspective, stega }: DynamicFetchOptions) {
 						<p className="mt-1 text-lg opacity-90">Fried fresh, ready for pickup at your nearest store.</p>
 					</div>
 					<div className="relative mt-5 flex items-center gap-4 md:mt-0">
-						<FoodArt kind="chicken" className="hidden size-20 animate-wiggle md:block" />
 						<OrderButton className="bg-white px-8 py-4 text-flame hover:bg-gold hover:text-navy" />
 					</div>
 				</div>

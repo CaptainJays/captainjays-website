@@ -25,13 +25,11 @@ import {
 	type StoreLocation,
 } from '@/lib/locations'
 import { openingHoursSpecification } from '@/lib/store-hours'
-import FoodArt from '@/ui/brand/food-art'
+import Photo from '@/ui/brand/photo'
 import { Spark } from '@/ui/brand/headline'
-import Img from '@/ui/img'
 import HoursTable from '@/ui/locations/hours-table'
 import OpenBadge from '@/ui/locations/open-badge'
 import StoreCard from '@/ui/locations/store-card'
-import Tilt from '@/ui/motion/tilt'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -198,22 +196,15 @@ async function CachedLocation({ slug }: { slug: string }) {
 					</div>
 
 					<div data-reveal="zoom" className="relative mx-auto w-full max-w-md">
-						<Tilt max={10}>
-							{l.image?.asset ? (
-								<Img
-									image={l.image}
-									width={720}
-									loading="eager"
-									alt={stegaClean(l.image.alt) || `Captain Jay's ${shortName(l)} storefront`}
-									className="tilt-pop aspect-[4/3] w-full rounded-(--radius-card) object-cover shadow-2xl ring-8 ring-white/15"
-								/>
-							) : (
-								<div className="tilt-pop relative grid aspect-square place-items-center">
-									<div aria-hidden className="absolute inset-[6%] rounded-full bg-gold" />
-									<FoodArt kind="fish" className="relative w-3/4 animate-float" />
-								</div>
-							)}
-						</Tilt>
+						<div data-reveal="mask" className="relative aspect-[4/3] overflow-hidden rounded-(--radius-card) shadow-2xl ring-1 ring-white/15">
+							<Photo
+								name={l.image?.asset ? 'store' : 'combo'}
+								image={l.image}
+								eager
+								alt={stegaClean(l.image?.alt) || `Captain Jay's ${shortName(l)}`}
+								sizes="(min-width: 1024px) 40vw, 100vw"
+							/>
+						</div>
 					</div>
 				</div>
 			</section>
