@@ -290,8 +290,28 @@ body { background: var(--hp-cream); }
 }
 .hp-nav__logo img { height: 54px; width: auto; }
 
-.hp-nav__links { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.hp-nav__links > li { position: relative; }
+.hp-nav__links { position: relative; display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+/* gold pill that glides between links on hover (overdamped-spring feel, no library) */
+.hp-nav__glide {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: var(--w, 0px);
+	height: 54px;
+	border-radius: 999px;
+	background: var(--hp-gold-soft);
+	translate: var(--x, 0px) 0;
+	opacity: 0;
+	pointer-events: none;
+	transition:
+		translate 0.55s cubic-bezier(0.25, 1, 0.5, 1),
+		width 0.55s cubic-bezier(0.25, 1, 0.5, 1),
+		opacity 0.2s ease;
+}
+.hp-nav__glide[data-on='true'] { opacity: 1; }
+.hp-nav__glide[data-instant] { transition: opacity 0.2s ease; }
+.hp-nav__links > li:not(.hp-nav__glide) { position: relative; z-index: 1; }
 
 .hp-nav__link {
 	display: flex;
@@ -308,8 +328,8 @@ body { background: var(--hp-cream); }
 	cursor: pointer;
 	transition: background-color 0.25s;
 }
-.hp-nav__link:hover,
-.hp-nav__links > li:focus-within > .hp-nav__link { background: var(--hp-gold-soft); }
+/* hover/focus fill comes from the gliding pill; keep a fill on the open dropdown's trigger */
+.hp-nav__links > li:has(> .hp-nav__menu):focus-within > .hp-nav__link { background: var(--hp-gold-soft); }
 .hp-nav__link svg { flex: none; }
 
 .hp-nav__menu {
@@ -1092,6 +1112,7 @@ body { background: var(--hp-cream); }
 	.hp-nav__links,
 	.hp-nav__store span { display: none; }
 	.hp-nav__hamburger { display: inline-flex; flex: none; }
+	.hp-nav__glide { display: none; }
 	.hp-nav__logo { padding: 0 4px; }
 
 	.hp-nav.menu-open .hp-nav__links {
@@ -1279,6 +1300,7 @@ body { background: var(--hp-cream); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.hp-nav__glide { transition: opacity 0.2s ease; }
 	.hp-hero__media img,
 	.hp-ticker__track { animation: none; }
 }

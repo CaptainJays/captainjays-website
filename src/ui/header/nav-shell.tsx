@@ -44,6 +44,28 @@ export default function NavShell({
 
 	useEffect(() => setOpen(false), [pathname])
 
+	// sliding hover pill: moved with transform/width straight on the DOM (no re-renders)
+	const linksRef = useRef<HTMLUListElement>(null)
+	const glideRef = useRef<HTMLLIElement>(null)
+	const glideTo = (target: EventTarget) => {
+		const pill = glideRef.current
+		const list = linksRef.current
+		const link = (target as HTMLElement).closest?.('.hp-nav__link') as HTMLElement | null
+		if (!pill || !list || !link || !list.contains(link)) return
+		const from = list.getBoundingClientRect()
+		const to = link.getBoundingClientRect()
+		const shown = pill.dataset.on === 'true'
+		// first hover appears in place; later hovers glide from the previous link
+		if (!shown) pill.dataset.instant = 'true'
+		pill.style.setProperty('--x', `${to.left - from.left}px`)
+		pill.style.setProperty('--w', `${to.width}px`)
+		pill.dataset.on = 'true'
+		if (!shown) requestAnimationFrame(() => delete pill.dataset.instant)
+	}
+	const hideGlide = () => {
+		if (glideRef.current) glideRef.current.dataset.on = 'false'
+	}
+
 	useEffect(() => {
 		if (!open) return
 		const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
@@ -70,7 +92,17 @@ export default function NavShell({
 						{open ? <CloseIcon size={24} /> : <MenuIcon />}
 					</button>
 					{logo}
-					<ul className="hp-nav__links" id="hp-nav-links">
+					<ul
+						className="hp-nav__links"
+						id="hp-nav-links"
+						ref={linksRef}
+						onPointerOver={(e) => glideTo(e.target)}
+						onFocus={(e) => glideTo(e.target)}
+						onPointerLeave={hideGlide}
+						onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && hideGlide()}
+					>
+						{/* the gold pill that glides between links (cf. Aceternity's layoutId hover) */}
+						<li className="hp-nav__glide" ref={glideRef} aria-hidden="true" role="presentation" />
 						{children}
 					</ul>
 				</div>
