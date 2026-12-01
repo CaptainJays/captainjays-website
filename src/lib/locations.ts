@@ -28,6 +28,8 @@ export type LocationSummary = {
 	formats?: string[] | null
 	ebt?: boolean | null
 	orderUrl?: string | null
+	/** 'paytronix' (default) | 'doordash' | 'other' */
+	orderProvider?: string | null
 	acceptingOnlineOrders?: boolean | null
 	hours?: HoursRow[] | null
 	storeNumber?: string | null

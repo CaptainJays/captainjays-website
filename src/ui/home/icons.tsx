@@ -51,11 +51,11 @@ export const MenuIcon = ({ size = 32, ...p }: P) => (
 	</svg>
 )
 
-/** Captain Jay's store pin: blue badge, gold wheel hub */
+/** Captain Jay's store pin: red pin, gold wheel hub */
 export const StorePinIcon = ({ size = 38, ...p }: P) => (
 	<svg {...svg(size, '0 0 38 38', p)}>
-		<path d="M19 3.5c-6.3 0-11.4 5-11.4 11.3 0 8.3 9.6 18.2 10.4 19a1.4 1.4 0 0 0 2 0c.8-.8 10.4-10.7 10.4-19C30.4 8.5 25.3 3.5 19 3.5Z" fill="#0076B6" stroke="#071A33" strokeWidth="1.4" strokeLinejoin="round" />
-		<circle cx="19" cy="14.8" r="5" fill="#FCC917" stroke="#071A33" strokeWidth="1.4" />
+		<path d="M19 3.5c-6.3 0-11.4 5-11.4 11.3 0 8.3 9.6 18.2 10.4 19a1.4 1.4 0 0 0 2 0c.8-.8 10.4-10.7 10.4-19C30.4 8.5 25.3 3.5 19 3.5Z" fill="#c8102e" stroke="#8a0b20" strokeWidth="1.4" strokeLinejoin="round" />
+		<circle cx="19" cy="14.8" r="5" fill="#ffb81c" stroke="#8a0b20" strokeWidth="1.4" />
 	</svg>
 )
 

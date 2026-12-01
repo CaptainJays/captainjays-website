@@ -49,10 +49,10 @@ function Seal({ className, label = true }: { className?: string; label?: boolean
 			<defs>
 				<path id="seal-top" d="M-38 4 a38 38 0 0 1 76 0" />
 			</defs>
-			<path d={burstPath(28, 58, 52)} fill="#0076b6" className={css.sealBurst} />
+			<path d={burstPath(28, 58, 52)} fill="#1e22aa" className={css.sealBurst} />
 			<g className={css.spin}>
 				<g transform={label ? 'translate(0 -6) scale(.16)' : 'scale(.2)'}>
-					<HelmGroup fill="#fff" outline={null} hub="#0076b6" />
+					<HelmGroup fill="#fff" outline={null} hub="#1e22aa" />
 				</g>
 			</g>
 			{label && (
@@ -60,7 +60,7 @@ function Seal({ className, label = true }: { className?: string; label?: boolean
 					y="30"
 					textAnchor="middle"
 					fill="#fff"
-					fontFamily="var(--font-figtree), sans-serif"
+					fontFamily="var(--font-brand-sign), sans-serif"
 					fontWeight="800"
 					fontSize="10"
 					letterSpacing="1"
@@ -223,7 +223,7 @@ export default function RewardsPage() {
 								<svg viewBox="-210 -210 420 420">
 									
 									<g className={css.spin}>
-										<HelmGroup fill="#fcc917" outline="#2a211c" hub="#faac30" />
+										<HelmGroup fill="#ffb81c" outline="#2a211c" hub="#faac30" />
 									</g>
 								</svg>
 							</span>
@@ -249,14 +249,14 @@ export default function RewardsPage() {
 										<span data-count={t.points}>{t.points.toLocaleString()}</span>
 										<span className={css.tierPts}>Points</span>
 									</p>
-									<p className={css.tierWord} aria-hidden>
+									<p className={css.tierWord}>
 										{t.title}
 									</p>
 								</div>
 								<div className={css.tierClip}>
 									<img
 										src={t.image}
-										alt={t.title}
+										alt=""
 										width={960}
 										height={602}
 										loading="lazy"

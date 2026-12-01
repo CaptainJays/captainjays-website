@@ -1,4 +1,5 @@
 import { stegaClean } from 'next-sanity'
+import { orderHref } from '@/lib/brand'
 import NextLink, { type LinkProps } from 'next/link'
 import type { Link, Page } from '@/sanity/types'
 
@@ -36,7 +37,7 @@ export default function ({
 		)
 
 	if (type === 'external' && external)
-		return <NextLink href={stegaClean(external)} {...linkProps} />
+		return <NextLink href={orderHref(stegaClean(external))!} {...linkProps} />
 
 	return <span {...linkProps} />
 }

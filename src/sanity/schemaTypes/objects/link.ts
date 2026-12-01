@@ -41,6 +41,11 @@ export default defineType({
 			hidden: ({ parent }) => parent?.type !== 'external',
 		}),
 		defineField({
+			name: 'description',
+			description: 'Optional small line under the link in dropdown menus',
+			type: 'string',
+		}),
+		defineField({
 			name: 'params',
 			title: 'URL parameters',
 			placeholder: 'e.g. #jump-link or ?foo=bar',

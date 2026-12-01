@@ -99,8 +99,25 @@ export default defineType({
 		defineField({
 			name: 'orderUrl',
 			title: 'Online ordering URL',
-			description: 'This store’s Paytronix menu link',
+			description:
+				'Where “Order here” on /order sends customers: this store’s Captain Jay’s online ordering (Paytronix) menu link, or its DoorDash page for stores without Paytronix.',
 			type: 'url',
+			group: 'store',
+		}),
+		defineField({
+			name: 'orderProvider',
+			title: 'Ordering provider',
+			description: 'Sets the button label on /order. DoorDash links open in a new tab.',
+			type: 'string',
+			options: {
+				list: [
+					{ title: 'Captain Jay’s online ordering (Paytronix)', value: 'paytronix' },
+					{ title: 'DoorDash', value: 'doordash' },
+					{ title: 'Other', value: 'other' },
+				],
+				layout: 'radio',
+			},
+			initialValue: 'paytronix',
 			group: 'store',
 		}),
 		defineField({

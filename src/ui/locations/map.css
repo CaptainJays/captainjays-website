@@ -1,0 +1,117 @@
+/* Map pins, "you are here" dot and popups (MapLibre markers built in locator-map.tsx).
+   Global because the markers are plain DOM elements shared by /locations and /order. */
+.cj-map-tokens,
+.maplibregl-map {
+	--ink: #0e1040;
+	--royal: #1e22aa;
+	--gold: #ffb81c;
+	--red: #c8102e;
+	--ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cj-pin-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* map pins + popup (class names set in locator-map.tsx) */
+.cj-pin-hit {
+	cursor: pointer;
+}
+
+.cj-pin {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 44px;
+	padding-bottom: 18%;
+	background: var(--red);
+	color: #fff;
+	font: 800 0.6875rem/1 var(--font-sign);
+	clip-path: path('M18 44C18 44 36 27 36 17A18 18 0 0 0 0 17C0 27 18 44 18 44Z');
+	filter: drop-shadow(0 4px 6px rgb(14 16 64 / 0.35));
+	transform-origin: 50% 100%;
+	transition:
+		background-color 200ms,
+		transform 250ms var(--ease);
+}
+
+.cj-pin-hit:hover .cj-pin:not(.is-active) {
+	background: #9e0c24;
+	transform: scale(1.1);
+}
+
+.cj-pin.is-active {
+	width: 48px;
+	height: 58px;
+	background: var(--royal);
+	color: var(--gold);
+	font-size: 0.875rem;
+	clip-path: path('M24 58C24 58 48 36 48 23A24 24 0 0 0 0 23C0 36 24 58 24 58Z');
+	animation: cj-pin-in 350ms var(--ease);
+}
+
+.cj-me {
+	width: 18px;
+	height: 18px;
+	border: 3px solid #fff;
+	border-radius: 50%;
+	background: var(--royal);
+	box-shadow: 0 0 0 6px rgb(30 34 170 / 0.2);
+}
+
+.maplibregl-popup-content {
+	padding: 0.9rem 1rem;
+	border-radius: 16px;
+	box-shadow: 0 16px 40px -14px rgb(14 16 64 / 0.5);
+}
+
+.maplibregl-popup-tip {
+	display: none;
+}
+
+.cj-pop {
+	display: grid;
+	gap: 0.3rem;
+	min-width: 12rem;
+	font-family: var(--font-sans);
+	font-size: 0.875rem;
+	color: var(--ink);
+}
+
+.cj-pop strong {
+	font-family: var(--font-sign);
+	font-size: 1rem;
+	font-weight: 800;
+	line-height: 1.1;
+	text-transform: uppercase;
+}
+
+.cj-pop a {
+	font-weight: 800;
+	color: var(--royal);
+}
+
+.cj-pop .cj-pop-order {
+	margin-top: 0.35rem;
+	padding: 0.6rem 0.8rem;
+	border-radius: 999px;
+	background: var(--gold);
+	color: var(--ink);
+	text-align: center;
+	font-size: 0.75rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cj-pin.is-active {
+		animation: none;
+	}
+}

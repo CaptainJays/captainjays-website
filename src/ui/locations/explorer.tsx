@@ -28,12 +28,11 @@ import {
 	openStatus,
 	type LocationSummary,
 } from '@/lib/locations'
-import { cn } from '@/lib/utils'
 import css from './explorer.module.css'
 
 const LocatorMap = dynamic(() => import('./locator-map'), {
 	ssr: false,
-	loading: () => <div className="size-full animate-pulse bg-[#e8edf0]" />,
+	loading: () => <div className="size-full animate-pulse bg-[#f6efdf]" />,
 })
 
 type Mode = 'pickup' | 'delivery'
@@ -131,7 +130,7 @@ export default function Explorer({
 	const [query, setQuery] = useState('')
 	const q = useDeferredValue(query)
 	const [city, setCity] = useState<string | null>(null)
-	const [feature] = useState<Feature | null>(initialFeature ?? null)
+	const [feature, setFeature] = useState<Feature | null>(initialFeature ?? null)
 	const [origin, setOrigin] = useState<{ lat: number; lng: number } | null>(
 		null,
 	)
@@ -163,13 +162,16 @@ export default function Explorer({
 		query ? params.set('q', query) : params.delete('q')
 		city ? params.set('city', city) : params.delete('city')
 		mode === 'delivery' ? params.set('mode', 'delivery') : params.delete('mode')
+		params.delete('fresh')
+		params.delete('ebt')
+		if (feature) params.set(feature, '1')
 		const qs = params.toString()
 		window.history.replaceState(
 			null,
 			'',
 			`${window.location.pathname}${qs ? `?${qs}` : ''}`,
 		)
-	}, [query, city, mode])
+	}, [query, city, mode, feature])
 
 	// "/" jumps to search
 	useEffect(() => {
@@ -272,11 +274,21 @@ export default function Explorer({
 	function reset() {
 		setQuery('')
 		setCity(null)
+		setFeature(null)
 		setOrigin(null)
 		setActive(null)
 	}
 
 	const orderLabel = mode === 'pickup' ? 'Order pickup' : 'Order delivery'
+	const freshCount = useMemo(
+		() => locations.filter(isFreshMarket).length,
+		[locations],
+	)
+	const ebtCount = useMemo(
+		() => locations.filter((l) => l.ebt).length,
+		[locations],
+	)
+	const filtered = !!(query || city || feature || origin)
 
 	return (
 		<div className={css.root}>
@@ -284,30 +296,6 @@ export default function Explorer({
 			<aside className={css.panel} aria-label="Find a store">
 				<div className={css.top}>
 					<h1 className={css.title}>Find a Captain Jay’s</h1>
-
-					<div
-						className={css.tabs}
-						data-mode={mode}
-						role="group"
-						aria-label="Order type"
-					>
-						<button
-							type="button"
-							className={css.tab}
-							aria-pressed={mode === 'pickup'}
-							onClick={() => setMode('pickup')}
-						>
-							Pickup
-						</button>
-						<button
-							type="button"
-							className={css.tab}
-							aria-pressed={mode === 'delivery'}
-							onClick={() => setMode('delivery')}
-						>
-							Delivery
-						</button>
-					</div>
 
 					<form
 						role="search"
@@ -318,10 +306,7 @@ export default function Explorer({
 						}}
 					>
 						<label className={css.search}>
-							<PiMagnifyingGlassBold
-								className="size-5 shrink-0 text-[#0076b6]"
-								aria-hidden
-							/>
+							<PiMagnifyingGlassBold className={css.searchIcon} aria-hidden />
 							<span className="sr-only">
 								Search by city, ZIP, street, store name or store number
 							</span>
@@ -345,59 +330,103 @@ export default function Explorer({
 										setQuery('')
 										input.current?.focus()
 									}}
-									className="grid size-9 shrink-0 place-items-center rounded-full hover:bg-black/5"
+									className={css.clear}
 									aria-label="Clear search"
 								>
 									<PiXBold aria-hidden />
 								</button>
 							)}
-							<button
-								type="button"
-								onClick={locate}
-								className={css.locate}
-								aria-busy={geoState === 'loading'}
-							>
-								<PiCrosshairBold aria-hidden />
-								{geoState === 'loading' ? 'Finding…' : 'Near me'}
-							</button>
 						</label>
 					</form>
+
+					<div className={css.row}>
+						<button
+							type="button"
+							onClick={locate}
+							className={css.locate}
+							aria-busy={geoState === 'loading'}
+						>
+							<PiCrosshairBold aria-hidden />
+							{geoState === 'loading'
+								? 'Finding stores near you…'
+								: 'Use my location'}
+						</button>
+						<div
+							className={css.tabs}
+							data-mode={mode}
+							role="group"
+							aria-label="Order type"
+						>
+							<button
+								type="button"
+								className={css.tab}
+								aria-pressed={mode === 'pickup'}
+								onClick={() => setMode('pickup')}
+							>
+								Pickup
+							</button>
+							<button
+								type="button"
+								className={css.tab}
+								aria-pressed={mode === 'delivery'}
+								onClick={() => setMode('delivery')}
+							>
+								Delivery
+							</button>
+						</div>
+					</div>
 					{geoState === 'denied' && (
-						<p className="relative mt-2 text-sm text-white/90" role="status">
-							Location is off. Type your city or ZIP instead.
+						<p className={css.denied} role="status">
+							Location is off. Type your city or ZIP above, or pick a city
+							below.
 						</p>
 					)}
-				</div>
 
-				<div className={css.chips} role="group" aria-label="Filter by city">
-					<button
-						type="button"
-						className={css.chip}
-						aria-pressed={!city}
-						onClick={() => setCity(null)}
-					>
-						All cities
-					</button>
-					{cities.map(([c, n]) => (
-						<button
-							key={c}
-							type="button"
-							className={css.chip}
-							aria-pressed={city === c}
-							onClick={() => {
-								setCity(city === c ? null : c)
-								setActive(null)
-								list.current?.scrollTo({ top: 0 })
-							}}
-						>
-							{c} ({n})
-						</button>
-					))}
+					<div className={css.filters} role="group" aria-label="Filter stores">
+						{freshCount > 0 && (
+							<button
+								type="button"
+								className={css.filter}
+								aria-pressed={feature === 'fresh'}
+								onClick={() => setFeature(feature === 'fresh' ? null : 'fresh')}
+							>
+								Fresh Market
+							</button>
+						)}
+						{ebtCount > 0 && (
+							<button
+								type="button"
+								className={css.filter}
+								aria-pressed={feature === 'ebt'}
+								onClick={() => setFeature(feature === 'ebt' ? null : 'ebt')}
+							>
+								Accepts EBT
+							</button>
+						)}
+						<label className={css.select}>
+							<span className="sr-only">City</span>
+							<select
+								value={city ?? ''}
+								onChange={(e) => {
+									setCity(e.target.value || null)
+									setActive(null)
+									list.current?.scrollTo({ top: 0 })
+								}}
+							>
+								<option value="">All cities</option>
+								{cities.map(([c, n]) => (
+									<option key={c} value={c}>
+										{c} ({n})
+									</option>
+								))}
+							</select>
+						</label>
+					</div>
 				</div>
 
 				<div className={css.meta}>
 					<p role="status" aria-live="polite">
-						<strong className="text-[#0c1116]">
+						<strong>
 							<span key={results.length} className={css.countBump}>
 								{results.length}
 							</span>{' '}
@@ -411,30 +440,22 @@ export default function Explorer({
 									? ` for “${q}”`
 									: ' in Michigan'}
 					</p>
-					{(query || city || origin) && (
-						<button
-							type="button"
-							onClick={reset}
-							className="font-bold text-[#0076b6] hover:underline"
-						>
-							Reset
+					{filtered && (
+						<button type="button" onClick={reset} className={css.reset}>
+							Clear filters
 						</button>
 					)}
 				</div>
 
 				<div ref={list} className={css.list}>
 					{results.length === 0 ? (
-						<div className="p-8 text-center">
-							<p className="font-display text-3xl uppercase">No stores found</p>
-							<p className="mt-2 text-sm text-[#0c1116]/65">
+						<div className={css.empty}>
+							<p className={css.emptyTitle}>No stores found</p>
+							<p>
 								Try a city, a street like “7 Mile”, or a store number like
 								“118”.
 							</p>
-							<button
-								type="button"
-								onClick={reset}
-								className={cn(css.order, 'mx-auto max-w-60')}
-							>
+							<button type="button" onClick={reset} className={css.order}>
 								Show all stores
 							</button>
 						</div>
@@ -481,7 +502,7 @@ export default function Explorer({
 				) : (
 					<PiMapTrifoldBold aria-hidden />
 				)}
-				{showMap ? 'List view' : 'Map view'}
+				{showMap ? 'List' : 'Map'}
 			</button>
 		</div>
 	)
@@ -515,6 +536,7 @@ function StoreCard({
 	const status = now ? openStatus(l.hours, now) : null
 	const phone = l.phone || fallbackPhone
 	const canOrder = l.acceptingOnlineOrders !== false
+	const fresh = isFreshMarket(l)
 
 	return (
 		<li
@@ -526,20 +548,14 @@ function StoreCard({
 				if (!(e.target as HTMLElement).closest('a, button')) onSelect()
 			}}
 		>
-			<div className="flex items-start justify-between gap-3">
+			<div className={css.cardHead}>
 				<h2 className={css.name}>
-					<button
-						type="button"
-						onClick={onSelect}
-						className="text-left uppercase hover:text-[#0076b6]"
-					>
+					<button type="button" onClick={onSelect}>
 						<Highlight text={l.title} terms={terms} />
 					</button>
 				</h2>
 				{distance !== null ? (
-					<span className="shrink-0 text-sm font-extrabold text-[#0076b6]">
-						{distance.toFixed(1)} mi
-					</span>
+					<span className={css.dist}>{distance.toFixed(1)} mi</span>
 				) : (
 					l.storeNumber && (
 						<span className={css.num}>
@@ -549,47 +565,52 @@ function StoreCard({
 				)}
 			</div>
 
-			<p className="mt-1 text-sm text-[#0c1116]/70">
+			<p className={css.address}>
 				<Highlight text={addressLine(l)} terms={terms} />
 			</p>
 
-			<p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+			<p className={css.facts}>
 				{status ? (
-					<span
-						className={cn(
-							'font-bold',
-							status.open ? 'text-[#15803d]' : 'text-[#0c1116]/55',
-						)}
-					>
+					<span className={css.status} data-open={status.open}>
 						{status.label}
 					</span>
 				) : (
-					<span className="text-[#0c1116]/55">Call for hours</span>
+					<span className={css.status}>Call for hours</span>
 				)}
-				<a
-					href={telHref(phone)}
-					className="inline-flex items-center gap-1 font-semibold hover:text-[#0076b6]"
-				>
-					<PiPhoneBold className="text-[#0076b6]" aria-hidden />
+				<a href={telHref(phone)} className={css.phone}>
+					<PiPhoneBold aria-hidden />
 					{phone}
 				</a>
 			</p>
 
-			{canOrder ? (
-				<a href={l.orderUrl || fallbackOrderUrl} className={css.order}>
-					{orderLabel}
-				</a>
-			) : (
-				<p className="mt-3 text-xs font-bold text-[#0c1116]/55 uppercase">
-					Online ordering paused at this store
-				</p>
+			{(fresh || l.ebt) && (
+				<ul className={css.tags} aria-label="Services">
+					{fresh && <li>Fresh Market</li>}
+					{l.ebt && <li>EBT</li>}
+				</ul>
 			)}
 
-			<div className={css.links}>
-				<Link href={`/locations/${l.slug}`}>
+			<div className={css.actions}>
+				{canOrder ? (
+					<a
+						href={l.orderUrl || fallbackOrderUrl}
+						className={css.order}
+						{...(/^https?:/i.test(l.orderUrl || fallbackOrderUrl) && { target: '_blank', rel: 'noopener' })}
+					>
+						{orderLabel}
+					</a>
+				) : (
+					<span className={css.paused}>Online ordering paused</span>
+				)}
+				<Link href={`/locations/${l.slug}`} className={css.link}>
 					<PiStorefrontBold aria-hidden /> Store info
 				</Link>
-				<a href={directionsUrl(l)} target="_blank" rel="noopener noreferrer">
+				<a
+					href={directionsUrl(l)}
+					target="_blank"
+					rel="noopener noreferrer"
+					className={css.link}
+				>
 					<PiNavigationArrowBold aria-hidden /> Directions
 				</a>
 			</div>

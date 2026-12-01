@@ -71,7 +71,7 @@
 	color: var(--mn-ink);
 }
 
-/* EBT pill: Lions blue, used on Fresh Market items */
+/* EBT pill: royal blue, used on Fresh Market items */
 .mn-ebt {
 	display: inline-grid;
 	place-items: center;
@@ -1268,4 +1268,257 @@ html:has(dialog.mn-panel[open]) {
 			background: transparent;
 		}
 	}
+}
+
+/* ───── menu landing: title, Fried / Fresh Market switch, category tiles ───── */
+.mn-head {
+	display: grid;
+	justify-items: center;
+	gap: 1.25rem;
+	max-width: 72rem;
+	margin: 0 auto;
+	padding: 2.5rem 1rem 2.25rem;
+	text-align: center;
+
+	.mn-note {
+		margin: 0;
+	}
+
+	@media (min-width: 768px) {
+		padding: 4rem 2rem 3.5rem;
+	}
+}
+
+.mn-switch {
+	display: inline-flex;
+	gap: 4px;
+	padding: 5px;
+	border-radius: 999px;
+	background: var(--hp-white);
+	box-shadow:
+		0 1px 0 rgb(14 16 64 / 0.06),
+		0 12px 28px -18px rgb(14 16 64 / 0.5);
+}
+
+.mn-switch__opt {
+	padding: 0.8rem 1.6rem;
+	border-radius: 999px;
+	color: var(--hp-ink);
+	font: 800 0.9375rem/1 var(--hp-f-sign);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	text-decoration: none;
+	white-space: nowrap;
+	transition:
+		background-color 0.25s var(--mn-ease),
+		color 0.25s var(--mn-ease);
+
+	&:hover {
+		background: var(--hp-gold-soft);
+	}
+
+	&.is-on {
+		background: var(--hp-blue);
+		color: var(--hp-white);
+	}
+
+	@media (max-width: 380px) {
+		padding: 0.75rem 1.1rem;
+	}
+}
+
+.mn-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 2.25rem 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	@media (min-width: 768px) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 3.5rem 2rem;
+	}
+}
+
+@media (min-width: 1024px) {
+	.mn-grid--4 {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.mn-tile {
+	display: grid;
+	justify-items: center;
+	gap: 0.6rem;
+	color: var(--hp-ink);
+	text-align: center;
+	text-decoration: none;
+	border-radius: 16px;
+}
+
+.mn-tile__img {
+	position: relative;
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	border-radius: 16px;
+	background: var(--hp-white);
+	box-shadow: 0 18px 36px -28px rgb(14 16 64 / 0.5);
+
+	.cj-menu-img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.5s var(--mn-ease);
+	}
+}
+
+.mn-tile:hover .cj-menu-img,
+.mn-tile:focus-visible .cj-menu-img {
+	transform: scale(1.05);
+}
+
+.mn-tile__tag {
+	padding: 0.3rem 0.65rem;
+	border-radius: 999px;
+	background: var(--hp-ink);
+	color: var(--hp-white);
+	font: 800 0.6875rem/1 var(--hp-f-sign);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.mn-tile__name {
+	font: 400 clamp(1.375rem, 1rem + 1.4vw, 2.125rem)/1 var(--hp-f-display);
+	text-transform: uppercase;
+	text-wrap: balance;
+	transition: color 0.2s;
+}
+
+.mn-tile:hover .mn-tile__name {
+	color: var(--hp-blue);
+}
+
+/* band at the foot of each menu, linking to the other one */
+.mn-band {
+	display: grid;
+	align-items: center;
+	gap: 1.5rem;
+	margin-top: 4.5rem;
+	overflow: hidden;
+	border-radius: 24px;
+	background: var(--hp-white);
+
+	@media (min-width: 768px) {
+		grid-template-columns: 1fr 1fr;
+		gap: 0;
+		margin-top: 6rem;
+	}
+}
+
+.mn-band__img {
+	aspect-ratio: 4 / 3;
+	height: 100%;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.mn-band__text {
+	display: grid;
+	justify-items: start;
+	gap: 1rem;
+	padding: 0 1.5rem 2rem;
+
+	@media (min-width: 768px) {
+		padding: 3rem;
+	}
+}
+
+
+/* ───── Fresh Market details: frying fee, EBT, flavors, small print ───── */
+.mn-facts {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem;
+	margin-top: 1rem;
+}
+
+.mn-fee {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.4rem 0.75rem;
+	border: 1.5px solid var(--hp-red);
+	border-radius: 999px;
+	color: var(--hp-red);
+	font: 800 0.75rem/1.1 var(--hp-f-sign);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.mn-tile__note {
+	margin-top: -0.15rem;
+	color: var(--hp-red);
+	font: 700 0.75rem/1.3 var(--hp-f-sign);
+	letter-spacing: 0.02em;
+}
+
+.mn-flavors {
+	margin-top: 4rem;
+	padding: 2rem 1.5rem;
+	border-radius: 24px;
+	background: var(--hp-ink);
+	color: var(--hp-white);
+
+	.mn-h2 {
+		color: var(--hp-gold);
+	}
+
+	@media (min-width: 768px) {
+		padding: 2.75rem 3rem;
+	}
+}
+
+.mn-flavors__groups {
+	display: grid;
+	gap: 1.75rem;
+	margin-top: 1.5rem;
+
+	@media (min-width: 768px) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	ul {
+		display: grid;
+		gap: 0.45rem;
+		margin-top: 0.75rem;
+		font: 700 1.125rem/1.3 var(--hp-f-sign);
+	}
+}
+
+.mn-flavors__group {
+	display: inline-block;
+	padding: 0.35rem 0.7rem;
+	border-radius: 6px;
+	background: var(--hp-red);
+	font: 800 0.8125rem/1 var(--hp-f-sign);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.mn-footnote {
+	max-width: 60ch;
+	margin: 2.5rem auto 0;
+	color: rgb(14 16 64 / 0.65);
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	text-align: center;
 }

@@ -78,6 +78,23 @@ export default defineType({
 			group: 'business',
 		}),
 		defineField({
+			name: 'orderHeading',
+			title: 'Order page heading',
+			description: 'Big heading on /order (the “Order online” store picker)',
+			type: 'string',
+			initialValue: 'Order online',
+			group: 'business',
+		}),
+		defineField({
+			name: 'orderIntro',
+			title: 'Order page intro',
+			description: 'One line under the heading on /order',
+			type: 'text',
+			rows: 2,
+			initialValue: 'Pick your Captain Jay’s and we’ll take you straight to its menu.',
+			group: 'business',
+		}),
+		defineField({
 			name: 'phone',
 			title: 'Main phone',
 			type: 'string',

@@ -8,7 +8,15 @@ import OrderButton from './order-button'
 type Vars = React.CSSProperties & Record<`--${string}`, string | number>
 
 /** Chick-fil-A style item grid; tapping a photo opens the item details. */
-export default function ItemGrid({ items, menuTitle }: { items: MenuItem[]; menuTitle: string }) {
+export default function ItemGrid({
+	items,
+	menuTitle,
+	fryFee,
+}: {
+	items: MenuItem[]
+	menuTitle: string
+	fryFee?: string
+}) {
 	const [open, setOpen] = useState<MenuItem | null>(null)
 
 	return (
@@ -26,6 +34,7 @@ export default function ItemGrid({ items, menuTitle }: { items: MenuItem[]; menu
 							>
 								<MenuImage
 									slug={item.image}
+									photo={item.photo}
 									alt={item.name}
 									priority={i < 3}
 									sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
@@ -52,12 +61,22 @@ export default function ItemGrid({ items, menuTitle }: { items: MenuItem[]; menu
 					</li>
 				))}
 			</ul>
-			<ItemDialog item={open} onClose={() => setOpen(null)} menuTitle={menuTitle} />
+			<ItemDialog item={open} onClose={() => setOpen(null)} menuTitle={menuTitle} fryFee={fryFee} />
 		</>
 	)
 }
 
-function ItemDialog({ item, onClose, menuTitle }: { item: MenuItem | null; onClose: () => void; menuTitle: string }) {
+function ItemDialog({
+	item,
+	onClose,
+	menuTitle,
+	fryFee,
+}: {
+	item: MenuItem | null
+	onClose: () => void
+	menuTitle: string
+	fryFee?: string
+}) {
 	const ref = useRef<HTMLDialogElement>(null)
 
 	useEffect(() => {
@@ -78,7 +97,7 @@ function ItemDialog({ item, onClose, menuTitle }: { item: MenuItem | null; onClo
 			{item && (
 				<div className="grid md:grid-cols-2">
 					<div className="mn-dialog__img">
-						<MenuImage slug={item.image} alt={item.name} priority sizes="(min-width: 768px) 440px, 100vw" className="size-full object-cover" />
+						<MenuImage slug={item.image} photo={item.photo} alt={item.name} priority sizes="(min-width: 768px) 440px, 100vw" className="size-full object-cover" />
 					</div>
 					<div className="flex flex-col gap-4 p-6 md:p-9">
 						<p className="mn-eyebrow">{menuTitle}</p>
@@ -98,6 +117,7 @@ function ItemDialog({ item, onClose, menuTitle }: { item: MenuItem | null; onClo
 								</ul>
 							</div>
 						)}
+						{fryFee && <p className="mn-fee self-start">{fryFee}</p>}
 						<p className="mn-note !mt-0 text-left">Price and availability may vary by location.</p>
 						<div className="mt-auto pt-2">
 							<OrderButton size="lg" className="w-full" ariaLabel={`Order ${item.name}`} />

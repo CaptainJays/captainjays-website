@@ -64,12 +64,12 @@ export const BENEFITS = [
 ] as const
 
 export const EXTRAS = [
-	{ shape: 'shield', from: '#7cc4ec', to: '#00507d', glyph: 'fries', pts: 50 },
+	{ shape: 'shield', from: '#9a9deb', to: '#161a85', glyph: 'fries', pts: 50 },
 	{ shape: 'hex', from: '#e9eef1', to: '#7d868c', glyph: 'trophy' },
-	{ shape: 'round', from: '#2aa7ec', to: '#0b2f4a', glyph: 'fish', pts: 25 },
+	{ shape: 'round', from: '#4a4fd6', to: '#0e1040', glyph: 'fish', pts: 25 },
 	{ shape: 'shield', from: '#c9d1d6', to: '#3d474e', glyph: 'drumstick', pts: 125 },
-	{ shape: 'round', from: '#0076b6', to: '#050608', glyph: 'utensils', pts: 100 },
-	{ shape: 'fish', from: '#9fd8f7', to: '#0076b6', glyph: 'fivefive' },
+	{ shape: 'round', from: '#1e22aa', to: '#050608', glyph: 'utensils', pts: 100 },
+	{ shape: 'fish', from: '#9fd8f7', to: '#1e22aa', glyph: 'fivefive' },
 	{ shape: 'hex', from: '#3a3f44', to: '#050608', glyph: 'shrimp', pts: 75 },
 ] as const
 

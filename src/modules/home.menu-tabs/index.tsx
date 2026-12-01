@@ -1,5 +1,5 @@
 import { stegaClean } from 'next-sanity'
-import { BRAND } from '@/lib/brand'
+import { BRAND, orderHref } from '@/lib/brand'
 import { Module } from '@/modules'
 import Img from '@/ui/img'
 import Tabs from './tabs'
@@ -12,7 +12,7 @@ const BADGES: Record<string, string> = {
 }
 
 // coloured sets for studio shots shot on white
-const SETS = ['#fde58a', '#cde5f6', '#ffd9cc', '#d8efe9', '#fff1cf', '#e3ecff']
+const SETS = ['#ffd98a', '#dddef7', '#ffd9cc', '#d8efe9', '#fff1cf', '#e3ecff']
 
 type Item = {
 	_id: string
@@ -33,12 +33,12 @@ export default function ({
 	_type?: string
 }) {
 	if (!tabs?.length) return null
-	const order = stegaClean(orderUrl) || BRAND.orderUrl
+	const order = orderHref(stegaClean(orderUrl) || BRAND.orderUrl)!
 
 	return (
 		<Module className="hp-tabs" {...props}>
 			<div className="hp-wrap">
-				<h2 className="sr-only">Menu favorites</h2>
+				<h2 className="hp-tabs__title">What Detroit loves</h2>
 				<Tabs
 					id={props._key ?? 'menu'}
 					labels={tabs.map((t) => stegaClean(t.title) ?? '')}

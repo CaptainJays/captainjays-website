@@ -3,7 +3,6 @@ import { Module } from '@/modules'
 import { urlFor } from '@/sanity/lib/image'
 import type { Cta } from '@/sanity/types'
 import SanityLink, { type SanityLinkType } from '@/ui/sanity-link'
-import HeroPause from './pause'
 
 export default function ({
 	heading,
@@ -70,7 +69,6 @@ export default function ({
 				</div>
 			</div>
 
-			<HeroPause />
 		</Module>
 	)
 }

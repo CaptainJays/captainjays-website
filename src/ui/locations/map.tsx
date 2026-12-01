@@ -11,7 +11,7 @@ const pin = (active: boolean) =>
 		iconSize: [30, 38],
 		iconAnchor: [15, 38],
 		popupAnchor: [0, -34],
-		html: `<svg width="30" height="38" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 37C15 37 28 23.5 28 14A13 13 0 0 0 2 14c0 9.5 13 23 13 23Z" fill="${active ? '#fcc917' : '#0b2545'}" stroke="#fff" stroke-width="2"/><circle cx="15" cy="14" r="5" fill="${active ? '#0b2545' : '#fcc917'}"/></svg>`,
+		html: `<svg width="30" height="38" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 37C15 37 28 23.5 28 14A13 13 0 0 0 2 14c0 9.5 13 23 13 23Z" fill="${active ? '#ffb81c' : '#12145c'}" stroke="#fff" stroke-width="2"/><circle cx="15" cy="14" r="5" fill="${active ? '#12145c' : '#ffb81c'}"/></svg>`,
 	})
 
 const escape = (s?: string | null) =>

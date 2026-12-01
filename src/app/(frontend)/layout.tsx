@@ -1,11 +1,11 @@
 import { VisualEditing } from 'next-sanity/visual-editing'
 import type { Metadata, Viewport } from 'next'
 import {
-	Bebas_Neue,
-	Figtree,
 	Hanken_Grotesk,
 	Instrument_Serif,
 	Inter,
+	Lilita_One,
+	Montserrat,
 	Wix_Madefor_Display,
 } from 'next/font/google'
 import { draftMode } from 'next/headers'
@@ -27,14 +27,23 @@ const fontSans = Inter({
 	variable: '--font-inter',
 	display: 'swap',
 })
-const fontDisplay = Bebas_Neue({
+// Brand type. Both are temporary stand-ins until the brand files arrive:
+// swap each for next/font/local with the supplied file and keep the variable name.
+// Display (short headlines): Insaniburger with Cheese -> stand-in Lilita One
+const fontBrandDisplay = Lilita_One({
 	subsets: ['latin'],
 	weight: '400',
-	variable: '--font-bebas',
+	variable: '--font-brand-display',
 	display: 'swap',
 })
-// homepage + chrome type (CAVA-style stack, free equivalents)
-const fontFigtree = Figtree({ subsets: ['latin'], weight: '800', variable: '--font-figtree', display: 'swap' })
+// Signage (nav, buttons, menu categories, store names): Gotham -> stand-in Montserrat
+const fontBrandSign = Montserrat({
+	subsets: ['latin'],
+	weight: ['600', '700', '800'],
+	variable: '--font-brand-sign',
+	display: 'swap',
+})
+// homepage body type (CAVA-style stack, free equivalents)
 const fontHanken = Hanken_Grotesk({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-hanken', display: 'swap' })
 const fontWix = Wix_Madefor_Display({ subsets: ['latin'], weight: '400', variable: '--font-wix', display: 'swap' })
 // serif only appears below the fold: don't compete with the hero for bandwidth
@@ -50,7 +59,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-	themeColor: '#0b2545',
+	themeColor: '#12145c',
 }
 
 export default async function RootLayout({
@@ -67,7 +76,7 @@ export default async function RootLayout({
 		<html
 			lang="en"
 			data-scroll-behavior="smooth"
-			className={`${fontSans.variable} ${fontDisplay.variable} ${fontFigtree.variable} ${fontHanken.variable} ${fontWix.variable} ${fontInstrument.variable}`}
+			className={`${fontSans.variable} ${fontBrandDisplay.variable} ${fontBrandSign.variable} ${fontHanken.variable} ${fontWix.variable} ${fontInstrument.variable}`}
 		>
 			<NuqsAdapter>
 				<body className="bg-background text-foreground font-sans antialiased">

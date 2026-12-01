@@ -2,15 +2,16 @@
    cream + white, navy ink, Honolulu blue accents, silver details, Figtree display / Hanken body. */
 
 .root {
-	--ink: #071a33;
-	--blue: #0076b6;
-	--blue-deep: #005a8c;
+	--ink: #0e1040;
+	--blue: #1e22aa;
+	--blue-deep: #161a85;
 	--silver: #b0b7bc;
 	--cream: #fff8e8;
 	--card: #fff;
 	--ease: cubic-bezier(0.16, 1, 0.3, 1);
 	--spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-	--f-display: var(--font-figtree), 'Helvetica Neue', Arial, sans-serif;
+	--f-display: var(--font-brand-display), 'Arial Black', sans-serif;
+	--f-sign: var(--font-brand-sign), 'Helvetica Neue', Arial, sans-serif;
 	--f-body: var(--font-hanken), 'Helvetica Neue', Arial, sans-serif;
 
 	background: var(--cream);
@@ -104,7 +105,7 @@
 	background: #fff;
 
 	&:hover {
-		background: #fde9a6;
+		background: #ffc94d;
 	}
 }
 
@@ -526,7 +527,9 @@
 	position: relative;
 	aspect-ratio: 1;
 	border-radius: 1.25rem;
-	background: #f5f5f3;
+	/* white so the studio shots' light backgrounds blend away; hairline keeps the card on the white band */
+	background: #fff;
+	box-shadow: 0 0 0 1px rgb(14 16 64 / 0.08);
 	outline: none;
 	transition:
 		background-color 0.35s,
@@ -537,7 +540,11 @@
 	&:hover,
 	&:focus-visible {
 		background: #fff;
-		box-shadow: 0 0 0 1px #e4e6e8, 0 24px 50px -26px rgb(7 26 51 / 0.35);
+		box-shadow: 0 0 0 1px rgb(14 16 64 / 0.08), 0 24px 50px -26px rgb(14 16 64 / 0.35);
+	}
+
+	&:focus-visible {
+		box-shadow: 0 0 0 3px var(--blue), 0 24px 50px -26px rgb(14 16 64 / 0.35);
 	}
 }
 
@@ -563,19 +570,14 @@
 	}
 }
 
+/* points, then the reward's name, always visible (phones have no hover); the photo peeks below */
 .tierFace {
 	position: relative;
 	z-index: 2;
 	display: grid;
-	padding-top: 14%;
+	justify-items: center;
+	padding: 12% 0.75rem 0;
 	text-align: center;
-
-	& > * {
-		grid-area: 1 / 1;
-		transition:
-			opacity 0.3s,
-			translate 0.4s var(--ease);
-	}
 }
 
 .tierNum {
@@ -583,17 +585,11 @@
 	justify-items: center;
 	font-family: var(--f-display);
 	font-weight: 800;
-	font-size: clamp(2.5rem, 1.5rem + 3.6vw, 5.25rem);
+	font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4.75rem);
 	line-height: 0.9;
 	letter-spacing: -0.02em;
 	color: var(--blue);
 	font-variant-numeric: tabular-nums;
-
-	.tier:hover &,
-	.tier:focus-visible & {
-		opacity: 0;
-		translate: 0 -0.5rem;
-	}
 }
 
 .tierPts {
@@ -604,23 +600,16 @@
 }
 
 .tierWord {
-	align-self: start;
-	padding-top: 0.6em;
-	padding-inline: 0.75rem;
-	font-family: var(--f-display);
+	max-width: 16ch;
+	margin-top: 0.55rem;
+	font-family: var(--f-sign, var(--f-display));
 	font-weight: 800;
-	font-size: clamp(1.15rem, 0.8rem + 1.3vw, 2rem);
-	line-height: 1;
+	font-size: clamp(0.75rem, 0.6rem + 0.45vw, 1rem);
+	line-height: 1.2;
+	letter-spacing: 0.04em;
 	text-transform: uppercase;
+	text-wrap: balance;
 	color: var(--ink);
-	opacity: 0;
-	translate: 0 0.75rem;
-
-	.tier:hover &,
-	.tier:focus-visible & {
-		opacity: 1;
-		translate: 0 0;
-	}
 }
 
 .tierClip {
@@ -637,16 +626,17 @@
 	top: 100%;
 	width: 86%;
 	height: auto;
-	translate: -50% -48%;
+	translate: -50% -46%;
 	mix-blend-mode: multiply;
 	transition:
 		translate 0.6s var(--spring),
 		scale 0.6s var(--spring);
 
+	/* lifts on hover, but stops below the name so nothing overlaps */
 	.tier:hover &,
 	.tier:focus-visible & {
-		translate: -50% -118%;
-		scale: 0.92;
+		translate: -50% -54%;
+		scale: 1.04;
 	}
 }
 
@@ -762,7 +752,7 @@
 	display: grid;
 	place-items: center;
 	background:
-		radial-gradient(circle at 50% 50%, #2aa7ec 0%, transparent 60%),
+		radial-gradient(circle at 50% 50%, #4a4fd6 0%, transparent 60%),
 		var(--blue);
 	--mx: 0;
 	--my: 0;
@@ -857,9 +847,13 @@
 }
 
 .faqTitle {
-	font-family: var(--f-body);
-	font-weight: 700;
-	font-size: clamp(1.9rem, 1.4rem + 1.4vw, 2.6rem);
+	font-family: var(--f-display);
+	font-weight: 800;
+	font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.5rem);
+	line-height: 0.95;
+	text-transform: uppercase;
+	text-wrap: balance;
+	color: var(--ink);
 }
 
 .faqList {

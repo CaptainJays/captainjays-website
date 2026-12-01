@@ -52,9 +52,8 @@ async function CachedHeader({ perspective, stega }: DynamicFetchOptions) {
 						<StorePinIcon />
 						<span>Find a store</span>
 					</a>
-					<SanityLink link={primary} className="hp-btn hp-btn--primary hp-nav__order">
-						Order
-					</SanityLink>
+					{/* label + link come from Site → Call-to-actions in Studio */}
+					<SanityLink link={primary} className="hp-btn hp-btn--primary hp-nav__order" />
 				</>
 			}
 		>
@@ -67,11 +66,21 @@ async function CachedHeader({ perspective, stega }: DynamicFetchOptions) {
 						</button>
 						<ul className="hp-nav__menu">
 							<li className="hp-nav__menu-glide" aria-hidden="true" role="presentation" />
-							{(item as LinkList).links?.map((link, i) => (
-								<li key={i}>
-									<SanityLink link={link as SanityLinkType} />
-								</li>
-							))}
+							{(item as LinkList).links?.map((link, i) => {
+								const description = stegaClean((link as { description?: string }).description)
+								return (
+									<li key={i}>
+										<SanityLink link={link as SanityLinkType}>
+											{description ? (
+												<>
+													<span className="hp-nav__menu-label">{stegaClean(link.label)}</span>
+													<span className="hp-nav__menu-desc">{description}</span>
+												</>
+											) : undefined}
+										</SanityLink>
+									</li>
+								)
+							})}
 						</ul>
 					</li>
 				) : (

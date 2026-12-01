@@ -37,7 +37,7 @@ export default function Wheel({ className }: { className?: string }) {
 				<Parts />
 			</g>
 			{/* hub notch */}
-			<path d="M-10 3 A10 10 0 0 1 10 3Z" fill="var(--hp-gold, #fcc917)" stroke="#2a211c" strokeWidth="2.5" />
+			<path d="M-10 3 A10 10 0 0 1 10 3Z" fill="var(--hp-gold, #ffb81c)" stroke="#2a211c" strokeWidth="2.5" />
 		</svg>
 	)
 }

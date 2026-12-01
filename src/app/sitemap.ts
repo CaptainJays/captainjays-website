@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { groq } from 'next-sanity'
-import { MENU_KEYS, MENUS } from '@/content/menu'
+import { MENU_KEYS } from '@/content/menu'
+import { getMenus } from '@/content/menu/source'
 import { ROUTES } from '@/lib/env'
 import { sanityFetchMetadata } from '@/sanity/lib/live'
 
@@ -46,8 +47,9 @@ export default async function (): Promise<MetadataRoute.Sitemap> {
 		perspective: 'published',
 	})) as Record<string, MetadataRoute.Sitemap>
 
-	// the menu is static data (src/content/menu), not Sanity
+	// menus come from Sanity once synced, else the built-in menu (src/content/menu/source.ts)
 	const base = process.env.NEXT_PUBLIC_BASE_URL
+	const MENUS = await getMenus()
 	const menus: MetadataRoute.Sitemap = MENU_KEYS.flatMap((key) => [
 		{ url: `${base}/menu/${key}`, priority: 0.9 },
 		...MENUS[key].categories.map((c) => ({ url: `${base}/menu/${key}/${c.id}`, priority: 0.7 })),

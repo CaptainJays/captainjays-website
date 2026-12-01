@@ -27,9 +27,9 @@ async function CachedFooter({ perspective, stega }: DynamicFetchOptions) {
 	const endpoint = stegaClean(newsletter?.endpoint)
 
 	const apps = [
-		site?.appStoreUrl && { href: site.appStoreUrl, label: 'iOS', long: 'App Store', Icon: AppleIcon },
-		site?.googlePlayUrl && { href: site.googlePlayUrl, label: 'Android', long: 'Google Play', Icon: AndroidIcon },
-	].filter(Boolean) as { href: string; label: string; long: string; Icon: typeof AppleIcon }[]
+		site?.appStoreUrl && { href: site.appStoreUrl, label: 'iOS', pre: 'Download on the', long: 'App Store', Icon: AppleIcon },
+		site?.googlePlayUrl && { href: site.googlePlayUrl, label: 'Android', pre: 'Get it on', long: 'Google Play', Icon: AndroidIcon },
+	].filter(Boolean) as { href: string; label: string; pre: string; long: string; Icon: typeof AppleIcon }[]
 
 	return (
 		<footer className="hp-footer">
@@ -67,10 +67,13 @@ async function CachedFooter({ perspective, stega }: DynamicFetchOptions) {
 							</div>
 							{apps.length > 0 && (
 								<div className="hp-footer__apps">
-									{apps.map(({ href, long, Icon }) => (
+									{apps.map(({ href, pre, long, Icon }) => (
 										<a key={long} href={href} target="_blank" rel="noopener">
-											<Icon size={20} />
-											{long}
+											<Icon size={24} />
+											<span className="hp-footer__app-text">
+												<small>{pre}</small>
+												{long}
+											</span>
 											<span className="sr-only">(opens in new tab)</span>
 										</a>
 									))}

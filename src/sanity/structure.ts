@@ -1,10 +1,59 @@
-import { structureTool } from 'sanity/structure'
+import { IoFastFoodOutline } from 'react-icons/io5'
+import { structureTool, type StructureBuilder } from 'sanity/structure'
+import { ThListIcon } from '@sanity/icons/ThList'
 import { DocumentIcon } from '@sanity/icons/Document'
 import { EarthGlobeIcon } from '@sanity/icons/EarthGlobe'
 import { EmptyIcon } from '@sanity/icons/Empty'
 import { apiVersion } from './env'
 import { singleton } from './lib/builders'
 import { pageDirectoriesListItem } from './lib/page-directories'
+
+/**
+ * Menu → Fried / Fresh Market → its categories (in menu order) → that category's items.
+ * Opening a category shows its items first and its own settings second; "New" in either
+ * list starts the document already filed in that menu / category.
+ */
+function menuListItem(S: StructureBuilder, menu: 'fried' | 'fresh' | 'home', title: string) {
+	return S.listItem()
+		.id(`menu-${menu}`)
+		.title(title)
+		.icon(ThListIcon)
+		.child(
+			S.documentTypeList('menu.category')
+				.title(`${title}: categories`)
+				.apiVersion(apiVersion)
+				.filter('_type == "menu.category" && menu == $menu')
+				.params({ menu })
+				.defaultOrdering([{ field: 'sortOrder', direction: 'asc' }])
+				.initialValueTemplates([S.initialValueTemplateItem('menu.category-in-menu', { menu })])
+				.child((categoryId) =>
+					S.list()
+						.title('Category')
+						.items([
+							S.listItem()
+								.id('items')
+								.title('Items')
+								.icon(IoFastFoodOutline)
+								.child(
+									S.documentTypeList('menu.item')
+										.title('Items')
+										.apiVersion(apiVersion)
+										.filter('_type == "menu.item" && category._ref == $categoryId')
+										.params({ categoryId })
+										.defaultOrdering([{ field: 'sortOrder', direction: 'asc' }])
+										.initialValueTemplates([
+											S.initialValueTemplateItem('menu.item-in-category', { categoryId }),
+										]),
+								),
+							S.listItem()
+								.id('settings')
+								.title('Category settings')
+								.icon(ThListIcon)
+								.child(S.document().schemaType('menu.category').documentId(categoryId)),
+						]),
+				),
+		)
+}
 
 // https://www.sanity.io/docs/structure-builder-cheat-sheet
 export default structureTool({
@@ -23,24 +72,19 @@ export default structureTool({
 
 				S.divider().title('Restaurant'),
 				S.listItem()
-					.title('Fried Menu')
+					.title('Menu')
+					.icon(IoFastFoodOutline)
 					.child(
-						S.documentList()
-							.title('Fried Menu — categories')
-							.apiVersion(apiVersion)
-							.filter('_type == "menu.category" && menu == "fried"')
-							.defaultOrdering([{ field: 'sortOrder', direction: 'asc' }]),
+						S.list()
+							.title('Menu')
+							.items([
+								menuListItem(S, 'fried', 'Fried Menu'),
+								menuListItem(S, 'fresh', 'Fresh Market Menu'),
+								menuListItem(S, 'home', 'Homepage picks'),
+								S.divider(),
+								S.documentTypeListItem('menu.item').title('All menu items (search)'),
+							]),
 					),
-				S.listItem()
-					.title('Fresh Market Menu')
-					.child(
-						S.documentList()
-							.title('Fresh Market — categories')
-							.apiVersion(apiVersion)
-							.filter('_type == "menu.category" && menu == "fresh"')
-							.defaultOrdering([{ field: 'sortOrder', direction: 'asc' }]),
-					),
-				S.documentTypeListItem('menu.item').title('All menu items'),
 				S.documentTypeListItem('location').title('Locations'),
 
 				S.divider().title('Blog'),

@@ -1,9 +1,10 @@
 import { FRESH_CATEGORIES } from './fresh'
-import { FRIED_CATEGORIES, MENU_IMAGES } from './fried.generated'
-import type { MenuCategory, MenuItem, MenuKey } from './types'
+import { FRESH_IMAGES } from './fresh-images'
+import { FRIED_CATEGORIES, MENU_IMAGES as FRIED_IMAGES } from './fried.generated'
+import type { Menu, MenuCategory, MenuItem, MenuKey } from './types'
 
 export type * from './types'
-export { MENU_IMAGES }
+export const MENU_IMAGES = { ...FRIED_IMAGES, ...FRESH_IMAGES }
 
 const FRIED_BLURBS: Record<string, string> = {
 	specials: 'This week’s best deals, from wing dings to feasts for the whole crew.',
@@ -66,10 +67,8 @@ const EXTRA_FRIED: Record<string, MenuItem[]> = {
 	drinks: [{ id: 'lemonade-kool-aid', name: 'Lemonade & Kool-Aid' }],
 }
 
-export const MENUS: Record<
-	MenuKey,
-	{ key: MenuKey; title: string; short: string; tagline: string; description: string; categories: MenuCategory[] }
-> = {
+/** Built-in menus: the source for the one-time Sanity sync, and the fallback before it has run. */
+export const MENUS: Record<MenuKey, Menu> = {
 	fried: {
 		key: 'fried',
 		title: 'Fried Menu',
@@ -100,5 +99,5 @@ export const MENU_KEYS = Object.keys(MENUS) as MenuKey[]
 
 export const isMenuKey = (value: string): value is MenuKey => value in MENUS
 
-/** Where every "Order now" button goes. */
-export const ORDER_HREF = '/locations'
+/** Where every "Order now" button goes: the store picker. */
+export const ORDER_HREF = '/order'

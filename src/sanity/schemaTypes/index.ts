@@ -135,8 +135,26 @@ export const schema: SchemaPluginOptions = {
 		blogNewsroom,
 	],
 
-	templates: (templates) =>
-		templates.filter(({ schemaType }) => !singletonTypes.includes(schemaType)),
+	templates: (templates) => [
+		...templates.filter(({ schemaType }) => !singletonTypes.includes(schemaType)),
+		// "New" inside Menu → <menu> → <category> starts the doc already filed in the right place
+		{
+			id: 'menu.category-in-menu',
+			title: 'Menu category',
+			schemaType: 'menu.category',
+			parameters: [{ name: 'menu', type: 'string' }],
+			value: ({ menu }: { menu: string }) => ({ menu }),
+		},
+		{
+			id: 'menu.item-in-category',
+			title: 'Menu item',
+			schemaType: 'menu.item',
+			parameters: [{ name: 'categoryId', type: 'string' }],
+			value: ({ categoryId }: { categoryId: string }) => ({
+				category: { _type: 'reference', _ref: categoryId },
+			}),
+		},
+	],
 }
 
 const singletonTypes = ['site']

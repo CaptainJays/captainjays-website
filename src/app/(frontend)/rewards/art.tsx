@@ -1,7 +1,7 @@
-/* Hand-drawn style illustrations for the Rewards page (Lions blue, silver, black, white + kraft tan). */
+/* Hand-drawn style illustrations for the Rewards page (royal blue, silver, black, white + kraft tan). */
 
 const INK = '#111418'
-const BLUE = '#0076b6'
+const BLUE = '#1e22aa'
 const SILVER = '#b0b7bc'
 const TAN = '#e8d2a6'
 const W = 3
@@ -52,7 +52,7 @@ function WheelParts() {
 }
 
 /** Full Captain Jay's helm (same drawing as the footer half-wheel), radius ≈ 200 units, centered */
-export function HelmGroup({ fill = '#faac30', outline = '#2a211c', hub = '#fcc917' }: { fill?: string; outline?: string | null; hub?: string }) {
+export function HelmGroup({ fill = '#faac30', outline = '#2a211c', hub = '#ffb81c' }: { fill?: string; outline?: string | null; hub?: string }) {
 	return (
 		<g>
 			{outline && (
@@ -80,7 +80,7 @@ export function Helm({ className, fill, outline, hub }: { className?: string; fi
 function WheelInline({ color, stroke: _stroke }: { color: string; stroke?: number }) {
 	return (
 		<g transform="scale(.24)">
-			<HelmGroup fill={color} outline={color === '#fff' ? null : '#111418'} hub={color === '#fff' ? '#0076b6' : '#fff'} />
+			<HelmGroup fill={color} outline={color === '#fff' ? null : '#111418'} hub={color === '#fff' ? '#1e22aa' : '#fff'} />
 		</g>
 	)
 }
@@ -109,7 +109,7 @@ export function IconFriesBag() {
 				{/* bag */}
 				<path d="M34 52 L118 52 L110 140 Q76 146 42 140 Z" fill={TAN} />
 				<path d="M34 52 L118 52 L116 64 Q76 70 36 64 Z" fill="#d8bd86" />
-				<text x="76" y="104" textAnchor="middle" fontFamily="var(--font-figtree)" fontSize="22" fill={INK} stroke="none">
+				<text x="76" y="104" textAnchor="middle" fontFamily="var(--font-brand-sign)" fontSize="22" fill={INK} stroke="none">
 					FRIES
 				</text>
 				{/* lemon wedge */}
@@ -188,7 +188,7 @@ export function IconVip() {
 				<g transform="rotate(-14 80 80)">
 					<rect x="14" y="46" width="132" height="76" rx="14" fill="#dfe3e6" />
 					<rect x="22" y="54" width="116" height="60" rx="9" fill="#f6f7f8" strokeWidth="2" />
-					<text x="56" y="104" textAnchor="middle" fontFamily="var(--font-figtree)" fontSize="38" fill={INK} stroke="none">
+					<text x="56" y="104" textAnchor="middle" fontFamily="var(--font-brand-sign)" fontSize="38" fill={INK} stroke="none">
 						VIP
 					</text>
 				</g>
@@ -272,7 +272,7 @@ export function Badge({
 				</g>
 			</svg>
 			{pts != null && (
-				<span className="absolute bottom-[2%] left-1/2 -translate-x-1/2 rounded-lg bg-white px-3 py-1 font-[family-name:var(--font-figtree)] font-extrabold text-xl leading-none whitespace-nowrap text-[#111418] shadow-[0_4px_12px_-4px_rgb(0_0_0/0.35)] md:text-3xl">
+				<span className="absolute bottom-[2%] left-1/2 -translate-x-1/2 rounded-lg bg-white px-3 py-1 font-[family-name:var(--font-brand-sign)] font-extrabold text-xl leading-none whitespace-nowrap text-[#111418] shadow-[0_4px_12px_-4px_rgb(0_0_0/0.35)] md:text-3xl">
 					{pts} PTS
 				</span>
 			)}
@@ -323,7 +323,7 @@ export const Glyph = {
 		</>
 	),
 	fivefive: (
-		<text x="0" y="16" textAnchor="middle" fontFamily="var(--font-figtree)" fontSize="50" fill="#fff" stroke="none">
+		<text x="0" y="16" textAnchor="middle" fontFamily="var(--font-brand-sign)" fontSize="50" fill="#fff" stroke="none">
 			5/5
 		</text>
 	),
@@ -351,7 +351,7 @@ export function RewardsScreen({ wheelClass }: { wheelClass?: string }) {
 					key={r}
 					d={burstPath(26, r, r - 34)}
 					transform="translate(150 310)"
-					fill={['#0b2f4a', '#0076b6', '#7cc4ec', '#00507d'][i]}
+					fill={['#0e1040', '#1e22aa', '#9a9deb', '#161a85'][i]}
 				/>
 			))}
 			<path d={burstPath(26, 150, 128)} transform="translate(150 310)" fill="#e9eef1" />
@@ -361,7 +361,7 @@ export function RewardsScreen({ wheelClass }: { wheelClass?: string }) {
 					<WheelInline color={BLUE} stroke={6} />
 				</g>
 			</g>
-			<g fill={INK} fontFamily="var(--font-figtree)" textAnchor="middle">
+			<g fill={INK} fontFamily="var(--font-brand-sign)" textAnchor="middle">
 				<text fontSize="25" fontWeight="800" letterSpacing="1">
 					<textPath href="#seal-arc-top" startOffset="50%">
 						CAPTAIN JAY’S
