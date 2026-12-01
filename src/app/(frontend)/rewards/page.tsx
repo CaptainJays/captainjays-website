@@ -271,16 +271,22 @@ export default function RewardsPage() {
 			</section>
 
 			{/* ───────── best way: in the app ───────── */}
-			<section data-progress className={css.app}>
-				<div className={css.appArt}>
+			{/* the phone stands up as the section scrolls in: CSS scroll-driven, see .appStage */}
+			<section className={css.app}>
+				<div className={css.appStage}>
+					<div aria-hidden className={css.appRows}>
+						<p className={css.appRow}>Order ahead · Earn points · Order ahead · Earn points ·</p>
+						<p className={css.appRow}>Free food · Captain Jay’s app · Free food · Captain Jay’s app ·</p>
+					</div>
+					<div aria-hidden className={css.appDisc} />
 					<img
-						src={`${IMG}/app-scene.webp`}
-						alt="The Captain Jay's app leaning on a Surf & Turf Feast"
-						width={1110}
-						height={670}
+						src={`${IMG}/app-phone.webp`}
+						alt="The Captain Jay's app Rewards screen"
+						width={640}
+						height={1227}
 						loading="lazy"
-						data-parallax="0.05"
-						className={css.appScene}
+						decoding="async"
+						className={css.appPhone}
 					/>
 				</div>
 				<div className={css.appCopy}>

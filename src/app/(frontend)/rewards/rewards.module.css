@@ -643,13 +643,13 @@
 /* ───────── app ───────── */
 
 .app {
-	--p: 0.5;
 	display: grid;
 	align-items: center;
 	gap: 1rem;
 	background: #fff;
 	padding-block: clamp(3rem, 6vw, 6rem);
-	overflow: hidden;
+	/* clip, not hidden: hidden makes this a scroll container and freezes the phone's scroll timeline */
+	overflow: clip;
 
 	@media (width >= 64rem) {
 		grid-template-columns: 1.4fr 1fr;
@@ -658,16 +658,113 @@
 }
 
 /* one photo: the meal lies flat, the real app phone leans on it (Chipotle's burrito + phone) */
-.appArt {
-	width: 100%;
+/* ---------- app moment: the phone stands up as you scroll in ----------
+   CSS scroll-driven animations (transform/opacity only, run off the main thread).
+   No support or reduced motion: everything simply sits in its final position. */
+.appStage {
+	position: relative;
+	display: grid;
+	place-items: center;
+	min-height: clamp(26rem, 52vw, 40rem);
+	overflow: clip;
+	view-timeline-name: --app;
+}
+.appRows {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	align-content: center;
+	gap: 0.5rem;
+	pointer-events: none;
+	user-select: none;
+}
+.appRow {
+	width: max-content;
+	font-family: var(--f-display);
+	font-weight: 800;
+	font-size: clamp(3rem, 2rem + 4vw, 6.5rem);
+	line-height: 1;
+	text-transform: uppercase;
+	white-space: nowrap;
+	color: #f0f1f6;
+}
+.appRow + .appRow {
+	margin-left: -40%;
+}
+.appDisc {
+	position: absolute;
+	width: min(72%, 30rem);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: var(--gold, #ffb81c);
+}
+.appPhone {
+	position: relative;
+	width: clamp(11.5rem, 20vw, 17rem);
+	height: auto;
+	filter: drop-shadow(0 36px 36px rgb(14 16 64 / 0.35));
+	transform-origin: 50% 85%;
 }
 
-.appScene {
-	display: block;
-	width: 106%;
-	max-width: none;
-	height: auto;
-	margin-left: -6%;
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.appPhone,
+		.appDisc,
+		.appRow {
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: --app;
+		}
+		.appPhone {
+			animation-name: appPhoneUp;
+			animation-range: entry 5% cover 50%;
+		}
+		.appDisc {
+			animation-name: appDiscIn;
+			animation-range: entry 0% cover 45%;
+		}
+		.appRow {
+			animation-name: appRowLeft;
+			animation-range: cover 0% cover 100%;
+		}
+		.appRow + .appRow {
+			animation-name: appRowRight;
+		}
+	}
+}
+@keyframes appPhoneUp {
+	from {
+		opacity: 0.4;
+		transform: perspective(1400px) rotateX(38deg) translateY(14%) scale(0.82);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+@keyframes appDiscIn {
+	from {
+		transform: scale(0.5);
+	}
+	to {
+		transform: none;
+	}
+}
+@keyframes appRowLeft {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-22%);
+	}
+}
+@keyframes appRowRight {
+	from {
+		transform: translateX(-22%);
+	}
+	to {
+		transform: translateX(0);
+	}
 }
 
 .appCopy {
