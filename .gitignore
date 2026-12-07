@@ -57,3 +57,6 @@ dist/
 
 # private research (CAVA clone, screenshots, plans) - never publish
 /docs/research/
+
+# design reference assets (local only, never publish)
+/Desgin & Images/

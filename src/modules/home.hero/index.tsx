@@ -3,6 +3,9 @@ import { Module } from '@/modules'
 import { urlFor } from '@/sanity/lib/image'
 import type { Cta } from '@/sanity/types'
 import SanityLink, { type SanityLinkType } from '@/ui/sanity-link'
+import HeroSlides from './slides'
+
+type Graphic = { _key: string; image?: any; background?: string; ctas?: Cta[] }
 
 export default function ({
 	heading,
@@ -10,6 +13,8 @@ export default function ({
 	ctas,
 	image,
 	mobileImage,
+	video,
+	graphics,
 	sticker,
 	...props
 }: {
@@ -18,6 +23,8 @@ export default function ({
 	ctas?: Cta[]
 	image?: any
 	mobileImage?: any
+	video?: { url?: string; mimeType?: string } | null
+	graphics?: Graphic[]
 	sticker?: string
 	_key?: string
 	_type?: string
@@ -25,8 +32,7 @@ export default function ({
 	const cta = ctas?.[0]
 	const alt = stegaClean(image?.alt) ?? ''
 
-	const src = (img: any, w: number) =>
-		urlFor(img).width(w).auto('format').quality(75).url()
+	const src = (img: any, w: number) => urlFor(img).width(w).auto('format').quality(75).url()
 	const srcSet = (img: any, widths: number[]) => widths.map((w) => `${src(img, w)} ${w}w`).join(', ')
 
 	// art-directed <picture>: portrait crop on phones when one is set
@@ -34,41 +40,95 @@ export default function ({
 		? { src: src(image, 1920), srcSet: srcSet(image, [828, 1200, 1600, 1920, 2400]), sizes: '100vw' }
 		: null
 
+	const slides = (graphics ?? []).filter((g) => g.image?.asset)
+	const count = 1 + slides.length
+
 	return (
-		<Module className="hp-hero" {...props}>
-			<div className="hp-hero__media" data-hero-media>
-				{desktop && (
-					<picture>
-						{mobileImage?.asset && (
-							<source media="(max-width: 767px)" srcSet={srcSet(mobileImage, [600, 900, 1200])} sizes="100vw" />
-						)}
-						<img {...desktop} alt={alt} width={2400} height={1260} fetchPriority="high" />
-					</picture>
+		<Module className="hp-hero" data-hero-media {...props}>
+			<div className="hp-hero__slide is-active" data-has-video={video?.url ? '' : undefined}>
+				<div className="hp-hero__media">
+					{desktop && (
+						<picture>
+							{mobileImage?.asset && (
+								<source media="(max-width: 767px)" srcSet={srcSet(mobileImage, [600, 900, 1200])} sizes="100vw" />
+							)}
+							<img {...desktop} alt={alt} width={2400} height={1260} fetchPriority="high" />
+						</picture>
+					)}
+					{video?.url && (
+						<video
+							className="hp-hero__video"
+							autoPlay
+							muted
+							loop
+							playsInline
+							preload="auto"
+							poster={desktop?.src}
+							aria-hidden="true"
+							tabIndex={-1}
+						>
+							<source src={video.url} type={stegaClean(video.mimeType) || 'video/mp4'} />
+						</video>
+					)}
+				</div>
+
+				{sticker && (
+					<p className="hp-hero__sticker" aria-hidden="true">
+						{sticker}
+					</p>
 				)}
-			</div>
 
-			{sticker && (
-				<p className="hp-hero__sticker" aria-hidden="true">
-					{sticker}
-				</p>
-			)}
-
-			<div className="hp-hero__content">
-				<div className="hp-wrap">
-					<h1 className="hp-hero__heading">
-						<span>{heading}</span>
-					</h1>
-					{text && (
-						<p className="hp-hero__sub">
-							<span>{text}</span>
-						</p>
-					)}
-					{cta?.link && (
-						<SanityLink link={cta.link as SanityLinkType} className="hp-btn hp-btn--primary hp-btn--lg" />
-					)}
+				<div className="hp-hero__content">
+					<div className="hp-wrap">
+						<h1 className="hp-hero__heading">
+							<span>{heading}</span>
+						</h1>
+						{text && (
+							<p className="hp-hero__sub">
+								<span>{text}</span>
+							</p>
+						)}
+						{cta?.link && (
+							<SanityLink link={cta.link as SanityLinkType} className="hp-btn hp-btn--primary hp-btn--lg" />
+						)}
+					</div>
 				</div>
 			</div>
 
+			{slides.map((g) => {
+				const gCta = g.ctas?.[0] ?? cta
+				const bg = stegaClean(g.background)
+				return (
+					<div
+						key={g._key}
+						className="hp-hero__slide hp-hero__slide--graphic"
+						style={{ '--slide-bg': /^#[0-9a-f]{6}$/i.test(bg ?? '') ? bg : '#ffffff' } as React.CSSProperties}
+						aria-hidden="true"
+						inert
+					>
+						<img
+							className="hp-hero__graphic"
+							src={src(g.image, 1200)}
+							srcSet={srcSet(g.image, [600, 900, 1200, 1600])}
+							sizes="(max-width: 767px) 92vw, 760px"
+							alt={stegaClean(g.image?.alt) ?? ''}
+							width={g.image.asset?.metadata?.dimensions?.width ?? 1000}
+							height={g.image.asset?.metadata?.dimensions?.height ?? 1000}
+							loading="lazy"
+							decoding="async"
+						/>
+						{gCta?.link && (
+							<div className="hp-hero__content">
+								<div className="hp-wrap">
+									<SanityLink link={gCta.link as SanityLinkType} className="hp-btn hp-btn--primary hp-btn--lg" />
+								</div>
+							</div>
+						)}
+					</div>
+				)
+			})}
+
+			{count > 1 && <HeroSlides count={count} />}
 		</Module>
 	)
 }

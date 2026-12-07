@@ -22,6 +22,13 @@ export default defineModule({
 						defineField({ name: 'label', type: 'string', validation: (Rule) => Rule.required().max(24) }),
 						defineField({ name: 'text', description: 'Slides up on hover.', type: 'text', rows: 2 }),
 						photo('image', { description: 'Tall photo (about 3:5).', validation: (Rule: any) => Rule.required() }),
+						defineField({
+							name: 'showWhole',
+							title: 'Show the whole image',
+							description: 'For finished graphics with words in them: shows the image uncropped at the top of the card instead of filling it.',
+							type: 'boolean',
+							initialValue: false,
+						}),
 						defineField({ name: 'link', type: 'link', validation: (Rule) => Rule.required() }),
 					],
 					preview: { select: { title: 'label', subtitle: 'text', media: 'image' } },

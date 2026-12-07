@@ -6,6 +6,8 @@ export const HOME_HERO_QUERY = groq`
 	_type == 'home.hero' => {
 		image{ ..., asset-> },
 		mobileImage{ ..., asset-> },
-		ctas[]{ ..., link{ ${LINK_QUERY} } }
+		ctas[]{ ..., link{ ${LINK_QUERY} } },
+		'video': video.asset->{ url, mimeType },
+		graphics[]{ ..., image{ ..., asset-> }, ctas[]{ ..., link{ ${LINK_QUERY} } } }
 	}
 `

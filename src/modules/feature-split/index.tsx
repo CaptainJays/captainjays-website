@@ -6,12 +6,12 @@ import CTAList from '@/ui/cta-list'
 import Img from '@/ui/img'
 
 const TONES = {
-	cream: { band: 'bg-cream text-navy', step: 'bg-seafoam text-navy', chip: 'bg-seafoam-deep text-white' },
+	cream: { band: 'bg-transparent text-navy', step: 'bg-seafoam text-navy', chip: 'bg-seafoam-deep text-white' },
 	seafoam: { band: 'bg-seafoam text-navy', step: 'bg-navy text-white', chip: 'bg-navy text-white' },
 	blue: { band: 'bg-blue text-white on-dark', step: 'bg-gold text-navy', chip: 'bg-white text-blue' },
 	navy: { band: 'bg-navy text-white on-dark', step: 'bg-gold text-navy', chip: 'bg-gold text-navy' },
 	gold: { band: 'bg-gold text-navy', step: 'bg-navy text-white', chip: 'bg-navy text-white' },
-	white: { band: 'bg-white text-navy', step: 'bg-blue text-white', chip: 'bg-blue text-white' },
+	white: { band: 'bg-transparent text-navy', step: 'bg-blue text-white', chip: 'bg-blue text-white' },
 } as const
 
 export default function ({

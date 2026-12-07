@@ -10,7 +10,8 @@ export default defineModule({
 	icon: TfiLayoutMediaOverlayAlt,
 	groups: [{ name: 'content', default: true }],
 	fields: [
-		photo('image', { description: 'Wide photo (about 2.4:1).', validation: (Rule: any) => Rule.required(), group: 'content' }),
+		photo('image', { description: 'Wide photo (about 2.4:1). With a second photo, this one keeps its own shape (a tall storefront works).', validation: (Rule: any) => Rule.required(), group: 'content' }),
+		photo('secondImage', { title: 'Second photo', description: 'Optional. Shown beside the first photo, filling the rest of the row.', group: 'content' }),
 		defineField({ name: 'eyebrow', type: 'string', group: 'content' }),
 		defineField({ name: 'heading', type: 'string', validation: (Rule) => Rule.required(), group: 'content' }),
 		defineField({ name: 'text', type: 'text', rows: 2, group: 'content' }),

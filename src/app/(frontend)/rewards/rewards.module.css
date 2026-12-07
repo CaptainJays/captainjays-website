@@ -14,7 +14,7 @@
 	--f-sign: var(--font-brand-sign), 'Helvetica Neue', Arial, sans-serif;
 	--f-body: var(--font-hanken), 'Helvetica Neue', Arial, sans-serif;
 
-	background: var(--cream);
+	background: transparent; /* nautical backdrop shows through */
 	color: var(--ink);
 	font-family: var(--f-body);
 }
@@ -151,7 +151,7 @@
 	flex-direction: column;
 	justify-content: center;
 	padding: calc(var(--header-height) + 3rem) clamp(1.25rem, 5vw, 5rem) 3rem;
-	background: var(--cream);
+	background: transparent;
 	position: relative;
 	z-index: 1;
 }
@@ -343,7 +343,7 @@
 /* ───────── sections ───────── */
 
 .white {
-	background: #fff;
+	background: transparent; /* cream page + nautical backdrop, same as every page */
 	padding-block: clamp(4rem, 8vw, 7rem);
 }
 
@@ -415,10 +415,6 @@
 
 .extras {
 	padding-block: clamp(4rem, 8vw, 6.5rem);
-	background-color: #f2f3f4;
-	background-image: radial-gradient(circle, #c9ced2 2.5px, transparent 3px);
-	background-size: 120px 120px;
-	background-position: 60px 30px;
 	overflow: hidden;
 }
 
@@ -646,7 +642,6 @@
 	display: grid;
 	align-items: center;
 	gap: 1rem;
-	background: #fff;
 	padding-block: clamp(3rem, 6vw, 6rem);
 	/* clip, not hidden: hidden makes this a scroll container and freezes the phone's scroll timeline */
 	overflow: clip;
@@ -667,6 +662,8 @@
 	place-items: center;
 	min-height: clamp(26rem, 52vw, 40rem);
 	overflow: clip;
+	/* soft floor: phone + its shadow fade out instead of a hard clipped edge */
+	mask-image: linear-gradient(to bottom, #000 82%, transparent);
 	view-timeline-name: --app;
 }
 .appRows {
@@ -939,7 +936,7 @@
 /* ───────── faq ───────── */
 
 .faq {
-	background: var(--cream);
+	background: transparent;
 	padding-block: clamp(4rem, 8vw, 7rem);
 }
 

@@ -31,7 +31,8 @@ export default function ({
 				className="max-md:p-ch max-md:bg-current/5"
 			/>
 
-			<article className="prose mx-auto w-full max-w-3xl">
+			{/* long-form reading: headings step down from the display sizes used in section headers */}
+			<article className="prose mx-auto w-full max-w-3xl [&_h2]:mt-12 [&_h2]:text-[clamp(1.75rem,1.45rem+1.2vw,2.5rem)] [&_h3]:mt-8 [&_h3]:text-[clamp(1.3rem,1.15rem+0.5vw,1.6rem)]">
 				<PortableText
 					value={content ?? []}
 					components={{

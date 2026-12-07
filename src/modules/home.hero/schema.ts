@@ -1,4 +1,4 @@
-import { defineField } from 'sanity'
+import { defineArrayMember, defineField } from 'sanity'
 import { TfiLayoutMediaCenterAlt } from 'react-icons/tfi'
 import defineModule from '@/sanity/schemaTypes/fragments/define-module'
 import { photo } from '@/sanity/schemaTypes/fragments/home-fields'
@@ -21,6 +21,40 @@ export default defineModule({
 		defineField({ name: 'ctas', title: 'Button', type: 'array', of: [{ type: 'cta' }], validation: (Rule) => Rule.max(1), group: 'content' }),
 		photo('image', { description: 'Full-bleed photo, at least 2400px wide.', validation: (Rule: any) => Rule.required(), group: 'content' }),
 		photo('mobileImage', { description: 'Optional portrait crop for phones.', group: 'content' }),
+		defineField({
+			name: 'video',
+			title: 'Background video',
+			description: 'Optional silent loop behind the text (MP4, 1080p, under 8 MB). The photo above is shown while it loads, so use a frame from the video.',
+			type: 'file',
+			options: { accept: 'video/mp4,video/webm' },
+			group: 'content',
+		}),
+		defineField({
+			name: 'graphics',
+			title: 'Extra slides (finished graphics)',
+			description: 'Campaign artwork with the words already in it, e.g. a square promo. Shown whole, never cropped, after the main slide.',
+			type: 'array',
+			group: 'content',
+			validation: (Rule) => Rule.max(4),
+			of: [
+				defineArrayMember({
+					name: 'heroGraphic',
+					type: 'object',
+					fields: [
+						photo('image', { description: 'Square or landscape artwork.', validation: (Rule: any) => Rule.required() }),
+						defineField({
+							name: 'background',
+							description: 'Fill behind the artwork, matching its own background (hex, e.g. #ffffff).',
+							type: 'string',
+							initialValue: '#ffffff',
+							validation: (Rule) => Rule.regex(/^#[0-9a-fA-F]{6}$/, { name: 'hex colour' }),
+						}),
+						defineField({ name: 'ctas', title: 'Button', type: 'array', of: [{ type: 'cta' }], validation: (Rule) => Rule.max(1) }),
+					],
+					preview: { select: { title: 'image.alt', media: 'image' }, prepare: ({ title, media }) => ({ title: title || 'Graphic slide', media }) },
+				}),
+			],
+		}),
 		defineField({
 			name: 'sticker',
 			description: 'Optional tag, e.g. “Limited time!”',

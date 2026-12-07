@@ -27,7 +27,8 @@ export default function ({
 			{Tag !== 'h1' && (
 				<a
 					href={`#${id}`}
-					className="text-primary ml-ch inline-block pointer-fine:not-group-hover:invisible"
+					className="text-primary ml-ch inline-block opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+					aria-label="Link to this section"
 				>
 					#
 				</a>

@@ -36,7 +36,7 @@ export default function ({
 					const onDark = tone === 'blue' || tone === 'red'
 					return (
 						<div key={slide._key} className="hp-promo__slide" data-tone={tone}>
-							<div className={cn('hp-promo__media', slide.studio && 'hp-promo__media--studio')}>
+							<div className="hp-promo__media">
 								<Img
 									image={slide.image}
 									width={1000}

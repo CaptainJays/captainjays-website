@@ -60,6 +60,13 @@ export default function ({
 			placeholder={lqip ? 'blur' : undefined}
 			blurDataURL={lqip}
 			{...props}
+			// keep the editor's hotspot in frame when CSS crops with object-fit: cover
+			style={{
+				...(image.hotspot && {
+					objectPosition: `${Math.round(image.hotspot.x * 100)}% ${Math.round(image.hotspot.y * 100)}%`,
+				}),
+				...props.style,
+			}}
 		/>
 	)
 }

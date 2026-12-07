@@ -5,7 +5,7 @@ import { ArrowIcon } from '@/ui/home/icons'
 import Img from '@/ui/img'
 import SanityLink, { type SanityLinkType } from '@/ui/sanity-link'
 
-type Card = { _key: string; label?: string; text?: string; image?: any; link?: SanityLinkType }
+type Card = { _key: string; label?: string; text?: string; image?: any; showWhole?: boolean; link?: SanityLinkType }
 
 export default function ({
 	heading,
@@ -37,7 +37,7 @@ export default function ({
 								>
 									<span className="sr-only">{stegaClean(card.label)}</span>
 								</SanityLink>
-								<div className="hp-bento-card__image">
+								<div className={card.showWhole ? 'hp-bento-card__image hp-bento-card__image--whole' : 'hp-bento-card__image'}>
 									<Img image={card.image} width={800} sizes="(max-width: 767px) 85vw, 33vw" alt={stegaClean(card.image?.alt) ?? ''} loading="lazy" />
 								</div>
 								<div className="hp-bento-card__panel">

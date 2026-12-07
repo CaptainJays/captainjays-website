@@ -10,8 +10,8 @@ import ScrollRowButtons from '@/ui/scroll-row-buttons'
 
 const TONES = {
 	blue: 'bg-blue text-white on-dark',
-	cream: 'bg-cream text-navy',
-	white: 'bg-white text-navy',
+	cream: 'bg-transparent text-navy', // cream page + nautical backdrop
+	white: 'bg-transparent text-navy',
 } as const
 
 export default async function ({

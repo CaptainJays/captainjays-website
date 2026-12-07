@@ -14,7 +14,7 @@
 	--color-gold: #ffb81c; /* logo gold */
 	--color-gold-deep: #e5a000;
 	--color-red: #c8102e;
-	--color-cream: #fff6e5;
+	--color-cream: #fff8e8; /* one cream sitewide (= --hp-cream) */
 	--color-seafoam: #7fc8c2;
 	--color-seafoam-deep: #1d5f59;
 	--color-mist: #eeeffb;
@@ -169,6 +169,35 @@
 
 	cite {
 		font-style: normal;
+	}
+
+	/*
+	 * Nautical line-art backdrop (wheel, shrimp, fish, anchor).
+	 * One fixed layer behind the whole site: it shows through every transparent
+	 * section and is covered by solid ones (hero photos, blue bands, cards).
+	 * The tile is a mask, so colour + strength live here, not in the SVG.
+	 * Regenerate the tile: bun scripts/build-nautical-pattern.mjs
+	 */
+	body::before {
+		content: '';
+		position: fixed;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		background-color: var(--nautical-ink, var(--color-blue));
+		opacity: var(--nautical-strength, 0.085);
+		--nautical-tile: 1000px;
+		/* the wheel sits at x = 64% of the tile: shift so it lands mid-screen at every width */
+		mask: url('/images/nautical/pattern.svg') calc(50vw - var(--nautical-tile) * 0.64) 0 / var(--nautical-tile)
+			repeat;
+
+		@media (width < 48rem) {
+			--nautical-tile: 600px;
+		}
+
+		@media print {
+			display: none;
+		}
 	}
 }
 

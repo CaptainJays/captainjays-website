@@ -9,7 +9,7 @@ const TONES = {
 	blue: 'bg-blue text-white on-dark',
 	gold: 'bg-gold text-navy',
 	red: 'bg-red text-white on-dark',
-	cream: 'bg-cream text-navy',
+	cream: 'bg-transparent text-navy', // cream page + nautical backdrop
 } as const
 
 type Card = {
