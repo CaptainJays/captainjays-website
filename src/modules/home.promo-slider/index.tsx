@@ -1,69 +1,55 @@
 import { stegaClean } from 'next-sanity'
-import { cn } from '@/lib/utils'
 import { Module } from '@/modules'
 import type { Cta } from '@/sanity/types'
 import Img from '@/ui/img'
 import SanityLink, { type SanityLinkType } from '@/ui/sanity-link'
-import Track from './track'
 
-type Slide = {
+type Card = {
 	_key: string
 	image?: any
-	studio?: boolean
-	eyebrow?: string
 	heading?: string
 	text?: string
 	ctas?: Cta[]
-	tone?: string
 }
 
+/** Flat split cards (words left, photo right, one button), side by side. Nothing slides. */
 export default function ({
 	slides,
 	...props
 }: {
-	slides?: Slide[]
+	slides?: Card[]
 	_key?: string
 	_type?: string
 }) {
 	if (!slides?.length) return null
 
 	return (
-		<Module className="hp-promo" {...props}>
-			<Track label="Promotions">
-				{slides.map((slide) => {
-					const cta = slide.ctas?.[0]
-					const tone = stegaClean(slide.tone) || 'gold'
-					const onDark = tone === 'blue' || tone === 'red'
+		<Module className="hp-pcards" {...props}>
+			<ul className="hp-wrap hp-pcards__list" role="list">
+				{slides.map((card) => {
+					const cta = card.ctas?.[0]
 					return (
-						<div key={slide._key} className="hp-promo__slide" data-tone={tone}>
-							<div className="hp-promo__media">
-								<Img
-									image={slide.image}
-									width={1000}
-									sizes="(max-width: 767px) 85vw, 40vw"
-									alt={stegaClean(slide.image?.alt) ?? ''}
-									draggable={false}
-								/>
-							</div>
-							<div className="hp-promo__copy">
-								{slide.eyebrow && <p className="hp-promo__eyebrow">{slide.eyebrow}</p>}
-								<h2 className="hp-serif">{slide.heading}</h2>
-								{slide.text && <p className="hp-body">{slide.text}</p>}
+						<li key={card._key} className="hp-pcard">
+							<div className="hp-pcard__copy">
+								<h2 className="hp-pcard__title">{card.heading}</h2>
+								{card.text && <p className="hp-pcard__text">{card.text}</p>}
 								{cta?.link && (
-									<SanityLink
-										link={cta.link as SanityLinkType}
-										className={cn(
-											'hp-btn hp-btn--lg',
-											onDark || tone === 'gold' ? 'hp-btn--secondary' : 'hp-btn--primary',
-										)}
-										draggable={false}
-									/>
+									<SanityLink link={cta.link as SanityLinkType} className="hp-btn hp-btn--primary hp-btn--lg" />
 								)}
 							</div>
-						</div>
+							<div className="hp-pcard__media">
+								<Img
+									image={card.image}
+									width={720}
+									sizes="(max-width: 767px) 100vw, (max-width: 1440px) 25vw, 340px"
+									alt={stegaClean(card.image?.alt) ?? ''}
+									loading="lazy"
+								/>
+							</div>
+						</li>
 					)
 				})}
-			</Track>
+			</ul>
 		</Module>
 	)
 }

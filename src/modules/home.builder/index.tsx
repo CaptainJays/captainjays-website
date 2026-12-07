@@ -1,63 +1,77 @@
-import { Fragment } from 'react'
 import { stegaClean } from 'next-sanity'
 import { Module } from '@/modules'
 import type { Cta } from '@/sanity/types'
-import { Squiggle } from '@/ui/home/icons'
 import Img from '@/ui/img'
 import SanityLink, { type SanityLinkType } from '@/ui/sanity-link'
-import Accordion from './accordion'
 
-type Item = { _key: string; title?: string; text?: string; ctas?: Cta[]; image?: any }
+type Step = { _key: string; title?: string; text?: string; image?: any }
 
+/**
+ * You Buy, We Fry: three open choices side by side, an "or" on each divider.
+ * Step photos are cut-outs (transparent PNG) so the food sits on the page.
+ */
 export default function ({
 	heading,
+	text,
+	ctas,
+	note,
 	items,
 	...props
 }: {
 	heading?: string
-	items?: Item[]
+	text?: string
+	ctas?: Cta[]
+	note?: string
+	items?: Step[]
 	_key?: string
 	_type?: string
 }) {
 	if (!items?.length) return null
-	const id = `build-${props._key}`
+	const id = `ybwf-${props._key}`
+	const cta = ctas?.[0]
 
 	return (
-		<Module className="hp-build" aria-labelledby={`${id}-title`} {...props}>
+		<Module className="hp-ybwf" aria-labelledby={`${id}-title`} {...props}>
 			<div className="hp-wrap">
-				<div className="hp-build__head">
-					<h2 className="hp-build__title" id={`${id}-title`}>
-						{heading}
-					</h2>
-					<Squiggle className="hp-build__squiggle" />
+				<div className="hp-ybwf__head">
+					<div className="hp-ybwf__intro">
+						<h2 className="hp-h2" id={`${id}-title`}>
+							{heading}
+						</h2>
+						{text && <p className="hp-lead">{text}</p>}
+					</div>
+					{cta?.link && (
+						<div className="hp-ybwf__action">
+							<SanityLink link={cta.link as SanityLinkType} className="hp-btn hp-btn--primary hp-btn--lg" />
+							{note && <p className="hp-ybwf__note">{note}</p>}
+						</div>
+					)}
 				</div>
-				<Accordion
-					id={id}
-					titles={items.map((it) => stegaClean(it.title) ?? '')}
-					bodies={items.map((it) => (
-						<Fragment key={it._key}>
-							{it.text && <p className="hp-acc__desc">{it.text}</p>}
-							{it.ctas?.[0]?.link && (
-								<div>
-									<SanityLink link={it.ctas[0].link as SanityLinkType} className="hp-btn hp-btn--primary hp-btn--lg" />
-								</div>
-							)}
-							<div className="hp-acc__image">
-								<Img image={it.image} width={700} sizes="90vw" alt="" loading="lazy" />
+
+				<ol className="hp-ybwf__steps" role="list">
+					{items.map((step, i) => (
+						<li key={step._key} className="hp-ybwf__step">
+							{i > 0 && <span className="hp-ybwf__or">or</span>}
+							<div className="hp-ybwf__media">
+								<Img
+									image={step.image}
+									width={760}
+									sizes="(max-width: 767px) 86vw, 420px"
+									alt={stegaClean(step.image?.alt) ?? ''}
+									loading="lazy"
+									placeholder="empty"
+								/>
 							</div>
-						</Fragment>
+							<h3 className="hp-ybwf__title">
+								<span className="hp-ybwf__num" aria-hidden="true">
+									{i + 1}
+								</span>
+								<span>{step.title}</span>
+							</h3>
+							{step.text && <p className="hp-ybwf__text">{step.text}</p>}
+						</li>
 					))}
-					images={items.map((it) => (
-						<Img
-							key={it._key}
-							image={it.image}
-							width={1100}
-							sizes="(max-width: 1440px) 50vw, 700px"
-							alt={stegaClean(it.image?.alt) ?? ''}
-							loading="lazy"
-						/>
-					))}
-				/>
+				</ol>
 			</div>
 		</Module>
 	)

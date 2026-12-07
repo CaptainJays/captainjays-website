@@ -1,61 +1,60 @@
 import { stegaClean } from 'next-sanity'
-import { cn } from '@/lib/utils'
 import { Module } from '@/modules'
 import type { Cta } from '@/sanity/types'
 import Img from '@/ui/img'
 import SanityLink, { type SanityLinkType } from '@/ui/sanity-link'
 
+/**
+ * Come see us: a store photo, one store search (a plain GET to /locations?q=,
+ * which the locator already reads) and one link to order online.
+ */
 export default function ({
 	image,
-	secondImage,
-	eyebrow,
 	heading,
 	text,
 	ctas,
 	...props
 }: {
 	image?: any
-	secondImage?: any
-	eyebrow?: string
 	heading?: string
 	text?: string
 	ctas?: Cta[]
 	_key?: string
 	_type?: string
 }) {
+	const id = `visit-${props._key}`
 	const cta = ctas?.[0]
 
 	return (
-		<Module className="hp-feature" {...props}>
-			<div className="hp-wrap">
-				{secondImage?.asset ? (
-					<div
-						// a portrait first photo keeps its own shape; two landscape photos split the row evenly
-						className={cn(
-							'hp-feature__media hp-feature__media--pair',
-							(image?.asset?.metadata?.dimensions?.aspectRatio ?? 0.75) >= 1 && 'hp-feature__media--even',
-						)}
-						style={{ '--ar': `${image?.asset?.metadata?.dimensions?.aspectRatio ?? 0.75}` } as React.CSSProperties}
-					>
-						<div>
-							<Img image={image} width={1000} sizes="(max-width: 767px) 100vw, 650px" alt={stegaClean(image?.alt) ?? ''} />
+		<Module className="hp-visit" aria-labelledby={`${id}-title`} {...props}>
+			<div className="hp-wrap hp-visit__grid">
+				<div className="hp-visit__media">
+					<Img image={image} width={1000} sizes="(max-width: 767px) 100vw, 640px" alt={stegaClean(image?.alt) ?? ''} loading="lazy" />
+				</div>
+				<div className="hp-visit__copy">
+					<h2 className="hp-h2" id={`${id}-title`}>
+						{heading}
+					</h2>
+					{text && <p className="hp-lead">{text}</p>}
+					<form className="hp-visit__form" action="/locations" method="get" role="search">
+						<label className="hp-visit__label" htmlFor={`${id}-q`}>
+							ZIP code, city or street
+						</label>
+						<div className="hp-visit__row">
+							<input
+								id={`${id}-q`}
+								className="hp-visit__input"
+								type="search"
+								name="q"
+								enterKeyHint="search"
+								autoComplete="off"
+							/>
+							<button className="hp-btn hp-btn--primary hp-btn--lg" type="submit">
+								Find a store
+							</button>
 						</div>
-						<div>
-							<Img image={secondImage} width={1200} sizes="(max-width: 767px) 100vw, 900px" alt={stegaClean(secondImage?.alt) ?? ''} />
-						</div>
-					</div>
-				) : (
-					<div className="hp-feature__media">
-						<Img image={image} width={1400} sizes="(max-width: 1440px) 100vw, 1312px" alt={stegaClean(image?.alt) ?? ''} />
-					</div>
-				)}
-				<div className="hp-feature__row">
-					<div className="hp-feature__text">
-						{eyebrow && <p className="hp-eyebrow">{eyebrow}</p>}
-						<h2 className="hp-serif">{heading}</h2>
-						{text && <p className="hp-body">{text}</p>}
-					</div>
-					{cta?.link && <SanityLink link={cta.link as SanityLinkType} className="hp-btn hp-btn--secondary hp-btn--lg" />}
+					</form>
+					{cta?.link && <SanityLink link={cta.link as SanityLinkType} className="hp-visit__link" />}
 				</div>
 			</div>
 		</Module>

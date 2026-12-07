@@ -1,54 +1,69 @@
 import { stegaClean } from 'next-sanity'
 import { Module } from '@/modules'
+import { getSite } from '@/sanity/lib/queries'
 import type { Cta } from '@/sanity/types'
+import { AndroidIcon, AppleIcon } from '@/ui/home/icons'
 import Img from '@/ui/img'
 import SanityLink, { type SanityLinkType } from '@/ui/sanity-link'
 
-export default function ({
+/**
+ * Rewards: the one blue band mid-page. The phone breaks out of the top edge;
+ * store buttons come from Site settings (same links as the footer).
+ */
+export default async function ({
 	bigImage,
-	smallImage,
-	eyebrow,
 	heading,
 	text,
 	ctas,
 	...props
 }: {
 	bigImage?: any
-	smallImage?: any
-	eyebrow?: string
 	heading?: string
 	text?: string
 	ctas?: Cta[]
 	_key?: string
 	_type?: string
 }) {
+	// store links are plain settings, so the published copy is enough (no Visual Editing needed)
+	const site = await getSite({ perspective: 'published', stega: false }).catch(() => null)
+	const apps = [
+		site?.appStoreUrl && { href: stegaClean(site.appStoreUrl), pre: 'Download on the', name: 'App Store', Icon: AppleIcon },
+		site?.googlePlayUrl && { href: stegaClean(site.googlePlayUrl), pre: 'Get it on', name: 'Google Play', Icon: AndroidIcon },
+	].filter(Boolean) as { href: string; pre: string; name: string; Icon: typeof AppleIcon }[]
+
 	return (
 		<Module className="hp-rewards" {...props}>
-			<div className="hp-wrap hp-rewards__grid">
-				<div className="hp-rewards__big">
-					<Img image={bigImage} width={900} sizes="(max-width: 767px) 100vw, 50vw" alt={stegaClean(bigImage?.alt) ?? ''} loading="lazy" />
+			<div className="hp-wrap hp-rewards__inner">
+				<div className="hp-rewards__phone">
+					<Img
+						image={bigImage}
+						width={640}
+						sizes="(max-width: 767px) 230px, 360px"
+						alt={stegaClean(bigImage?.alt) ?? ''}
+						loading="lazy"
+						placeholder="empty"
+					/>
 				</div>
-				<div className="hp-rewards__small">
-					<Img image={smallImage} width={900} sizes="(max-width: 767px) 100vw, 50vw" alt={stegaClean(smallImage?.alt) ?? ''} loading="lazy" />
-				</div>
-				<div className="hp-rewards__text">
-					<div>
-						{eyebrow && <p className="hp-eyebrow">{eyebrow}</p>}
-						<h2 className="hp-serif">{heading}</h2>
-					</div>
-					{text && <p className="hp-body">{text}</p>}
-					{!!ctas?.length && (
-						<div className="hp-btn-row">
-							{ctas.map((cta, i) => (
-								<SanityLink
-									key={i}
-									link={cta.link as SanityLinkType}
-									className={`hp-btn hp-btn--lg ${i === 0 ? 'hp-btn--primary' : 'hp-btn--secondary'}`}
-									{...(stegaClean(cta.link?.type) === 'external' && { target: '_blank', rel: 'noopener' })}
-								/>
+				<div className="hp-rewards__copy">
+					<h2 className="hp-h2">{heading}</h2>
+					{text && <p className="hp-lead">{text}</p>}
+					{apps.length > 0 && (
+						<div className="hp-rewards__apps">
+							{apps.map(({ href, pre, name, Icon }) => (
+								<a key={name} href={href} target="_blank" rel="noopener" className="hp-app-btn">
+									<Icon size={26} aria-hidden="true" />
+									<span>
+										<small>{pre}</small>
+										{name}
+									</span>
+									<span className="sr-only">(opens in new tab)</span>
+								</a>
 							))}
 						</div>
 					)}
+					{ctas?.map((cta, i) => (
+						<SanityLink key={i} link={cta.link as SanityLinkType} className="hp-rewards__link" />
+					))}
 				</div>
 			</div>
 		</Module>
