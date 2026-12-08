@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { useInView } from 'motion/react'
+import { useSeen } from './use-seen'
 
 /**
  * A gold paint-brush stroke behind a few words, swept on left to right once it scrolls into view.
@@ -10,7 +10,7 @@ import { useInView } from 'motion/react'
  */
 export default function Brush({ children }: { children: ReactNode }) {
 	const ref = useRef<HTMLSpanElement>(null)
-	const inView = useInView(ref, { once: true, margin: '0px 0px -15% 0px' })
+	const inView = useSeen(ref)
 	const [armed, setArmed] = useState(false)
 	useEffect(() => setArmed(true), [])
 	return (

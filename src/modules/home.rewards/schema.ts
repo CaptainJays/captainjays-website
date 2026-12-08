@@ -27,6 +27,12 @@ export default defineModule({
 			validation: (Rule) => Rule.max(1),
 			group: 'content',
 		}),
+		photo('qr', {
+			title: 'QR code',
+			description: 'Shown beside the store buttons on tablet and desktop (hidden on phones). Square PNG with a white border.',
+			group: 'content',
+		}),
+		defineField({ name: 'qrLabel', title: 'QR code label', type: 'string', initialValue: 'Scan this QR code to get the app', group: 'content' }),
 	],
 	preview: {
 		select: { title: 'heading', media: 'bigImage' },

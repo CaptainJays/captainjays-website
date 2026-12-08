@@ -15,9 +15,13 @@ export default async function ({
 	heading,
 	text,
 	ctas,
+	qr,
+	qrLabel,
 	...props
 }: {
 	bigImage?: any
+	qr?: any
+	qrLabel?: string
 	heading?: string
 	text?: string
 	ctas?: Cta[]
@@ -47,6 +51,14 @@ export default async function ({
 				<div className="hp-rewards__copy">
 					<h2 className="hp-h2">{heading}</h2>
 					{text && <p className="hp-lead">{text}</p>}
+					<div className="hp-rewards__get">
+						{qr?.asset && (
+							<div className="hp-rewards__qr">
+								<Img image={qr} width={280} sizes="140px" alt={stegaClean(qr.alt) || 'QR code for the Captain Jay’s app'} loading="lazy" placeholder="empty" />
+							</div>
+						)}
+						<div>
+							{qr?.asset && <p className="hp-rewards__scan">{qrLabel || 'Scan this QR code to get the app'}</p>}
 					{apps.length > 0 && (
 						<div className="hp-rewards__apps">
 							{apps.map(({ href, pre, name, Icon }) => (
@@ -61,6 +73,8 @@ export default async function ({
 							))}
 						</div>
 					)}
+						</div>
+					</div>
 					{ctas?.map((cta, i) => (
 						<SanityLink key={i} link={cta.link as SanityLinkType} className="hp-rewards__link" />
 					))}

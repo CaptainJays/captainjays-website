@@ -868,7 +868,7 @@ body { background: var(--hp-paper); }
 
 /* step heading: red number circle, title, gold brush underline */
 .hp-ybwf__title { display: flex; align-items: center; gap: 14px; min-height: 52px; margin: 0 0 24px; font: 800 clamp(18px, 1.8vw, 26px)/1.15 var(--hp-f-sign); letter-spacing: 0.02em; text-transform: uppercase; }
-.hp-ybwf__name { min-width: 0; text-wrap: balance; }
+.hp-ybwf__name { min-width: 0; padding-bottom: 0.3em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 7C48 4 104 9 197 5' stroke='%23ffb81c' stroke-width='3.2' fill='none' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M6 9.5C70 7 132 10 194 7.5' stroke='%23ffb81c' stroke-width='2.2' fill='none' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom / 100% 0.42em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; text-wrap: balance; }
 .hp-ybwf__num {
 	display: grid;
 	flex: none;
@@ -1041,6 +1041,9 @@ body { background: var(--hp-paper); }
 	.hp-ybwf__text { --d: calc(var(--i, 0) * 260ms + 360ms); }
 	.hp-ybwf__bar { --d: 900ms; }
 
+	/* the gold underline draws left to right after its title lands */
+	.hp-ybwf__title > .hp-ybwf__name { transition: opacity 0.5s ease-out var(--d), translate 0.7s var(--hp-ease-out-expo) var(--d), background-size 0.7s var(--hp-ease-out-expo) calc(var(--d) + 300ms); }
+	.hp-ybwf__body[data-armed]:not([data-in]) .hp-ybwf__name { background-size: 0% 0.42em; }
 	.hp-ybwf__body[data-armed]:not([data-in]) :is(.hp-ybwf__num, .hp-ybwf__join) { opacity: 0; scale: 0.4; }
 	.hp-ybwf__body[data-armed]:not([data-in]) :is(.hp-ybwf__title > span:last-child, .hp-ybwf__tile, .hp-ybwf__opt, .hp-ybwf__shop, .hp-ybwf__plate, .hp-ybwf__text, .hp-ybwf__bar) {
 		opacity: 0;
@@ -1060,6 +1063,12 @@ body { background: var(--hp-paper); }
 .hp-rewards__phone img { width: min(100%, 340px); height: auto; rotate: -6deg; filter: drop-shadow(0 30px 36px var(--hp-shadow-deep)); }
 .hp-rewards__copy { padding: 72px 0; }
 .hp-rewards__apps { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+/* QR beside the store buttons: a white tile so it scans off the blue band */
+.hp-rewards__get { display: flex; align-items: center; gap: 28px; margin-top: 36px; }
+.hp-rewards__get .hp-rewards__apps { margin-top: 0; }
+.hp-rewards__qr { flex: none; width: 140px; padding: 2px; border-radius: 16px; background: var(--hp-white); box-shadow: 0 18px 36px -20px var(--hp-shadow-deep); rotate: -2deg; }
+.hp-rewards__qr img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.hp-rewards__scan { margin: 0 0 14px; color: var(--hp-white); font: 800 20px/1.25 var(--hp-f-display); letter-spacing: -0.01em; }
 .hp-app-btn {
 	display: inline-flex;
 	align-items: center;
@@ -1196,6 +1205,8 @@ body { background: var(--hp-paper); }
 	.hp-rewards__phone { padding-bottom: 0; }
 	.hp-rewards__phone img { width: 210px; }
 	.hp-rewards__copy { padding: 36px 0 56px; }
+	/* a phone cannot scan its own screen */
+	.hp-rewards__qr, .hp-rewards__scan { display: none; }
 	.hp-app-btn { flex: 1 1 150px; gap: 8px; min-width: 0; padding: 12px 16px; font-size: 18px; }
 
 	.hp-pcards { padding: 64px 0 24px; }

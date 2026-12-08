@@ -1,8 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { useInView } from 'motion/react'
-import Highlighter from '@/ui/highlighter'
+import { useSeen } from '@/ui/highlighter/use-seen'
 
 export type PickerChoice = {
 	key: string
@@ -57,7 +56,7 @@ export default function Picker({ steps, action, note }: { steps: PickerStep[]; a
 	const line = summarize(chosen)
 
 	const ref = useRef<HTMLDivElement>(null)
-	const inView = useInView(ref, { once: true, margin: '0px 0px -12% 0px' })
+	const inView = useSeen(ref, '0px 0px -12% 0px')
 	const [armed, setArmed] = useState(false)
 	useEffect(() => setArmed(true), [])
 
@@ -76,12 +75,8 @@ export default function Picker({ steps, action, note }: { steps: PickerStep[]; a
 								<span className="hp-ybwf__num" aria-hidden="true">
 									{i + 1}
 								</span>
-								{/* a plain wrapper, so the underline stays inline and draws one stroke per line if the title wraps */}
-								<span className="hp-ybwf__name">
-									<Highlighter action="underline" strokeWidth={3} iterations={2} padding={[0, 2, 2, 2]} delay={350 + i * 260}>
-										{step.title}
-									</Highlighter>
-								</span>
+								{/* the gold underline is a CSS background on this inline span: always under the words, one stroke per line if it wraps */}
+								<span className="hp-ybwf__name">{step.title}</span>
 							</h3>
 
 							{step.choices.length > 0 && (

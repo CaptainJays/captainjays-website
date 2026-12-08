@@ -5,6 +5,7 @@ import { LINK_QUERY } from '@/sanity/lib/fragments'
 export const HOME_REWARDS_QUERY = groq`
 	_type == 'home.rewards' => {
 		bigImage{ ..., asset-> },
+		qr{ ..., asset-> },
 		ctas[]{ ..., link{ ${LINK_QUERY} } }
 	}
 `

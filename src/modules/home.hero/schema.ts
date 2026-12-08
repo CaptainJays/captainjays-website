@@ -59,6 +59,11 @@ export default defineModule({
 							initialValue: '#ffffff',
 							validation: (Rule) => Rule.regex(/^#[0-9a-fA-F]{6}$/, { name: 'hex colour' }),
 						}),
+						defineField({
+							name: 'heading',
+							description: 'Short line above the button, e.g. "Always fresh". Video slides only.',
+							type: 'string',
+						}),
 						defineField({ name: 'ctas', title: 'Button', type: 'array', of: [{ type: 'cta' }], validation: (Rule) => Rule.max(1) }),
 					],
 					preview: { select: { title: 'image.alt', media: 'image' }, prepare: ({ title, media }) => ({ title: title || 'Graphic slide', media }) },

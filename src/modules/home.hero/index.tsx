@@ -5,7 +5,7 @@ import type { Cta } from '@/sanity/types'
 import SanityLink, { type SanityLinkType } from '@/ui/sanity-link'
 import HeroSlides from './slides'
 
-type Graphic = { _key: string; image?: any; background?: string; ctas?: Cta[]; video?: { url?: string; mimeType?: string } | null }
+type Graphic = { _key: string; image?: any; background?: string; heading?: string; ctas?: Cta[]; video?: { url?: string; mimeType?: string } | null }
 
 export default function ({
 	heading,
@@ -116,10 +116,17 @@ export default function ({
 									<source src={g.video.url} type={stegaClean(g.video.mimeType) || 'video/mp4'} />
 								</video>
 							</div>
-							{gCta?.link && (
+							{(g.heading || gCta?.link) && (
 								<div className="hp-hero__content">
 									<div className="hp-wrap">
-										<SanityLink link={gCta.link as SanityLinkType} className="hp-btn hp-btn--primary hp-btn--lg" />
+										{g.heading && (
+											<p className="hp-hero__heading">
+												<span>{g.heading}</span>
+											</p>
+										)}
+										{gCta?.link && (
+											<SanityLink link={gCta.link as SanityLinkType} className="hp-btn hp-btn--primary hp-btn--lg" />
+										)}
 									</div>
 								</div>
 							)}
