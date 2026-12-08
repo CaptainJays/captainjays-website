@@ -5,11 +5,14 @@ import { useEffect, useRef, useState } from 'react'
 /**
  * Hero slide controller. CSS times each photo or graphic slide (the active segment's fill animation);
  * when it ends we move on. A film slide (data-film) plays its video from the start instead, the
- * segment fills with the video's own progress, and the slide moves on when the video ends; if the
+ * segment fills with the video's progress, and the slide moves on at FILM_MAX seconds (or the end); if the
  * video cannot play (reduced motion, autoplay refused) it falls back to the CSS timer.
  * Hover, keyboard focus, the ticker's pause button (.is-paused on [data-hero-media]) and reduced
  * motion all hold the current slide.
  */
+/** A film slide shows at most this long (the source videos run 45-65 s), then the slide moves on. */
+const FILM_MAX = 12
+
 export default function HeroSlides({ count }: { count: number }) {
 	const ref = useRef<HTMLDivElement>(null)
 	const [active, setActive] = useState(0)
@@ -51,6 +54,12 @@ export default function HeroSlides({ count }: { count: number }) {
 			const film = slide.querySelector<HTMLVideoElement>('.hp-hero__film')
 			if (film && i !== active) film.pause()
 		})
+		// warm up the next film while this slide shows, so it starts at once
+		const next = slides[(active + 1) % slides.length]?.querySelector<HTMLVideoElement>('.hp-hero__film')
+		if (next && next.preload !== 'auto') {
+			next.preload = 'auto'
+			next.load()
+		}
 		const film = slides[active]?.querySelector<HTMLVideoElement>('.hp-hero__film')
 		if (!film) return
 		const bar = ref.current?.querySelectorAll<HTMLElement>('.hp-hero__seg i')[active]
@@ -60,12 +69,19 @@ export default function HeroSlides({ count }: { count: number }) {
 		}
 
 		let frame = 0
+		let done = false
+		const onEnded = () => {
+			if (done) return
+			done = true
+			setActive((a) => (a + 1) % count)
+		}
 		const tick = () => {
-			if (bar && film.duration) bar.style.transform = `scaleX(${Math.min(1, film.currentTime / film.duration)})`
+			const len = Math.min(film.duration || FILM_MAX, FILM_MAX)
+			if (bar) bar.style.transform = `scaleX(${Math.min(1, film.currentTime / len)})`
+			if (film.currentTime >= len) return onEnded()
 			frame = requestAnimationFrame(tick)
 		}
 		const onPlaying = () => film.classList.add('is-playing')
-		const onEnded = () => setActive((a) => (a + 1) % count)
 		film.addEventListener('playing', onPlaying)
 		film.addEventListener('ended', onEnded)
 		film.currentTime = 0

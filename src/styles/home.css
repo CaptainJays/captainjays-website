@@ -816,6 +816,8 @@ body { background: var(--hp-paper); }
 	text-wrap: balance;
 	overflow-wrap: break-word;
 }
+/* the rewards title in plain sentence case (director: modern, easy to read) */
+.hp-rewards .hp-h2 { font: 800 clamp(34px, 3.4vw, 52px)/1.08 var(--hp-f-sign); letter-spacing: -0.03em; text-transform: none; }
 .hp-lead { max-width: 34em; margin: 20px 0 0; font: 400 19px/1.5 var(--hp-f-body); text-wrap: pretty; }
 
 /* ---------- You Buy, We Fry: pick it fresh OR we season it AND we fry it (director reference, Dec 8) ----------
@@ -858,8 +860,12 @@ body { background: var(--hp-paper); }
 .hp-ybwf__steps {
 	display: grid;
 	/* director reference: the photo step widest, the seasoning list narrow, the fried plate in between */
-	grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.95fr) minmax(0, 1fr);
-	gap: 56px 64px;
+	/* keep --c1 and --gx equal to the first column's share and the column gap: step 3 sizes from them */
+	--c1: 1.8;
+	--gx: 64px;
+	container-type: inline-size;
+	grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.9fr) minmax(0, 1.1fr);
+	gap: 56px var(--gx);
 	margin: 56px 0 0;
 	padding: 0;
 	list-style: none;
@@ -923,8 +929,9 @@ body { background: var(--hp-paper); }
 	cursor: pointer;
 	transition: transform 0.25s var(--hp-ease), box-shadow 0.25s var(--hp-ease);
 }
-.hp-ybwf__tile:nth-child(1) { grid-column: span 7; }
-.hp-ybwf__tile:nth-child(2) { grid-column: span 5; }
+/* Fish and Shrimp share the top row evenly */
+.hp-ybwf__tile:nth-child(1),
+.hp-ybwf__tile:nth-child(2) { grid-column: span 6; }
 .hp-ybwf__tile:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -16px var(--hp-shadow-deep); }
 .hp-ybwf__tile:active { transform: translateY(0) scale(0.99); }
 .hp-ybwf__tile[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--hp-gold), 0 16px 30px -16px var(--hp-shadow-deep); }
@@ -982,10 +989,10 @@ body { background: var(--hp-paper); }
 /* the caption sits beside the bottles, and drops below them when the column is narrow */
 .hp-ybwf__shop { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin-top: 24px; }
 .hp-ybwf__bottles { display: flex; align-items: flex-end; padding-inline: 4px; }
-.hp-ybwf__bottles img { position: relative; width: auto; height: 124px; filter: drop-shadow(0 10px 10px var(--hp-shadow-food)); }
+.hp-ybwf__bottles img { position: relative; width: auto; height: 110px; filter: drop-shadow(0 10px 10px var(--hp-shadow-food)); }
 .hp-ybwf__bottles img + img { margin-left: -20px; }
 /* three bottles: the middle one stands in front, a little taller, the outer two lean in behind it */
-.hp-ybwf__bottles img:nth-child(2):nth-last-child(2) { z-index: 1; height: 142px; }
+.hp-ybwf__bottles img:nth-child(2):nth-last-child(2) { z-index: 1; height: 126px; }
 .hp-ybwf__bottles img:first-child:nth-last-child(3) { rotate: -5deg; transform-origin: bottom right; }
 .hp-ybwf__bottles img:last-child:nth-child(3) { rotate: 5deg; transform-origin: bottom left; }
 .hp-ybwf__aside { flex: 1 1 160px; margin: 0; padding-left: 14px; border-left: 3px solid var(--hp-red); color: var(--hp-ink-soft); font: 400 16px/1.4 var(--hp-f-body); }
@@ -996,6 +1003,13 @@ body { background: var(--hp-paper); }
 .hp-ybwf__plate-shot[data-on] { opacity: 1; }
 .hp-ybwf__plate-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hp-ybwf__text { margin: 16px 0 0; font: 700 21px/1.3 var(--hp-f-sign); }
+/* side by side, step 3 is exactly as tall as step 1 (title 76px + tiles 65% of step 1's width + 6px;
+   cqw here is the steps row), and the plate takes whatever its line of text leaves, so the text
+   always ends level with the bottom tiles, on one line or two. */
+@media (min-width: 961px) {
+	.hp-ybwf__step:last-child { align-self: start; height: calc(76px + (100cqw - 2 * var(--gx)) * var(--c1) / 3.8 * 0.65 + 6px); }
+	.hp-ybwf__step:last-child .hp-ybwf__plate { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
+}
 
 /* the pick, the EBT note and the one button */
 .hp-ybwf__bar {
@@ -1176,7 +1190,7 @@ body { background: var(--hp-paper); }
 .hp-visit__link:hover { color: var(--hp-ink); }
 
 @media (max-width: 1100px) {
-	.hp-ybwf__steps { column-gap: 48px; }
+	.hp-ybwf__steps { --gx: 48px; }
 	.hp-ybwf__join { left: -24px; width: 38px; font-size: 13px; }
 	.hp-ybwf__title { gap: 10px; }
 	.hp-ybwf__num { width: 44px; font-size: 26px; }
@@ -1603,7 +1617,8 @@ body { background: var(--hp-paper); }
 .hp-footer__app-text { display: flex; flex-direction: column; }
 .hp-footer__app-text small { font: 500 11.5px/1.3 var(--hp-f-body); opacity: 0.85; }
 
-.hp-footer__rule { height: 0; margin: 48px 0 0; border: 0; border-top: 1.5px solid rgb(255 255 255 / 0.35); }
+/* no divider lines in the footer (director): spacing alone separates the rows */
+.hp-footer__rule { display: none; }
 
 .hp-footer__columns { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 32px; margin-top: 48px; }
 .hp-footer__label { margin: 0; font: 800 13px/1.2 var(--hp-f-sign); letter-spacing: 0.1em; text-transform: uppercase; }
@@ -1618,7 +1633,7 @@ body { background: var(--hp-paper); }
 .hp-footer__social a:hover { background: var(--hp-gold); color: var(--hp-ink); transform: translateY(-2px); }
 .hp-footer__social svg { width: 20px; height: 20px; }
 
-.hp-footer__copyright { margin: 56px 0 0; padding-top: 22px; border-top: 1px solid rgb(255 255 255 / 0.25); font: 400 14px/19.6px var(--hp-f-body); }
+.hp-footer__copyright { margin: 56px 0 0; padding-top: 22px; font: 400 14px/19.6px var(--hp-f-body); }
 .hp-footer__copyright p { margin: 0; }
 
 .hp-footer__graphic { position: relative; height: 480px; max-width: var(--hp-max); margin-inline: auto; overflow: hidden; }

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { preload } from 'react-dom'
 import { useSeen } from './use-seen'
 
 /**
@@ -8,13 +9,28 @@ import { useSeen } from './use-seen'
  * The stroke is a CSS mask (see .hp-brush in home.css), so the words stay plain text. With
  * scripting off the stroke is simply there; under reduced motion it appears without the sweep.
  */
+const STROKE = '/brush/ybwf-stroke.webp'
+
 export default function Brush({ children }: { children: ReactNode }) {
+	// CSS masks fetch in CORS mode, so the preload and the decode check must too (one request)
+	preload(STROKE, { as: 'image', fetchPriority: 'high', crossOrigin: 'anonymous' })
 	const ref = useRef<HTMLSpanElement>(null)
 	const inView = useSeen(ref)
 	const [armed, setArmed] = useState(false)
-	useEffect(() => setArmed(true), [])
+	// the words are white, so they only sweep in once the navy stroke behind them is decoded
+	const [ready, setReady] = useState(false)
+	useEffect(() => {
+		setArmed(true)
+		const img = new Image()
+		img.crossOrigin = 'anonymous'
+		img.src = STROKE
+		img.decode().then(
+			() => setReady(true),
+			() => setReady(true),
+		)
+	}, [])
 	return (
-		<span ref={ref} className="hp-brush" data-armed={armed ? '' : undefined} data-in={inView ? '' : undefined}>
+		<span ref={ref} className="hp-brush" data-armed={armed ? '' : undefined} data-in={inView && ready ? '' : undefined}>
 			{children}
 		</span>
 	)
