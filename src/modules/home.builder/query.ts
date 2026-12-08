@@ -7,7 +7,8 @@ export const HOME_BUILDER_QUERY = groq`
 		ctas[]{ ..., link{ ${LINK_QUERY} } },
 		items[]{
 			...,
-			image{ ..., asset-> }
+			choices[]{ ..., image{ ..., asset-> }, fried{ ..., asset-> } },
+			images[]{ ..., asset-> }
 		}
 	}
 `

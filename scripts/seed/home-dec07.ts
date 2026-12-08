@@ -8,7 +8,8 @@
  *   MEDIA_DIR=<uploads> APPLY=1 TARGET=home bunx sanity exec scripts/seed/home-dec07.ts --with-user-token  # writes the live Home page + footer link
  *
  * Only run TARGET=home after the matching code is deployed: the old components render the new data badly.
- * MEDIA_DIR holds ybwf-pick.png, ybwf-season.png, ybwf-fry.png (cut-outs), app-phone.png, shop-spices.jpg.
+ * MEDIA_DIR holds the raw tiles (raw-fish/shrimp/wings/legs/tenders.jpg), cajun.jpg, chicken-seasoning.jpg,
+ * fried-whiting.jpg, app-phone.png (cut-out phone), blazin-cajun-jars.jpg (Shop card) and boneless-bolder.jpg (hero slide 2).
  * Asset uploads are content-addressed, so re-running reuses the same assets.
  */
 import { createReadStream } from 'node:fs'
@@ -62,37 +63,74 @@ const pick = (k: string) => {
 	return structuredClone(m)
 }
 const top = [pick('hp1'), pick('hp3'), pick('hp6')] // hero, ticker, best sellers
-const rewardsText = pick('hp11').text
+
+// Hero slide 2: the owner's Boneless Bolder artwork (Dec 7). Its paper background is #fcfcfc.
+const art = top[0].graphics?.[0]
+if (!art) throw new Error('hero slide 2 (graphics[0]) missing on Home')
+console.log(`hero slide 2 was: ${art.image?.alt ?? '(no alt)'} on ${art.background}`)
+art.image = img(await asset('boneless-bolder.jpg'), 'Boneless just got bolder: 10 pieces for $9.49')
+art.background = '#fcfcfc'
 
 /* ---------- the new lower half ---------- */
+const choice = (label: string, detail?: string, image?: Record<string, unknown>, selected = false, fried?: Record<string, unknown>) => ({
+	_type: 'builderChoice',
+	_key: key(),
+	label,
+	...(detail && { detail }),
+	...(image && { image }),
+	...(fried && { fried }),
+	selected,
+})
+const photo = (assetId: string, alt: string) => ({ ...img(assetId, alt), _key: key() })
+
+// Dec 8 (director reference): photo tiles, seasoning rows + cut-out bottles, and step 3 shows the
+// fried version of the step 1 pick. "or" between steps 1 and 2, "and" between 2 and 3. ™ on the heading.
+const friedFish = img(await asset('fried-whiting.jpg'), 'Fried whiting fillets in a Captain Jay’s tray with fries and coleslaw')
+const friedShrimp = img(await asset('fried-shrimp.jpg'), 'Golden fried shrimp with fries on a white plate')
+const friedChicken = img(await asset('fried-chicken-boat.jpg'), 'Lemon pepper fried chicken in a Captain Jay’s boat')
+
 const ybwf = {
 	_type: 'home.builder',
 	_key: 'hps',
-	heading: 'You buy. We fry.',
+	heading: 'You buy. We fry.™',
 	text: 'Buy fresh seafood or chicken at a Fresh Market counter, then pick what happens next.',
 	ctas: [cta('Find a Fresh Market', external('/locations?fresh=1'))],
-	note: 'EBT accepted on eligible items',
+	note: 'EBT accepted on raw items',
 	items: [
 		{
 			_type: 'builderItem',
 			_key: 'hpt',
 			title: 'Pick it fresh, take it home',
-			text: 'Whiting, perch, catfish, tilapia, shrimp, wings, legs and thighs or tenders. Cook it your way.',
-			image: img(await asset('ybwf-pick.png'), 'A raw fish fillet, chicken wings and shrimp on ice from the Fresh Market counter'),
+			joiner: 'or',
+			choices: [
+				choice('Fish', 'whiting, perch, catfish, tilapia', img(await asset('ice-catfish.jpg'), 'Two raw catfish fillets on ice with lemon and parsley'), true, friedFish),
+				choice('Shrimp', 'large or jumbo', img(await asset('ice-shrimp.jpg'), 'Large raw shrimp on ice with lemon slices'), false, friedShrimp),
+				choice('Wings', 'whole wings', img(await asset('ice-wings.jpg'), 'Seasoned raw whole chicken wings on ice'), false, friedChicken),
+				choice('Legs & thighs', 'dark meat', img(await asset('ice-legs.jpg'), 'Seasoned raw chicken legs and thighs on ice'), false, friedChicken),
+				choice('Tenders', 'jumbo tenders', img(await asset('ice-tenders.jpg'), 'Seasoned raw chicken tenders on ice'), false, friedChicken),
+			],
 		},
 		{
 			_type: 'builderItem',
 			_key: 'hpv',
 			title: 'We season it',
-			text: 'Pick house seasoning, lemon pepper or Blazin’ Cajun.',
-			image: img(await asset('ybwf-season.png'), 'Captain Jay’s lemon pepper seasoning with fresh lemons'),
+			joiner: 'or',
+			choices: [choice('House seasoning'), choice('Lemon pepper', undefined, undefined, true), choice('Blazin’ Cajun'), choice('Plain')],
+			// cut-out bottles (transparent PNG) so they stand on the page with no frame
+			images: [
+				photo(await asset('bottle-cajun.png'), 'Captain Jay’s Blazin’ Cajun blend'),
+				photo(await asset('bottle-lemon.png'), 'Captain Jay’s lemon pepper seasoning'),
+				photo(await asset('bottle-chicken.png'), 'Captain Jay’s chicken seasoning'),
+			],
+			text: 'The seasonings people can also buy in the shop.',
 		},
 		{
 			_type: 'builderItem',
 			_key: 'hpx',
 			title: 'We fry it',
+			joiner: 'and',
+			images: [photo(await asset('fried-whiting.jpg'), 'Fried whiting fillets in a Captain Jay’s tray with fries and coleslaw')],
 			text: 'Hot and crispy while you wait.',
-			image: img(await asset('ybwf-fry.png'), 'Fried whiting fillets in a Captain Jay’s tray with fries and coleslaw'),
 		},
 	],
 }
@@ -101,8 +139,9 @@ const rewards = {
 	_type: 'home.rewards',
 	_key: 'hp11',
 	bigImage: img(await asset('app-phone.png'), 'The Captain Jay’s app rewards screen'),
-	heading: 'Eat. Earn. Repeat.',
-	text: 'Order pickup in the Captain Jay’s app and earn points toward free food.',
+	// Dec 8: the director asked for new wording; facts from the rewards page (free fries at sign-up with a purchase, 10 pts per $1)
+	heading: 'Sign up. Fries on us.',
+	text: 'Join Captain Jay’s Rewards and get a free side of fries with your order. Then earn 10 points for every $1 you spend on food, in the app or at the counter.',
 	ctas: [cta('How rewards work', internal('page-rewards'))],
 }
 
@@ -116,7 +155,7 @@ const cards = {
 			heading: 'Feeding a crowd?',
 			text: 'Wings by the 50, family fish dinners and half pans of sides.',
 			ctas: [cta('Plan catering', internal('page-catering'))],
-			image: img(CATERING_PHOTO, 'Captain Jay’s team behind a catering table of trays', { x: 0.42, y: 0.55 }),
+			image: img(CATERING_PHOTO, 'Captain Jay’s team behind a catering table of trays', { x: 0.42, y: 0.45 }),
 		},
 		{
 			_type: 'promoSlide',
@@ -124,7 +163,11 @@ const cards = {
 			heading: 'Take the flavor home',
 			text: 'Our lemon pepper, seasonings and breading mixes, shipped to your door.',
 			ctas: [cta('Shop seasonings', external('https://captainjaysretail.net'))],
-			image: img(await asset('shop-spices.jpg'), 'Captain Jay’s seasoning bottles and gift box with lemons and chili peppers', { x: 0.5, y: 0.55 }),
+			image: img(
+				await asset('blazin-cajun-jars.jpg'),
+				'Two jars of Captain Jay’s Blazin’ Cajun Blend in a burst of spice, with fried shrimp and red chilies',
+				{ x: 0.5, y: 0.5 },
+			),
 		},
 	],
 }
@@ -132,9 +175,18 @@ const cards = {
 const visit = {
 	_type: 'home.feature',
 	_key: 'hp14',
+	// Dec 8: a stack of store photos (React Bits Stack), the night storefront on top, then inside; max 6
+	photos: [
+		{ ...img(STOREFRONT_PHOTO, 'Captain Jay’s Fish & Chicken storefront lit up at night'), _key: key() },
+		{ ...img(await asset('store-dining.jpg'), 'The dining room at a Captain Jay’s, with wood tables and a ship’s wheel mural'), _key: key() },
+		{ ...img(await asset('store-seafood-case.jpg'), 'Fresh fish and shrimp on ice in the You Buy, We Fry case'), _key: key() },
+		{ ...img(await asset('store-team.jpg'), 'A smiling Captain Jay’s team member at the front counter', { x: 0.5, y: 0.35 }), _key: key() },
+		{ ...img(await asset('store-fresh-market.jpg'), 'Fresh Market aisles stocked with groceries, fruit and snacks'), _key: key() },
+		{ ...img(await asset('store-counter.jpg'), 'The order counter and seating inside a Captain Jay’s'), _key: key() },
+	],
 	image: img(STOREFRONT_PHOTO, 'Captain Jay’s Fish & Chicken storefront lit up at night'),
 	heading: 'Come see us',
-	text: 'Detroit-born since 2003, with 32 stores across Metro Detroit and Grand Rapids.',
+	text: 'Detroit-born since 2003. 32 stores across Metro Detroit and Grand Rapids.',
 	ctas: [cta('Order online', external(ORDER_URL))],
 }
 

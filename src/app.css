@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 @theme {
-	--font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+	--font-sans: var(--font-brand-sign), ui-sans-serif, system-ui, sans-serif;
 	--font-display: var(--font-brand-display), 'Arial Black', sans-serif;
 	--font-sign: var(--font-brand-sign), 'Helvetica Neue', Arial, sans-serif;
 	--font-mono: ui-monospace, monospace;
@@ -14,7 +14,7 @@
 	--color-gold: #ffb81c; /* logo gold */
 	--color-gold-deep: #e5a000;
 	--color-red: #c8102e;
-	--color-cream: #fff8e8; /* one cream sitewide (= --hp-cream) */
+	--color-cream: #f6f7f9; /* one page white sitewide (= --hp-paper); name kept for the bg-cream classes */
 	--color-seafoam: #7fc8c2;
 	--color-seafoam-deep: #1d5f59;
 	--color-mist: #eeeffb;

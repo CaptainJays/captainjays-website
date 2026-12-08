@@ -1,13 +1,7 @@
 import { VisualEditing } from 'next-sanity/visual-editing'
 import type { Metadata, Viewport } from 'next'
-import {
-	Hanken_Grotesk,
-	Instrument_Serif,
-	Inter,
-	Lilita_One,
-	Montserrat,
-	Wix_Madefor_Display,
-} from 'next/font/google'
+import { Instrument_Serif, Plus_Jakarta_Sans } from 'next/font/google'
+import localFont from 'next/font/local'
 import { draftMode } from 'next/headers'
 import { NuqsAdapter } from 'nuqs/adapters/next/app'
 import { Suspense } from 'react'
@@ -22,30 +16,23 @@ import { OrganizationSchema } from '@/ui/schema'
 import '@/app.css'
 import '@/styles/home.css'
 
-const fontSans = Inter({
-	subsets: ['latin'],
-	variable: '--font-inter',
-	display: 'swap',
-})
-// Brand type. Both are temporary stand-ins until the brand files arrive:
-// swap each for next/font/local with the supplied file and keep the variable name.
-// Display (short headlines): Insaniburger with Cheese -> stand-in Lilita One
-const fontBrandDisplay = Lilita_One({
-	subsets: ['latin'],
-	weight: '400',
+// Brand type: Plus Jakarta Sans (SIL OFL), one family for the whole site.
+// Display (short headlines): a fixed ExtraBold (wght 800) instance cut with fontTools from
+// PlusJakartaSans[wght].ttf. Its declared weight range covers every weight the CSS asks for,
+// so 400 and 800 headline rules both get the same face and nothing is faux-bolded.
+const fontBrandDisplay = localFont({
+	src: '../../fonts/jakarta-display.woff2',
+	weight: '100 900',
 	variable: '--font-brand-display',
 	display: 'swap',
+	fallback: ['Arial', 'sans-serif'],
 })
-// Signage (nav, buttons, menu categories, store names): Gotham -> stand-in Montserrat
-const fontBrandSign = Montserrat({
+// Everything else (body, nav, buttons, labels): the variable face, 200 to 800
+const fontBrandSign = Plus_Jakarta_Sans({
 	subsets: ['latin'],
-	weight: ['600', '700', '800'],
 	variable: '--font-brand-sign',
 	display: 'swap',
 })
-// homepage body type (CAVA-style stack, free equivalents)
-const fontHanken = Hanken_Grotesk({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-hanken', display: 'swap' })
-const fontWix = Wix_Madefor_Display({ subsets: ['latin'], weight: '400', variable: '--font-wix', display: 'swap' })
 // serif only appears below the fold: don't compete with the hero for bandwidth
 const fontInstrument = Instrument_Serif({ subsets: ['latin'], weight: '400', variable: '--font-instrument', display: 'swap', preload: false })
 
@@ -76,7 +63,7 @@ export default async function RootLayout({
 		<html
 			lang="en"
 			data-scroll-behavior="smooth"
-			className={`${fontSans.variable} ${fontBrandDisplay.variable} ${fontBrandSign.variable} ${fontHanken.variable} ${fontWix.variable} ${fontInstrument.variable}`}
+			className={`${fontBrandDisplay.variable} ${fontBrandSign.variable} ${fontInstrument.variable}`}
 		>
 			<NuqsAdapter>
 				<body className="bg-background text-foreground font-sans antialiased">

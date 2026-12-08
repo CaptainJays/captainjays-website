@@ -98,6 +98,9 @@ export default function ({
 			{slides.map((g) => {
 				const gCta = g.ctas?.[0] ?? cta
 				const bg = stegaClean(g.background)
+				const dims = g.image.asset?.metadata?.dimensions
+				// wide banners (e.g. 2400x1260) show about 1100px across on desktop, square art about 600px
+				const wide = (dims?.width ?? 1) / (dims?.height ?? 1) > 1.3
 				return (
 					<div
 						key={g._key}
@@ -109,11 +112,11 @@ export default function ({
 						<img
 							className="hp-hero__graphic"
 							src={src(g.image, 1200)}
-							srcSet={srcSet(g.image, [600, 900, 1200, 1600])}
-							sizes="(max-width: 767px) 92vw, 760px"
+							srcSet={srcSet(g.image, [600, 900, 1200, 1600, 2400])}
+							sizes={wide ? '(max-width: 767px) 92vw, 1200px' : '(max-width: 767px) 92vw, 760px'}
 							alt={stegaClean(g.image?.alt) ?? ''}
-							width={g.image.asset?.metadata?.dimensions?.width ?? 1000}
-							height={g.image.asset?.metadata?.dimensions?.height ?? 1000}
+							width={dims?.width ?? 1000}
+							height={dims?.height ?? 1000}
 							loading="lazy"
 							decoding="async"
 						/>

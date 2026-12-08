@@ -5,6 +5,7 @@ import { LINK_QUERY } from '@/sanity/lib/fragments'
 export const HOME_FEATURE_QUERY = groq`
 	_type == 'home.feature' => {
 		image{ ..., asset-> },
+		photos[]{ ..., asset-> },
 		ctas[]{ ..., link{ ${LINK_QUERY} } }
 	}
 `

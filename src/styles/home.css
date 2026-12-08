@@ -8,7 +8,7 @@
 :root {
 	--hp-ink: #0e1040;
 	--hp-white: #fff;
-	--hp-cream: #fff8e8;
+	--hp-paper: #f6f7f9; /* page background: a soft cool white so fried food pops (cream until Dec 8) */
 	--hp-gold: #ffb81c;
 	--hp-gold-hover: #ffc94d;
 	--hp-gold-soft: #ffd98a;
@@ -25,11 +25,11 @@
 
 	--hp-f-display: var(--font-brand-display), 'Arial Black', sans-serif; /* short headlines only */
 	--hp-f-sign: var(--font-brand-sign), 'Helvetica Neue', Arial, sans-serif; /* nav, buttons, labels */
-	--hp-f-body: var(--font-hanken), 'Helvetica Neue', Arial, sans-serif;
-	--hp-f-alt: var(--font-wix), var(--font-hanken), Arial, sans-serif;
+	--hp-f-body: var(--font-brand-sign), 'Helvetica Neue', Arial, sans-serif;
+	--hp-f-alt: var(--font-brand-sign), Arial, sans-serif;
 	--hp-f-serif: var(--font-instrument), Georgia, serif;
 
-	--hp-max: 1440px;
+	--hp-max: 1680px; /* wide screens: content runs closer to the edges instead of floating in a narrow column */
 	--hp-gutter: 64px;
 	--hp-nav-pad: 24px;
 	--hp-nav-h: 78px;
@@ -50,8 +50,8 @@
 	html { cursor: url('/cursors/pointer.svg?v=4') 8 2, auto; }
 }
 
-/* cream page, like cava.com: the glass nav reads the same on every route */
-body { background: var(--hp-cream); }
+/* one soft white page; the glass nav reads the same on every route */
+body { background: var(--hp-paper); }
 
 
 .hp-wrap {
@@ -367,7 +367,7 @@ body { background: var(--hp-cream); }
 	padding: 8px;
 	list-style: none;
 	border-radius: 24px;
-	background: var(--hp-cream);
+	background: var(--hp-paper);
 	box-shadow: 0 12px 32px rgb(7 26 51 / 0.14);
 	opacity: 0;
 	visibility: hidden;
@@ -683,7 +683,7 @@ body { background: var(--hp-cream); }
 .hp-ticker__wave {
 	height: 28px;
 	margin-top: 8px;
-	background: var(--hp-cream);
+	background: var(--hp-paper);
 	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='71' height='29' viewBox='0 0 71 29' preserveAspectRatio='none'%3E%3Cpath d='M0 0C16 0 22 15.5 35.5 15.5S55 0 71 0V29H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 71px 100%;
 	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='71' height='29' viewBox='0 0 71 29' preserveAspectRatio='none'%3E%3Cpath d='M0 0C16 0 22 15.5 35.5 15.5S55 0 71 0V29H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 71px 100%;
 }
@@ -799,7 +799,7 @@ body { background: var(--hp-cream); }
 
 /* ==========================================================================
    Lower half (Dec 2026 director review): one heading style, one reading edge,
-   food floats on the cream page, flat square cards, nothing hidden or sliding.
+   food on the open page, columns split by thin lines (no boxes), nothing hidden or sliding.
    ========================================================================== */
 .hp-h2 {
 	min-width: 0;
@@ -812,58 +812,240 @@ body { background: var(--hp-cream); }
 }
 .hp-lead { max-width: 34em; margin: 20px 0 0; font: 400 19px/1.5 var(--hp-f-body); text-wrap: pretty; }
 
-/* ---------- You Buy, We Fry: three open choices, an "or" on each divider ---------- */
-.hp-ybwf { padding: 104px 0 120px; color: var(--hp-ink); }
-.hp-ybwf__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px 64px; }
-.hp-ybwf__intro { max-width: 680px; }
-.hp-ybwf__action { display: flex; flex: none; flex-direction: column; align-items: center; gap: 12px; }
-.hp-ybwf__note { margin: 0; color: var(--hp-ink-soft); font: 500 15px/1.3 var(--hp-f-body); }
+/* ---------- You Buy, We Fry: pick it fresh OR we season it AND we fry it (director reference, Dec 8) ----------
+   No boxes: steps sit on the page, photo tiles float, a blue brush paints behind the heading, a gold one under
+   each step title (rough-notation, src/ui/highlighter). Everything is in the HTML; the reveal only
+   fades and lifts what is already there. */
+.hp-ybwf { padding: 104px 0 112px; overflow-x: clip; color: var(--hp-ink); }
 
-.hp-ybwf__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 72px 0 0; padding: 0; list-style: none; }
-.hp-ybwf__step { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 8px 48px 4px; }
-.hp-ybwf__step:first-child { padding-left: 0; }
-.hp-ybwf__step:last-child { padding-right: 0; }
-.hp-ybwf__step + .hp-ybwf__step { border-left: 1.5px solid var(--hp-line); }
-
-/* the "or" sits halfway down the divider; the cream ring opens the line around it */
-.hp-ybwf__or {
+/* the heading sits in white on a navy paint stroke (the director's brushstroke file, used as a
+   mask: public/brush/ybwf-stroke.webp), ™ inside the stroke. Sized so the stroke fits a 390px phone. */
+.hp-ybwf__heading { font-size: min(clamp(44px, 5vw, 72px), 7.4vw); }
+/* the stroke runs the full content width, edge to edge with the steps below; the words stay left */
+.hp-ybwf__heading .hp-brush { display: block; }
+/* the line under it: one line on desktop; wraps only when the screen is too narrow */
+.hp-ybwf__intro .hp-lead { max-width: none; }
+.hp-brush {
+	position: relative;
+	z-index: 0;
+	display: inline-block;
+	padding: 0.2em 0.95em 0.17em 0.56em;
+	color: var(--hp-white);
+	white-space: nowrap;
+}
+.hp-brush::before {
 	position: absolute;
-	top: 50%;
-	left: 0;
+	inset: 0;
+	z-index: -1;
+	background: var(--hp-ink);
+	content: '';
+	-webkit-mask: url('/brush/ybwf-stroke.webp') center / 100% 100% no-repeat;
+	mask: url('/brush/ybwf-stroke.webp') center / 100% 100% no-repeat;
+}
+.hp-tm { position: relative; top: 0.16em; margin-left: 0.05em; font: 700 0.26em/1 var(--hp-f-sign); vertical-align: top; }
+/* painted on left to right, letters and all, once it scrolls into view */
+@media (prefers-reduced-motion: no-preference) {
+	.hp-brush { clip-path: inset(-20% -4% -20% -4%); transition: clip-path 1s cubic-bezier(0.65, 0, 0.35, 1) 0.15s; }
+	.hp-brush[data-armed]:not([data-in]) { clip-path: inset(-20% 100% -20% -4%); }
+}
+
+.hp-ybwf__steps {
+	display: grid;
+	/* director reference: the photo step widest, the seasoning list narrow, the fried plate in between */
+	grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.95fr) minmax(0, 1.2fr);
+	gap: 56px 64px;
+	margin: 56px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.hp-ybwf__step { position: relative; display: flex; flex-direction: column; min-width: 0; container-type: inline-size; } /* the tile rows size from the column width */
+
+/* step heading: red number circle, title, gold brush underline */
+.hp-ybwf__title { display: flex; align-items: center; gap: 14px; min-height: 52px; margin: 0 0 24px; font: 800 clamp(18px, 1.8vw, 26px)/1.15 var(--hp-f-sign); letter-spacing: 0.02em; text-transform: uppercase; }
+.hp-ybwf__name { min-width: 0; text-wrap: balance; }
+.hp-ybwf__num {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 52px;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: var(--hp-red);
+	color: var(--hp-white);
+	font: 400 30px/1 var(--hp-f-display);
+}
+/* "or" / "and" sits in the gap between two steps, level with their titles */
+.hp-ybwf__join {
+	position: absolute;
+	top: 26px;
+	left: -32px;
 	z-index: 1;
 	display: grid;
 	place-items: center;
-	width: 60px;
+	width: 46px;
 	aspect-ratio: 1;
 	border-radius: 50%;
-	background: var(--hp-gold);
-	box-shadow: 0 0 0 10px var(--hp-cream);
-	color: var(--hp-ink);
-	font: 400 24px/1 var(--hp-f-display);
+	background: var(--hp-ink);
+	color: var(--hp-white);
+	font: 400 16px/1 var(--hp-f-display);
 	text-transform: uppercase;
-	translate: calc(-50% - 0.75px) -50%;
+	translate: -50% -50%;
 }
 
-/* cut-out photos stand on one shared floor line and cast a soft shadow */
-.hp-ybwf__media { display: flex; align-items: flex-end; justify-content: center; height: 250px; }
-.hp-ybwf__media img {
-	width: auto;
-	height: auto;
-	max-width: 100%;
-	max-height: 100%;
-	filter: drop-shadow(0 18px 16px var(--hp-shadow-food));
+/* step 1: raw product photo tiles, a wide one and a narrower one on top, three below. The photo fills
+   the whole tile and its name sits on a white card at the bottom (director reference, Dec 8).
+   Row heights follow the column's width (container units), so the grid keeps its shape at any size. */
+.hp-ybwf__tiles {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	grid-template-rows: 34cqw 31cqw;
+	gap: 6px;
 }
-.hp-ybwf__title {
+.hp-ybwf__tile {
+	position: relative;
+	display: block;
+	grid-column: span 4;
+	min-width: 0;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	border-radius: 12px;
+	background: var(--hp-line);
+	box-shadow: 0 10px 24px -16px var(--hp-shadow-deep);
+	color: var(--hp-ink);
+	text-align: center;
+	cursor: pointer;
+	transition: transform 0.25s var(--hp-ease), box-shadow 0.25s var(--hp-ease);
+}
+.hp-ybwf__tile:nth-child(1) { grid-column: span 7; }
+.hp-ybwf__tile:nth-child(2) { grid-column: span 5; }
+.hp-ybwf__tile:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -16px var(--hp-shadow-deep); }
+.hp-ybwf__tile:active { transform: translateY(0) scale(0.99); }
+.hp-ybwf__tile[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--hp-gold), 0 16px 30px -16px var(--hp-shadow-deep); }
+.hp-ybwf__tile-img { position: absolute; inset: 0; display: block; }
+.hp-ybwf__tile-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.5s var(--hp-ease); }
+.hp-ybwf__tile:hover .hp-ybwf__tile-img img { scale: 1.03; }
+.hp-ybwf__tile .hp-ybwf__cap {
+	position: absolute;
+	bottom: 6px;
+	left: 50%;
 	display: flex;
-	align-items: baseline;
-	gap: 12px;
-	margin: 36px 0 0;
-	font: 400 30px/1.05 var(--hp-f-display);
-	text-transform: uppercase;
-	text-wrap: balance;
+	flex-direction: column;
+	gap: 1px;
+	width: calc(100% - 12px);
+	max-width: 260px;
+	padding: 5px 8px 6px;
+	border-radius: 8px;
+	background: rgb(255 255 255 / 0.94);
+	box-shadow: 0 4px 12px -6px rgb(14 16 64 / 0.35);
+	translate: -50% 0;
 }
-.hp-ybwf__num { flex: none; color: var(--hp-blue); font-size: 56px; line-height: 0.8; }
-.hp-ybwf__text { max-width: 30ch; margin: 12px 0 0; color: var(--hp-ink-soft); font: 400 17px/1.5 var(--hp-f-body); }
+.hp-ybwf__tile .hp-ybwf__label { font: 800 clamp(15px, 6cqw, 22px)/1.1 var(--hp-f-sign); letter-spacing: -0.01em; }
+.hp-ybwf__detail { color: var(--hp-ink-soft); font: 500 clamp(11px, 3.4cqw, 13.5px)/1.25 var(--hp-f-body); }
+
+/* the check: hidden until the choice is picked */
+.hp-ybwf__check { flex: none; width: 26px; height: 26px; opacity: 0; scale: 0.4; transition: opacity 0.2s, scale 0.3s var(--hp-ease-out-expo); }
+.hp-ybwf__check circle { fill: var(--hp-gold); }
+.hp-ybwf__check path { stroke: var(--hp-ink); }
+[aria-pressed='true'] > .hp-ybwf__check { opacity: 1; scale: 1; }
+.hp-ybwf__tile .hp-ybwf__check { position: absolute; top: 8px; right: 8px; }
+
+/* step 2: seasonings as a list of rows, then the bottles you can buy */
+.hp-ybwf__list { display: flex; flex-direction: column; gap: 8px; }
+.hp-ybwf__opt {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 11px 12px 11px 18px;
+	border: 1.5px solid var(--hp-line);
+	border-radius: 12px;
+	background: var(--hp-white);
+	color: var(--hp-ink);
+	font: 400 18px/1.3 var(--hp-f-body);
+	text-align: left;
+	cursor: pointer;
+	transition: border-color 0.2s, background-color 0.2s, transform 0.25s var(--hp-ease);
+}
+.hp-ybwf__opt:hover { border-color: var(--hp-ink); transform: translateX(2px); }
+.hp-ybwf__opt[aria-pressed='true'] {
+	border-color: var(--hp-gold);
+	background: color-mix(in srgb, var(--hp-gold) 14%, var(--hp-white));
+	font-weight: 700;
+}
+/* the caption sits beside the bottles, and drops below them when the column is narrow */
+.hp-ybwf__shop { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin-top: 24px; }
+.hp-ybwf__bottles { display: flex; align-items: flex-end; padding-inline: 4px; }
+.hp-ybwf__bottles img { position: relative; width: auto; height: 124px; filter: drop-shadow(0 10px 10px var(--hp-shadow-food)); }
+.hp-ybwf__bottles img + img { margin-left: -20px; }
+/* three bottles: the middle one stands in front, a little taller, the outer two lean in behind it */
+.hp-ybwf__bottles img:nth-child(2):nth-last-child(2) { z-index: 1; height: 142px; }
+.hp-ybwf__bottles img:first-child:nth-last-child(3) { rotate: -5deg; transform-origin: bottom right; }
+.hp-ybwf__bottles img:last-child:nth-child(3) { rotate: 5deg; transform-origin: bottom left; }
+.hp-ybwf__aside { flex: 1 1 160px; margin: 0; padding-left: 14px; border-left: 3px solid var(--hp-red); color: var(--hp-ink-soft); font: 400 16px/1.4 var(--hp-f-body); }
+
+/* step 3: the fried version of the pick, cross-fading when the pick changes */
+.hp-ybwf__plate { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; background: var(--hp-white); box-shadow: 0 14px 32px -20px var(--hp-shadow-deep); }
+.hp-ybwf__plate-shot { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s ease; }
+.hp-ybwf__plate-shot[data-on] { opacity: 1; }
+.hp-ybwf__plate-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hp-ybwf__text { margin: 16px 0 0; font: 700 21px/1.3 var(--hp-f-sign); }
+
+/* the pick, the EBT note and the one button */
+.hp-ybwf__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px 28px;
+	margin-top: 48px;
+	padding-top: 24px;
+	border-top: 2px solid color-mix(in srgb, var(--hp-gold) 70%, transparent);
+}
+.hp-ybwf__pick { flex: 1 1 320px; margin: 0; padding-left: 16px; border-left: 4px solid var(--hp-red); font: 700 22px/1.35 var(--hp-f-sign); }
+.hp-ybwf__pick > span { display: inline-block; animation: hp-pick 0.4s var(--hp-ease-out-expo); }
+.hp-ybwf__note { margin: 0; color: var(--hp-ink-soft); font: 400 16px/1.3 var(--hp-f-body); }
+@keyframes hp-pick { from { opacity: 0; translate: 0 6px; } }
+
+/* reveal: once, when the steps scroll into view. Only armed by script, so with scripting off
+   (or reduced motion) everything is simply there. Delays: each step 260ms after the last,
+   its tiles 60ms apart. */
+@media (prefers-reduced-motion: no-preference) {
+	.hp-ybwf__num,
+	.hp-ybwf__join,
+	.hp-ybwf__title > span:last-child,
+	.hp-ybwf__tile,
+	.hp-ybwf__opt,
+	.hp-ybwf__shop,
+	.hp-ybwf__plate,
+	.hp-ybwf__text,
+	.hp-ybwf__bar {
+		--d: calc(var(--i, 0) * 260ms);
+		transition-property: opacity, translate, scale, transform, box-shadow, border-color, background-color;
+		transition-duration: 0.5s, 0.7s, 0.55s, 0.25s, 0.25s, 0.2s, 0.2s;
+		transition-timing-function: ease-out, var(--hp-ease-out-expo), var(--hp-ease-out-expo), var(--hp-ease), var(--hp-ease), ease, ease;
+		transition-delay: var(--d), var(--d), var(--d), 0s, 0s, 0s, 0s;
+	}
+	.hp-ybwf__step:nth-child(2) .hp-ybwf__join { --d: 200ms; }
+	.hp-ybwf__step:nth-child(3) .hp-ybwf__join { --d: 460ms; }
+	.hp-ybwf__title > span:last-child { --d: calc(var(--i, 0) * 260ms + 80ms); }
+	.hp-ybwf__tile,
+	.hp-ybwf__opt { --d: calc(var(--i, 0) * 260ms + 160ms + var(--j, 0) * 60ms); }
+	.hp-ybwf__shop,
+	.hp-ybwf__plate { --d: calc(var(--i, 0) * 260ms + 240ms); }
+	.hp-ybwf__text { --d: calc(var(--i, 0) * 260ms + 360ms); }
+	.hp-ybwf__bar { --d: 900ms; }
+
+	.hp-ybwf__body[data-armed]:not([data-in]) :is(.hp-ybwf__num, .hp-ybwf__join) { opacity: 0; scale: 0.4; }
+	.hp-ybwf__body[data-armed]:not([data-in]) :is(.hp-ybwf__title > span:last-child, .hp-ybwf__tile, .hp-ybwf__opt, .hp-ybwf__shop, .hp-ybwf__plate, .hp-ybwf__text, .hp-ybwf__bar) {
+		opacity: 0;
+		translate: 0 18px;
+	}
+}
+
+/* square buttons for the lower half, as in the presented PDF */
+.hp-btn--sq { border-width: 2px; border-radius: 4px; background: var(--hp-gold); }
+.hp-btn--blue { border-color: var(--hp-blue); background: var(--hp-blue); color: var(--hp-white); font-size: 16px; text-transform: uppercase; }
+.hp-btn--blue:hover { border-color: var(--hp-blue-deep); background: var(--hp-blue-deep); }
 
 /* ---------- Rewards: the one blue band, the phone breaks out of its top edge ---------- */
 .hp-rewards { --lift: 120px; margin-top: calc(var(--lift) + 8px); background: var(--hp-blue); color: var(--hp-white); }
@@ -901,58 +1083,75 @@ body { background: var(--hp-cream); }
 .hp-rewards__link:hover { color: var(--hp-white); }
 .hp-rewards :focus-visible { outline-color: var(--hp-gold); }
 
-/* ---------- Catering + Shop: flat split cards, words left, photo right ---------- */
+/* ---------- Catering + Shop: two open columns split by one line, like You Buy We Fry. No boxes. ---------- */
 .hp-pcards { padding: 112px 0 56px; color: var(--hp-ink); }
-.hp-pcards__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin: 0 auto; padding-block: 0; list-style: none; }
-.hp-pcard {
-	position: relative;
-	display: grid;
-	grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
-	min-height: 480px;
-	border: 1.5px solid var(--hp-line);
-	background: var(--hp-white);
-}
-.hp-pcard__copy { display: flex; flex-direction: column; align-items: flex-start; padding: 40px 36px 36px; }
+.hp-pcards__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.hp-pcard { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 0 56px; }
+.hp-pcard:first-child { padding-left: 0; }
+.hp-pcard:last-child { padding-right: 0; }
+.hp-pcard + .hp-pcard { border-left: 1.5px solid var(--hp-line); }
+.hp-pcard__media { order: -1; aspect-ratio: 3 / 2; margin-bottom: 32px; overflow: hidden; border-radius: 16px; background: var(--hp-sky); }
+.hp-pcard__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hp-pcard__copy { display: flex; flex-direction: column; align-items: flex-start; }
 .hp-pcard__title {
 	min-width: 0;
 	margin: 0;
-	font: 400 clamp(34px, 3.2vw, 46px)/0.98 var(--hp-f-display);
+	font: 400 clamp(34px, 3.2vw, 52px)/0.98 var(--hp-f-display);
 	text-transform: uppercase;
 	text-wrap: balance;
 	overflow-wrap: break-word;
 }
-.hp-pcard__text { max-width: 28ch; margin: 16px 0 32px; color: var(--hp-ink-soft); font: 400 17px/1.5 var(--hp-f-body); }
-.hp-pcard .hp-btn { margin-top: auto; }
-/* the whole card is the button's hit area */
+.hp-pcard__text { max-width: 36ch; margin: 12px 0 28px; color: var(--hp-ink-soft); font: 400 18px/1.5 var(--hp-f-body); text-wrap: pretty; }
+/* the whole column (photo included) is the button's hit area */
 .hp-pcard .hp-btn::after { content: ''; position: absolute; inset: 0; }
-.hp-pcard__media { position: relative; overflow: hidden; background: var(--hp-sky); }
-.hp-pcard__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* one hover signal: the card's button lights up wherever the pointer is on the card */
-.hp-pcard:hover .hp-btn { background: var(--hp-gold-hover); }
+/* one hover signal: the column's button darkens wherever the pointer is */
+.hp-pcard:hover .hp-btn--blue { border-color: var(--hp-blue-deep); background: var(--hp-blue-deep); }
 
-/* ---------- Come see us: store photo, one search, one link ---------- */
+/* ---------- Come see us: the store photo runs off the left edge; one joined search bar ---------- */
 .hp-visit { padding: 56px 0 128px; color: var(--hp-ink); }
 .hp-visit__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 40px 80px; }
-.hp-visit__media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--hp-ink); }
-.hp-visit__media img { width: 100%; height: 100%; object-fit: cover; }
-.hp-visit__form { max-width: 540px; margin-top: 36px; }
-.hp-visit__label { display: block; margin-bottom: 8px; font: 600 15px/1.3 var(--hp-f-body); }
-.hp-visit__row { display: flex; align-items: stretch; gap: 12px; }
+/* --bleed is the space left of the content edge; the page clips the few px a scrollbar adds */
+.hp-visit__media {
+	--bleed: calc(max(0px, (100vw - var(--hp-max)) / 2) + var(--hp-gutter));
+	height: clamp(360px, 40vw, 620px);
+	margin-left: calc(-1 * var(--bleed));
+	overflow: hidden;
+	border-radius: 0 16px 16px 0;
+	background: var(--hp-ink);
+}
+.hp-visit__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* the photo stack takes the wider column; room around it for the loose pile's tilt */
+.hp-visit__grid:has(.hp-visit__stack) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.hp-visit__stack { width: min(100%, 640px); aspect-ratio: 4 / 3; margin: 40px auto; color: var(--hp-ink); }
+.hp-visit__form { max-width: 540px; margin-top: 32px; }
+/* field and button share one frame; the frame shows the field's focus ring, the button keeps its own */
+.hp-visit__bar {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px;
+	border: 1.5px solid var(--hp-field-border);
+	border-radius: 8px;
+	background: var(--hp-white);
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+.hp-visit__bar:hover { border-color: var(--hp-ink); }
+.hp-visit__bar:has(.hp-visit__input:focus) { border-color: var(--hp-ink); box-shadow: 0 0 0 1.5px var(--hp-ink); }
 .hp-visit__input {
 	flex: 1;
 	min-width: 0;
-	padding: 12px 20px;
-	border: 1.5px solid var(--hp-field-border);
-	border-radius: 999px;
-	background: var(--hp-white);
+	padding: 10px 12px;
+	border: 0;
+	background: transparent;
 	color: var(--hp-ink);
 	font: 400 18px/24px var(--hp-f-body);
 }
+.hp-visit__input:focus-visible { outline: none; }
 .hp-visit__input::placeholder { color: var(--hp-field-label); }
-.hp-visit__row .hp-btn { flex: none; }
+.hp-visit__bar .hp-btn { flex: none; }
 .hp-visit__link {
 	display: inline-block;
-	margin-top: 24px;
+	margin-top: 20px;
 	color: var(--hp-blue);
 	font: 700 18px/1.3 var(--hp-f-sign);
 	text-decoration: underline;
@@ -962,30 +1161,29 @@ body { background: var(--hp-cream); }
 .hp-visit__link:hover { color: var(--hp-ink); }
 
 @media (max-width: 1100px) {
-	.hp-ybwf__step { padding-inline: 28px; }
-	.hp-ybwf__media { height: 190px; }
-	.hp-ybwf__title { gap: 8px; font-size: 24px; }
-	.hp-ybwf__num { font-size: 44px; }
-	.hp-ybwf__or { width: 48px; box-shadow: 0 0 0 8px var(--hp-cream); font-size: 19px; }
-	.hp-pcards__list { grid-template-columns: minmax(0, 1fr); }
-	.hp-pcard { min-height: 400px; }
+	.hp-ybwf__steps { column-gap: 48px; }
+	.hp-ybwf__join { left: -24px; width: 38px; font-size: 13px; }
+	.hp-ybwf__title { gap: 10px; }
+	.hp-ybwf__num { width: 44px; font-size: 26px; }
+	.hp-ybwf__bottles img { height: 104px; }
+	.hp-ybwf__bottles img:nth-child(2):nth-last-child(2) { height: 120px; }
+	.hp-pcard { padding-inline: 32px; }
 	.hp-visit__grid { gap: 40px 48px; }
+}
+
+@media (max-width: 960px) {
+	/* one column (tablets and phones): the "or" / "and" circle sits centred on the gap between two steps */
+	.hp-ybwf__steps { grid-template-columns: minmax(0, 1fr); row-gap: 88px; margin-top: 40px; }
+	.hp-ybwf__join { top: -44px; left: 50%; }
+	.hp-ybwf__title { font-size: 22px; }
+	.hp-ybwf__plate { aspect-ratio: 16 / 9; }
 }
 
 @media (max-width: 767px) {
 	.hp-lead { font-size: 17px; }
 
 	.hp-ybwf { padding: 64px 0 72px; }
-	.hp-ybwf__head { flex-direction: column; align-items: flex-start; }
-	.hp-ybwf__action { align-items: flex-start; }
-	.hp-ybwf__steps { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
-	.hp-ybwf__step,
-	.hp-ybwf__step:first-child,
-	.hp-ybwf__step:last-child { padding: 0; }
-	.hp-ybwf__step + .hp-ybwf__step { margin-top: 48px; padding-top: 64px; border-top: 1.5px solid var(--hp-line); border-left: 0; }
-	.hp-ybwf__or { top: 0; left: 50%; translate: -50% calc(-50% - 0.75px); }
-	.hp-ybwf__media { height: 200px; }
-	.hp-ybwf__title { margin-top: 24px; font-size: 28px; }
+	.hp-ybwf__pick { font-size: 19px; }
 
 	.hp-rewards { --lift: 64px; }
 	.hp-rewards__inner { grid-template-columns: minmax(0, 1fr); }
@@ -995,15 +1193,21 @@ body { background: var(--hp-cream); }
 	.hp-app-btn { flex: 1 1 150px; gap: 8px; min-width: 0; padding: 12px 16px; font-size: 18px; }
 
 	.hp-pcards { padding: 64px 0 24px; }
-	.hp-pcards__list { gap: 24px; }
-	.hp-pcard { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-	.hp-pcard__media { order: -1; aspect-ratio: 4 / 3; }
-	.hp-pcard__copy { padding: 28px 24px 28px; }
-	.hp-pcard__text { margin-bottom: 24px; }
+	.hp-pcards__list { grid-template-columns: minmax(0, 1fr); }
+	.hp-pcard,
+	.hp-pcard:first-child,
+	.hp-pcard:last-child { padding: 0; }
+	.hp-pcard + .hp-pcard { margin-top: 40px; padding-top: 40px; border-top: 1.5px solid var(--hp-line); border-left: 0; }
+	.hp-pcard__media { margin-bottom: 24px; aspect-ratio: 4 / 3; }
+	.hp-pcard__text { margin-bottom: 24px; font-size: 17px; }
 
 	.hp-visit { padding: 40px 0 80px; }
-	.hp-visit__grid { grid-template-columns: minmax(0, 1fr); }
-	.hp-visit__row { flex-direction: column; }
+	.hp-visit__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+	/* on phones the photo runs edge to edge */
+	.hp-visit__media { height: auto; margin-inline: calc(-1 * var(--hp-gutter)); aspect-ratio: 4 / 3; border-radius: 0; }
+	.hp-visit__grid:has(.hp-visit__stack) { grid-template-columns: minmax(0, 1fr); }
+	.hp-visit__stack { width: calc(100% - 16px); margin: 16px auto 24px; }
+	.hp-visit__input { padding-inline: 8px; font-size: 17px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1406,7 +1610,7 @@ body { background: var(--hp-cream); }
 	left: var(--hp-gutter);
 	bottom: 36px;
 	margin: 0;
-	color: var(--hp-cream);
+	color: var(--hp-paper);
 	font: 800 132px/0.86 var(--hp-f-sign);
 	letter-spacing: -0.055em;
 	text-transform: uppercase;
@@ -1449,7 +1653,7 @@ body { background: var(--hp-cream); }
 		overflow-y: auto;
 		padding: 12px;
 		border-radius: 24px;
-		background: var(--hp-cream);
+		background: var(--hp-paper);
 		box-shadow: 0 12px 32px rgb(7 26 51 / 0.12);
 	}
 	.hp-nav.menu-open .hp-nav__menu {
@@ -1501,7 +1705,8 @@ body { background: var(--hp-cream); }
 	.hp-hero__heading { max-width: 320px; margin: 0 auto; font-size: 40px; line-height: 40px; }
 	.hp-hero__sub { font: 400 16px/22.4px var(--hp-f-body); }
 	.hp-hero__media::after { background: linear-gradient(0deg, rgb(12 9 6 / 0.82) 0%, rgb(12 9 6 / 0.55) 32%, rgb(12 9 6 / 0) 58%); }
-	.hp-hero__graphic { top: calc(var(--hp-nav-h) + 40px); width: calc(100% - 32px); height: auto; max-height: calc(100% - var(--hp-nav-h) - 170px); }
+	/* centred in the space between the nav and the button, so wide banners do not leave a gap below */
+	.hp-hero__graphic { top: calc((100% + var(--hp-nav-h) - 90px) / 2); translate: -50% -50%; width: calc(100% - 32px); height: auto; max-height: calc(100% - var(--hp-nav-h) - 170px); }
 	.hp-hero__slide--graphic .hp-hero__content { bottom: 64px; }
 	.hp-hero__segs { right: 50%; bottom: 22px; translate: 50% 0; }
 	.hp-hero__content .hp-btn { margin-top: 24px; }
@@ -1636,4 +1841,10 @@ body { background: var(--hp-cream); }
 @media (prefers-reduced-motion: reduce) {
 	.hp-nav__order::before,
 	.hp-nav__order:hover::before { animation: none; }
+}
+
+/* Plus Jakarta Sans ExtraBold is set loose at display sizes: every big headline tracks in a little.
+   Last in the file so it wins over the per-heading values tuned for the old display face. */
+:is(.hp-display, .hp-h2, .hp-hero__heading, .hp-tabs__title, .hp-pcard__title, .hp-chero__title, .hp-band__title, .hp-news__label, .hp-post__title, .hp-footer__lead-title) {
+	letter-spacing: -0.025em;
 }

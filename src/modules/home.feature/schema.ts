@@ -1,4 +1,4 @@
-import { defineField } from 'sanity'
+import { defineArrayMember, defineField } from 'sanity'
 import { TfiLocationPin } from 'react-icons/tfi'
 import defineModule from '@/sanity/schemaTypes/fragments/define-module'
 import { photo } from '@/sanity/schemaTypes/fragments/home-fields'
@@ -11,7 +11,23 @@ export default defineModule({
 	icon: TfiLocationPin,
 	groups: [{ name: 'content', default: true }],
 	fields: [
-		photo('image', { description: 'A store photo, shown 4:3 beside the search.', validation: (Rule: any) => Rule.required(), group: 'content' }),
+		defineField({
+			name: 'photos',
+			title: 'Store photos',
+			description:
+				'Shown as a stack of photos beside the search; visitors drag or tap through them and they cycle on their own. First photo shows on top. Landscape photos, at least 1200px wide.',
+			type: 'array',
+			of: [
+				defineArrayMember({
+					type: 'image',
+					options: { hotspot: true, metadata: ['lqip'] },
+					fields: [defineField({ name: 'alt', type: 'string', description: 'Describe the photo for screen readers.' })],
+				}),
+			],
+			validation: (Rule) => Rule.min(2).max(6),
+			group: 'content',
+		}),
+		photo('image', { title: 'Single photo (fallback)', description: 'Used only if there are fewer than 2 store photos above.', group: 'content' }),
 		defineField({ name: 'heading', type: 'string', validation: (Rule) => Rule.required(), group: 'content' }),
 		defineField({ name: 'text', type: 'text', rows: 2, group: 'content' }),
 		defineField({
@@ -25,7 +41,7 @@ export default defineModule({
 		}),
 	],
 	preview: {
-		select: { title: 'heading', media: 'image' },
+		select: { title: 'heading', media: 'photos.0' },
 		prepare: ({ title, media }) => ({ title, subtitle: 'Photo + store search', media }),
 	},
 })

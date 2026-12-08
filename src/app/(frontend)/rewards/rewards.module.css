@@ -6,13 +6,13 @@
 	--blue: #1e22aa;
 	--blue-deep: #161a85;
 	--silver: #b0b7bc;
-	--cream: #fff8e8;
+	--cream: #f6f7f9;
 	--card: #fff;
 	--ease: cubic-bezier(0.16, 1, 0.3, 1);
 	--spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 	--f-display: var(--font-brand-display), 'Arial Black', sans-serif;
 	--f-sign: var(--font-brand-sign), 'Helvetica Neue', Arial, sans-serif;
-	--f-body: var(--font-hanken), 'Helvetica Neue', Arial, sans-serif;
+	--f-body: var(--font-brand-sign), 'Helvetica Neue', Arial, sans-serif;
 
 	background: transparent; /* nautical backdrop shows through */
 	color: var(--ink);

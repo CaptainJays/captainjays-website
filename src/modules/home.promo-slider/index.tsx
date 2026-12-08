@@ -12,7 +12,10 @@ type Card = {
 	ctas?: Cta[]
 }
 
-/** Flat split cards (words left, photo right, one button), side by side. Nothing slides. */
+/**
+ * Catering + Shop: two open columns on the page, split by one line like You Buy We Fry.
+ * Photo first, then title, text and one square button. No card frames; nothing slides.
+ */
 export default function ({
 	slides,
 	...props
@@ -25,31 +28,33 @@ export default function ({
 
 	return (
 		<Module className="hp-pcards" {...props}>
-			<ul className="hp-wrap hp-pcards__list" role="list">
-				{slides.map((card) => {
-					const cta = card.ctas?.[0]
-					return (
-						<li key={card._key} className="hp-pcard">
-							<div className="hp-pcard__copy">
-								<h2 className="hp-pcard__title">{card.heading}</h2>
-								{card.text && <p className="hp-pcard__text">{card.text}</p>}
-								{cta?.link && (
-									<SanityLink link={cta.link as SanityLinkType} className="hp-btn hp-btn--primary hp-btn--lg" />
-								)}
-							</div>
-							<div className="hp-pcard__media">
-								<Img
-									image={card.image}
-									width={720}
-									sizes="(max-width: 767px) 100vw, (max-width: 1440px) 25vw, 340px"
-									alt={stegaClean(card.image?.alt) ?? ''}
-									loading="lazy"
-								/>
-							</div>
-						</li>
-					)
-				})}
-			</ul>
+			<div className="hp-wrap">
+				<ul className="hp-pcards__list" role="list">
+					{slides.map((card) => {
+						const cta = card.ctas?.[0]
+						return (
+							<li key={card._key} className="hp-pcard">
+								<div className="hp-pcard__copy">
+									<h2 className="hp-pcard__title">{card.heading}</h2>
+									{card.text && <p className="hp-pcard__text">{card.text}</p>}
+									{cta?.link && (
+										<SanityLink link={cta.link as SanityLinkType} className="hp-btn hp-btn--sq hp-btn--blue" />
+									)}
+								</div>
+								<div className="hp-pcard__media">
+									<Img
+										image={card.image}
+										width={1200}
+										sizes="(max-width: 767px) 100vw, (max-width: 1440px) 46vw, 660px"
+										alt={stegaClean(card.image?.alt) ?? ''}
+										loading="lazy"
+									/>
+								</div>
+							</li>
+						)
+					})}
+				</ul>
+			</div>
 		</Module>
 	)
 }
