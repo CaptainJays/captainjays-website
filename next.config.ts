@@ -70,6 +70,13 @@ const nextConfig: NextConfig = {
 			{ source: '/store-locator', destination: '/locations', permanent: true },
 			{ source: '/captain-jays-fish-chicken-fried-menu', destination: '/menu/fried', permanent: true },
 			{ source: '/fresh-market-menu', destination: '/menu/fresh', permanent: true },
+			{ source: '/talk-to-us-2', destination: '/contact', permanent: true },
+			{ source: '/join-our-team', destination: '/contact', permanent: true },
+			{ source: '/app', destination: '/rewards', permanent: true },
+			{ source: '/mobile', destination: '/rewards', permanent: true },
+			{ source: '/login', destination: '/rewards', permanent: true },
+			{ source: '/my-account', destination: '/rewards', permanent: true },
+			{ source: '/lm', destination: '/', permanent: true },
 			...sanityRedirects,
 		]
 	},

@@ -1,0 +1,541 @@
+[
+	{
+		"_key": "hp1",
+		"_type": "home.hero",
+		"ctas": [
+			{
+				"_key": "hp2",
+				"_type": "cta",
+				"link": {
+					"_type": "link",
+					"external": "https://captainjays.orderexperience.net/locations",
+					"label": "Order now",
+					"type": "external"
+				}
+			}
+		],
+		"graphics": [
+			{
+				"_key": "c4901cb11f74",
+				"_type": "heroGraphic",
+				"background": "#fdfdfd",
+				"image": {
+					"_type": "image",
+					"alt": "Boneless just got bolder: 10 pieces for $9.49",
+					"asset": {
+						"_ref": "image-fccb2c9f6972cd63cb6be07a38bee81c102c9abd-1000x1000-png",
+						"_type": "reference"
+					}
+				}
+			}
+		],
+		"heading": "Wing Dings just got bolder",
+		"image": {
+			"_type": "image",
+			"alt": "Crispy Wing Dings falling in slow motion",
+			"asset": {
+				"_ref": "image-7afe7951c21cce73c9160d7928ecc2a855917dd1-2400x1350-jpg",
+				"_type": "reference"
+			}
+		},
+		"text": "10 pieces for $9.49. Sauced in your favorite flavor.",
+		"video": {
+			"_type": "file",
+			"asset": {
+				"_ref": "file-d508a810d349f8ff426117ce3b8d14cb20087d5c-mp4",
+				"_type": "reference"
+			}
+		}
+	},
+	{
+		"_key": "hp3",
+		"_type": "ticker",
+		"items": [
+			{
+				"_key": "hp4",
+				"_type": "tickerItem",
+				"link": {
+					"_type": "link",
+					"external": "https://captainjays.orderexperience.net/locations",
+					"label": "Order now",
+					"type": "external"
+				},
+				"text": "New! The Surf & Turf Feast is here. Order now"
+			},
+			{
+				"_key": "hp5",
+				"_type": "tickerItem",
+				"link": {
+					"_type": "link",
+					"external": "/locations?fresh=1",
+					"label": "Find a Fresh Market",
+					"type": "external"
+				},
+				"text": "EBT accepted at Fresh Market stores"
+			}
+		],
+		"tone": "gold"
+	},
+	{
+		"_key": "hp6",
+		"_type": "home.menu-tabs",
+		"tabs": [
+			{
+				"_key": "hp7",
+				"_type": "menuTab",
+				"items": [
+					{
+						"_key": "607d2ce7b4bc",
+						"_ref": "menu-itm-fried-whole-wings-5-wings",
+						"_type": "reference"
+					},
+					{
+						"_key": "5e10fb41e6f5",
+						"_ref": "menu-item-fried-combos-surf-and-turf-feast",
+						"_type": "reference"
+					},
+					{
+						"_key": "4782c67dba6f",
+						"_ref": "menu-itm-fried-specials-special-20-wings-family-fries-2-liter",
+						"_type": "reference"
+					}
+				],
+				"title": "Best sellers"
+			},
+			{
+				"_key": "hpb",
+				"_type": "menuTab",
+				"items": [
+					{
+						"_key": "hpc",
+						"_ref": "menu-item-fried-fish-catfish-fillet",
+						"_type": "reference"
+					},
+					{
+						"_key": "hpd",
+						"_ref": "menu-item-fried-shrimp-large-shrimp",
+						"_type": "reference"
+					},
+					{
+						"_key": "hpe",
+						"_ref": "menu-item-fried-fish-whiting-fillet",
+						"_type": "reference"
+					}
+				],
+				"title": "Fish & seafood"
+			},
+			{
+				"_key": "hpf",
+				"_type": "menuTab",
+				"items": [
+					{
+						"_key": "hpg",
+						"_ref": "menu-item-fried-wing-dings-nashville-hot-wing-dings",
+						"_type": "reference"
+					},
+					{
+						"_key": "hph",
+						"_ref": "menu-item-fried-wing-dings-hot-honey-wing-dings",
+						"_type": "reference"
+					},
+					{
+						"_key": "hpi",
+						"_ref": "menu-item-fried-wing-dings-ghost-pepper-wing-dings",
+						"_type": "reference"
+					}
+				],
+				"title": "Bring the heat"
+			}
+		]
+	},
+	{
+		"_key": "hpl",
+		"_type": "home.promo-slider",
+		"slides": [
+			{
+				"_key": "hpm",
+				"_type": "promoSlide",
+				"ctas": [
+					{
+						"_key": "hpn",
+						"_type": "cta",
+						"link": {
+							"_type": "link",
+							"internal": {
+								"_ref": "page-catering",
+								"_type": "reference"
+							},
+							"label": "Plan catering",
+							"type": "internal"
+						}
+					}
+				],
+				"eyebrow": "Catering",
+				"heading": "Feeding a crowd?",
+				"image": {
+					"_type": "image",
+					"alt": "Captain Jay’s team behind a catering table of trays",
+					"asset": {
+						"_ref": "image-23cd73a5e011b8463e3f32221e3b50021651523f-1231x1070-jpg",
+						"_type": "reference"
+					},
+					"crop": {
+						"_type": "sanity.imageCrop",
+						"bottom": 0,
+						"left": 0,
+						"right": 0,
+						"top": 0
+					},
+					"hotspot": {
+						"_type": "sanity.imageHotspot",
+						"height": 0.5,
+						"width": 0.5,
+						"x": 0.6,
+						"y": 0.3
+					}
+				},
+				"studio": false,
+				"text": "Wings by the 50, family fish dinners and half pans of sides.",
+				"tone": "gold"
+			},
+			{
+				"_key": "hpo",
+				"_type": "promoSlide",
+				"ctas": [
+					{
+						"_key": "hpp",
+						"_type": "cta",
+						"link": {
+							"_type": "link",
+							"external": "https://captainjaysretail.net",
+							"label": "Shop seasonings",
+							"type": "external"
+						}
+					}
+				],
+				"eyebrow": "Shop",
+				"heading": "Take the flavor home",
+				"image": {
+					"_type": "image",
+					"alt": "Captain Jay’s lemon pepper famous seasoning with fried wings and lemons",
+					"asset": {
+						"_ref": "image-aad2c51d1f033fc9ed2e8a53e63b014c7b281f98-1600x1600-jpg",
+						"_type": "reference"
+					}
+				},
+				"text": "World famous lemon pepper, seasonings and breading mixes, shipped to your door.",
+				"tone": "sky"
+			}
+		]
+	},
+	{
+		"_key": "hps",
+		"_type": "home.builder",
+		"heading": "You buy. We fry.",
+		"items": [
+			{
+				"_key": "hpt",
+				"_type": "builderItem",
+				"ctas": [
+					{
+						"_key": "hpu",
+						"_type": "cta",
+						"link": {
+							"_type": "link",
+							"external": "/menu/fresh",
+							"label": "Fresh Market menu",
+							"type": "external"
+						}
+					}
+				],
+				"image": {
+					"_type": "image",
+					"alt": "Fresh fish and seafood on ice in the Captain Jay’s You Buy We Fry case",
+					"asset": {
+						"_ref": "image-fd088e950a249ebf6d1713d2a13ca74bfebdb40b-1024x768-jpg",
+						"_type": "reference"
+					}
+				},
+				"text": "Fresh fish, shrimp and chicken by the piece at our Fresh Market stores. EBT accepted on eligible items.",
+				"title": "Pick it fresh"
+			},
+			{
+				"_key": "hpv",
+				"_type": "builderItem",
+				"ctas": [
+					{
+						"_key": "hpw",
+						"_type": "cta",
+						"link": {
+							"_type": "link",
+							"external": "/locations?fresh=1",
+							"label": "Find a Fresh Market",
+							"type": "external"
+						}
+					}
+				],
+				"image": {
+					"_type": "image",
+					"alt": "Captain Jay’s lemon pepper seasoning",
+					"asset": {
+						"_ref": "image-74edc0fbdbf689092f5acff94b6e50d2761f210f-1200x1200-jpg",
+						"_type": "reference"
+					}
+				},
+				"text": "Our house seasoning, lemon pepper or Blazin’ Cajun. Or keep it plain.",
+				"title": "We season it"
+			},
+			{
+				"_key": "hpx",
+				"_type": "builderItem",
+				"ctas": [
+					{
+						"_key": "hpy",
+						"_type": "cta",
+						"link": {
+							"_type": "link",
+							"external": "/locations?fresh=1",
+							"label": "Find a Fresh Market",
+							"type": "external"
+						}
+					}
+				],
+				"image": {
+					"_type": "image",
+					"alt": "Fried whiting fillets with fries",
+					"asset": {
+						"_ref": "image-58df5894dfb8e3dd37bce30115d757b2388737ba-1400x939-jpg",
+						"_type": "reference"
+					}
+				},
+				"text": "Hot, crispy and ready while you wait.",
+				"title": "We fry it"
+			},
+			{
+				"_key": "hpz",
+				"_type": "builderItem",
+				"ctas": [
+					{
+						"_key": "hp10",
+						"_type": "cta",
+						"link": {
+							"_type": "link",
+							"external": "https://captainjaysretail.net",
+							"label": "Shop breading mixes",
+							"type": "external"
+						}
+					}
+				],
+				"image": {
+					"_type": "image",
+					"alt": "Captain Jay’s chicken and fish fry breading mixes",
+					"asset": {
+						"_ref": "image-e4253d7189525cc46eca5b3dd3d0e8157808205e-2000x1342-jpg",
+						"_type": "reference"
+					},
+					"crop": {
+						"_type": "sanity.imageCrop",
+						"bottom": 0,
+						"left": 0,
+						"right": 0,
+						"top": 0
+					},
+					"hotspot": {
+						"_type": "sanity.imageHotspot",
+						"height": 0.5,
+						"width": 0.5,
+						"x": 0.47,
+						"y": 0.5
+					}
+				},
+				"text": "Cook it your way with our breading mixes and seasonings.",
+				"title": "Or take it home"
+			}
+		]
+	},
+	{
+		"_key": "hp11",
+		"_type": "home.rewards",
+		"bigImage": {
+			"_type": "image",
+			"alt": "Captain Jay’s app: Eat. Earn. Repeat.",
+			"asset": {
+				"_ref": "image-b862a6ec9739818fd48b01813742ed7ad2ccfbfd-645x1400-jpg",
+				"_type": "reference"
+			}
+		},
+		"ctas": [
+			{
+				"_key": "hp12",
+				"_type": "cta",
+				"link": {
+					"_type": "link",
+					"internal": {
+						"_ref": "page-rewards",
+						"_type": "reference"
+					},
+					"label": "How rewards work",
+					"type": "internal"
+				}
+			},
+			{
+				"_key": "hp13",
+				"_type": "cta",
+				"link": {
+					"_type": "link",
+					"external": "https://apps.apple.com/us/app/captain-jays-fish-chicken/id6788612257",
+					"label": "Download app",
+					"type": "external"
+				}
+			}
+		],
+		"eyebrow": "Order ahead",
+		"heading": "Eat. Earn. Repeat.",
+		"smallImage": {
+			"_type": "image",
+			"alt": "Order counter inside a Captain Jay’s",
+			"asset": {
+				"_ref": "image-e9acaa9b379a9be80fa4ce52161075ae4b5f706b-1360x1020-jpg",
+				"_type": "reference"
+			}
+		},
+		"text": "Order pickup in the Captain Jay’s app, reorder your favorites in a tap, and turn your orders into free favorites."
+	},
+	{
+		"_key": "hp14",
+		"_type": "home.feature",
+		"ctas": [
+			{
+				"_key": "hp15",
+				"_type": "cta",
+				"link": {
+					"_type": "link",
+					"internal": {
+						"_ref": "page-about",
+						"_type": "reference"
+					},
+					"label": "Our story",
+					"type": "internal"
+				}
+			}
+		],
+		"eyebrow": "Our story",
+		"heading": "Detroit-born fish & chicken",
+		"image": {
+			"_type": "image",
+			"alt": "Captain Jay’s Fish & Chicken storefront lit up at night",
+			"asset": {
+				"_ref": "image-5706fa9924243216287b65786e315fb35ceb42da-1024x768-jpg",
+				"_type": "reference"
+			},
+			"crop": {
+				"_type": "sanity.imageCrop",
+				"bottom": 0,
+				"left": 0,
+				"right": 0,
+				"top": 0
+			},
+			"hotspot": {
+				"_type": "sanity.imageHotspot",
+				"height": 0.5,
+				"width": 0.5,
+				"x": 0.45,
+				"y": 0.45
+			}
+		},
+		"secondImage": {
+			"_type": "image",
+			"alt": "Captain Jay’s dining room with the order counter behind",
+			"asset": {
+				"_ref": "image-7e28ebd8c1c29615f8d37c0541a5f7c4a4e9ec01-1024x768-jpg",
+				"_type": "reference"
+			}
+		},
+		"text": "Home of You Buy, We Fry®. Fish, chicken and shrimp, fried to order since 2003."
+	},
+	{
+		"_key": "hp16",
+		"_type": "home.bento",
+		"cards": [
+			{
+				"_key": "hp17",
+				"_type": "bentoCard",
+				"image": {
+					"_type": "image",
+					"alt": "Grocery shelves, fresh fruit and coolers inside a Captain Jay’s Fresh Market",
+					"asset": {
+						"_ref": "image-bfd3bec686969cf38164aa25a043ce47a53ef1c2-1024x768-jpg",
+						"_type": "reference"
+					},
+					"crop": {
+						"_type": "sanity.imageCrop",
+						"bottom": 0,
+						"left": 0,
+						"right": 0,
+						"top": 0
+					},
+					"hotspot": {
+						"_type": "sanity.imageHotspot",
+						"height": 0.5,
+						"width": 0.5,
+						"x": 0.45,
+						"y": 0.5
+					}
+				},
+				"label": "Fresh Market",
+				"link": {
+					"_type": "link",
+					"external": "/locations?fresh=1",
+					"label": "Fresh Market",
+					"type": "external"
+				},
+				"text": "Fresh seafood and poultry by the piece, plus grocery essentials. EBT accepted at participating markets."
+			},
+			{
+				"_key": "hp18",
+				"_type": "bentoCard",
+				"image": {
+					"_type": "image",
+					"alt": "Table of Captain Jay’s fried chicken, fish, shrimp and fries",
+					"asset": {
+						"_ref": "image-2339d4c326b5c8a6c7afa3f5a954c6d92432fea1-768x1024-jpg",
+						"_type": "reference"
+					}
+				},
+				"label": "Catering",
+				"link": {
+					"_type": "link",
+					"internal": {
+						"_ref": "page-catering",
+						"_type": "reference"
+					},
+					"label": "Catering",
+					"type": "internal"
+				},
+				"text": "Parties, offices, church events and game day. Call your store or send us the details."
+			},
+			{
+				"_key": "hp19",
+				"_type": "bentoCard",
+				"image": {
+					"_type": "image",
+					"alt": "Captain Jay’s seasoning gift box with five shakers",
+					"asset": {
+						"_ref": "image-a41fae75c4e55a28208e212212c3cc1d4d43aca5-1600x1600-jpg",
+						"_type": "reference"
+					}
+				},
+				"label": "Shop",
+				"link": {
+					"_type": "link",
+					"external": "https://captainjaysretail.net",
+					"label": "Shop",
+					"type": "external"
+				},
+				"showWhole": true,
+				"text": "Lemon pepper, seasonings and breading mixes, shipped to your door."
+			}
+		],
+		"heading": "More Captain Jay’s"
+	}
+]

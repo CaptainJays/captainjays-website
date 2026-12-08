@@ -41,7 +41,17 @@ export default defineModule({
 					name: 'heroGraphic',
 					type: 'object',
 					fields: [
-						photo('image', { description: 'Square or landscape artwork.', validation: (Rule: any) => Rule.required() }),
+						photo('image', {
+							description: 'Square or landscape artwork. With a video below, this is the still shown while the video loads (use a frame from it).',
+							validation: (Rule: any) => Rule.required(),
+						}),
+						defineField({
+							name: 'video',
+							title: 'Video (optional)',
+							description: 'Fills the whole slide instead of the artwork, plays once from the start each time the slide comes up, and the slide moves on when it ends. MP4, 1080p, silent.',
+							type: 'file',
+							options: { accept: 'video/mp4,video/webm' },
+						}),
 						defineField({
 							name: 'background',
 							description: 'Fill behind the artwork, matching its own background (hex, e.g. #ffffff).',

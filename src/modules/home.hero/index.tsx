@@ -5,7 +5,7 @@ import type { Cta } from '@/sanity/types'
 import SanityLink, { type SanityLinkType } from '@/ui/sanity-link'
 import HeroSlides from './slides'
 
-type Graphic = { _key: string; image?: any; background?: string; ctas?: Cta[] }
+type Graphic = { _key: string; image?: any; background?: string; ctas?: Cta[]; video?: { url?: string; mimeType?: string } | null }
 
 export default function ({
 	heading,
@@ -97,6 +97,34 @@ export default function ({
 
 			{slides.map((g) => {
 				const gCta = g.ctas?.[0] ?? cta
+				// video slide: the film fills the slide like the main photo, plays from the start each time, then the slide moves on
+				if (g.video?.url)
+					return (
+						<div key={g._key} className="hp-hero__slide hp-hero__slide--film" data-film="" aria-hidden="true" inert>
+							<div className="hp-hero__media">
+								<img
+									src={src(g.image, 1920)}
+									srcSet={srcSet(g.image, [828, 1200, 1600, 1920])}
+									sizes="100vw"
+									alt=""
+									width={1920}
+									height={1080}
+									loading="lazy"
+									decoding="async"
+								/>
+								<video className="hp-hero__film" muted playsInline preload="none" aria-hidden="true" tabIndex={-1}>
+									<source src={g.video.url} type={stegaClean(g.video.mimeType) || 'video/mp4'} />
+								</video>
+							</div>
+							{gCta?.link && (
+								<div className="hp-hero__content">
+									<div className="hp-wrap">
+										<SanityLink link={gCta.link as SanityLinkType} className="hp-btn hp-btn--primary hp-btn--lg" />
+									</div>
+								</div>
+							)}
+						</div>
+					)
 				const bg = stegaClean(g.background)
 				const dims = g.image.asset?.metadata?.dimensions
 				// wide banners (e.g. 2400x1260) show about 1100px across on desktop, square art about 600px

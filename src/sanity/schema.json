@@ -498,6 +498,38 @@
   },
   {
     "type": "type",
+    "name": "heroGraphic.video",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "asset": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "sanity.fileAsset.reference"
+          },
+          "optional": true
+        },
+        "media": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "heroGraphic.video.media"
+          },
+          "optional": true
+        },
+        "_type": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string",
+            "value": "file"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "type",
     "name": "promoSlide.image",
     "value": {
       "type": "object",
@@ -2304,6 +2336,14 @@
                   "value": {
                     "type": "inline",
                     "name": "heroGraphic.image"
+                  },
+                  "optional": true
+                },
+                "video": {
+                  "type": "objectAttribute",
+                  "value": {
+                    "type": "inline",
+                    "name": "heroGraphic.video"
                   },
                   "optional": true
                 },

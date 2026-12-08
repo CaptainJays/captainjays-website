@@ -478,7 +478,8 @@ body { background: var(--hp-paper); }
 
 .hp-hero__media { position: absolute; inset: 0; }
 .hp-hero__media img,
-.hp-hero__video {
+.hp-hero__video,
+.hp-hero__film {
 	position: absolute;
 	inset: 0;
 	width: 100%;
@@ -492,8 +493,13 @@ body { background: var(--hp-paper); }
 }
 .hp-hero.is-paused .hp-hero__media img { animation-play-state: paused; }
 /* the poster frame paints first (LCP); the video fades in once it is really playing */
-.hp-hero__video { opacity: 0; transition: opacity 0.6s ease; }
-.hp-hero__video.is-playing { opacity: 1; }
+.hp-hero__video,
+.hp-hero__film { opacity: 0; transition: opacity 0.6s ease; }
+.hp-hero__video.is-playing,
+.hp-hero__film.is-playing { opacity: 1; }
+/* film slide: its still is a frame of the film, so it holds still; the segment follows the film (slides.tsx) */
+.hp-hero__slide--film .hp-hero__media img { animation: none; }
+.hp-hero__seg[data-film][aria-current] i { animation: none; }
 
 /* finished-graphic slide: the artwork whole, on its own background colour,
    with the site's nautical line art filling the open side */
@@ -852,7 +858,7 @@ body { background: var(--hp-paper); }
 .hp-ybwf__steps {
 	display: grid;
 	/* director reference: the photo step widest, the seasoning list narrow, the fried plate in between */
-	grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.95fr) minmax(0, 1.2fr);
+	grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.95fr) minmax(0, 1fr);
 	gap: 56px 64px;
 	margin: 56px 0 0;
 	padding: 0;
