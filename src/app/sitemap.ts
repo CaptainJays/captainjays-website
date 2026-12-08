@@ -52,7 +52,8 @@ export default async function (): Promise<MetadataRoute.Sitemap> {
 	const MENUS = await getMenus()
 	const menus: MetadataRoute.Sitemap = MENU_KEYS.flatMap((key) => [
 		{ url: `${base}/menu/${key}`, priority: 0.9 },
-		...MENUS[key].categories.map((c) => ({ url: `${base}/menu/${key}/${c.id}`, priority: 0.7 })),
+		// the Fresh Market menu has no category pages
+		...(key === 'fresh' ? [] : MENUS[key].categories).map((c) => ({ url: `${base}/menu/${key}/${c.id}`, priority: 0.7 })),
 	])
 
 	return [...Object.values(data ?? {}).flat(), ...menus]

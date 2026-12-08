@@ -54,7 +54,7 @@ export async function getAgentDirections() {
 					'',
 					`- [Fried Menu](${baseUrl}/menu/fried)`,
 					`- [Fresh Market Menu](${baseUrl}/menu/fresh)`,
-					...categories.map(
+					...categories.filter((c) => c.menu !== 'fresh').map(
 						(c) =>
 							`- [${menuLabel[c.menu ?? ''] ?? 'Menu'}: ${c.title}](${baseUrl}/menu/${c.menu}/${c.slug})${c.blurb ? ': ' + c.blurb : ''}`,
 					),

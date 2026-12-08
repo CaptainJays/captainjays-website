@@ -1377,7 +1377,7 @@ html:has(dialog.mn-panel[open]) {
 	}
 }
 
-.mn-tile:hover .cj-menu-img,
+.mn-tile:not(.mn-tile--static):hover .cj-menu-img,
 .mn-tile:focus-visible .cj-menu-img {
 	transform: scale(1.05);
 }
@@ -1399,7 +1399,7 @@ html:has(dialog.mn-panel[open]) {
 	transition: color 0.2s;
 }
 
-.mn-tile:hover .mn-tile__name {
+.mn-tile:not(.mn-tile--static):hover .mn-tile__name {
 	color: var(--hp-blue);
 }
 

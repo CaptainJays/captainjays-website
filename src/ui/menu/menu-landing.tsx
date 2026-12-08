@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { MENUS, type Menu, type MenuCategory, type MenuKey } from '@/content/menu'
+import { MENUS, type Menu, type MenuCategory, type MenuKey, type MenuPhoto } from '@/content/menu'
 import { cn } from '@/lib/utils'
 import FreshHashRedirect from './fresh-hash-redirect'
 import MenuImage from './menu-image'
@@ -11,7 +11,8 @@ type Vars = React.CSSProperties & Record<`--${string}`, string | number>
 /**
  * Menu landing, same layout for both menus: title, Fried / Fresh Market switch,
  * then a grid of category tiles (product photo + name) like chipotle.com/order.
- * Each tile opens the category page with the items.
+ * Fried tiles open the category page with the items; Fresh Market tiles are a
+ * look-only board (no item pages), with Fresh Fish split into one tile per fish.
  */
 export default function MenuLanding({ menuKey, menus }: { menuKey: MenuKey; menus: Record<MenuKey, Menu> }) {
 	const menu = menus[menuKey]
@@ -33,13 +34,13 @@ export default function MenuLanding({ menuKey, menus }: { menuKey: MenuKey; menu
 
 			<div className="mx-auto w-full max-w-6xl px-4 pb-20 md:px-8 md:pb-28">
 				<ul className={cn('mn-grid', fresh && 'mn-grid--4')}>
-					{menu.categories.map((cat, i) => (
+					{(fresh ? freshTiles(menu.categories) : menu.categories).map((cat, i) => (
 						<li
 							key={cat.id}
 							className="mn-in"
 							style={{ '--d': `${Math.min(i, 8) * 45 + 160}ms` } as Vars}
 						>
-							<CategoryTile cat={cat} menuKey={menuKey} eager={i < 6} />
+							<CategoryTile cat={cat} menuKey={menuKey} eager={i < 6} linked={!fresh} />
 						</li>
 					))}
 				</ul>
@@ -48,7 +49,7 @@ export default function MenuLanding({ menuKey, menus }: { menuKey: MenuKey; menu
 					<p className="mn-footnote">
 						Ask about items cooked to order or sold raw. Consuming raw or
 						undercooked meats, poultry, seafood or shellfish may increase your
-						risk of foodborne illness.
+						risk of foodborne illness. † All catfish items are Catfish Swai.
 					</p>
 				)}
 
@@ -78,7 +79,7 @@ export function MenuSwitch({
 				<Link
 					key={key}
 					href={
-						category && menus[key].categories.some((c) => c.id === category)
+						key !== 'fresh' && category && menus[key].categories.some((c) => c.id === category)
 							? `/menu/${key}/${category}`
 							: `/menu/${key}`
 					}
@@ -92,19 +93,46 @@ export function MenuSwitch({
 	)
 }
 
+/**
+ * Fresh Fish becomes one tile per fish photo, items sharing a photo sharing the tile
+ * ("Tilapia & Whiting"). Without item photos (built-in menu) the category stays one tile.
+ */
+function freshTiles(categories: MenuCategory[]): MenuCategory[] {
+	return categories.flatMap((cat) => {
+		if (cat.id !== 'fresh-fish') return [cat]
+		const groups = new Map<string, { names: string[]; photo: MenuPhoto }>()
+		for (const item of cat.items) {
+			if (!item.photo?.url) continue
+			const group = groups.get(item.photo.url) ?? { names: [], photo: item.photo }
+			group.names.push(item.name.replace(/\s*fillet$/i, ''))
+			groups.set(item.photo.url, group)
+		}
+		if (!groups.size) return [cat]
+		return [...groups.values()].map((g, n) => ({
+			...cat,
+			id: `${cat.id}-${n}`,
+			title: g.names.join(' & '),
+			cover: undefined,
+			coverPhoto: g.photo,
+		}))
+	})
+}
+
 function CategoryTile({
 	cat,
 	menuKey,
 	eager,
+	linked = true,
 }: {
 	cat: MenuCategory
 	menuKey: MenuKey
 	eager?: boolean
+	linked?: boolean
 }) {
 	const tag =
 		cat.id === 'specials' ? 'This week' : cat.ebt ? 'EBT eligible' : null
-	return (
-		<Link href={`/menu/${menuKey}/${cat.id}`} className="mn-tile">
+	const body = (
+		<>
 			<span className="mn-tile__img">
 				<MenuImage
 					slug={cat.cover ?? cat.items.find((x) => x.image)?.image}
@@ -118,7 +146,14 @@ function CategoryTile({
 			{tag && <span className="mn-tile__tag">{tag}</span>}
 			<span className="mn-tile__name">{cat.title}</span>
 			{cat.fryFee && <span className="mn-tile__note">{cat.fryFee}</span>}
+		</>
+	)
+	return linked ? (
+		<Link href={`/menu/${menuKey}/${cat.id}`} className="mn-tile">
+			{body}
 		</Link>
+	) : (
+		<div className="mn-tile mn-tile--static">{body}</div>
 	)
 }
 

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
-import { isMenuKey, MENU_KEYS } from '@/content/menu'
+import { notFound, permanentRedirect } from 'next/navigation'
+import { isMenuKey } from '@/content/menu'
 import { getMenus } from '@/content/menu/source'
 import CategoryView from '@/ui/menu/category-view'
 
@@ -9,6 +9,8 @@ type Props = PageProps<'/menu/[menu]/[category]'>
 export default async function Page({ params }: Props) {
 	const { menu, category } = await params
 	if (!isMenuKey(menu)) notFound()
+	// the Fresh Market menu is one board, no category pages
+	if (menu === 'fresh') permanentRedirect('/menu/fresh')
 	const menus = await getMenus()
 	const cat = menus[menu].categories.find((c) => c.id === category)
 	if (!cat) notFound()
@@ -37,5 +39,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export async function generateStaticParams() {
 	const menus = await getMenus()
-	return MENU_KEYS.flatMap((menu) => menus[menu].categories.map((c) => ({ menu, category: c.id })))
+	return menus.fried.categories.map((c) => ({ menu: 'fried', category: c.id }))
 }
