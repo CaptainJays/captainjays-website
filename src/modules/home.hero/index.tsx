@@ -3,9 +3,10 @@ import { Module } from '@/modules'
 import { urlFor } from '@/sanity/lib/image'
 import type { Cta } from '@/sanity/types'
 import SanityLink, { type SanityLinkType } from '@/ui/sanity-link'
+import FilmMux from './film-mux'
 import HeroSlides from './slides'
 
-type Graphic = { _key: string; image?: any; background?: string; heading?: string; seconds?: number; ctas?: Cta[]; video?: { url?: string; mimeType?: string } | null }
+type Graphic = { _key: string; image?: any; background?: string; heading?: string; seconds?: number; mux?: { playbackId?: string } | null; ctas?: Cta[]; video?: { url?: string; mimeType?: string } | null }
 
 export default function ({
 	heading,
@@ -98,7 +99,8 @@ export default function ({
 			{slides.map((g) => {
 				const gCta = g.ctas?.[0] ?? cta
 				// video slide: the film fills the slide like the main photo, plays from the start each time, then the slide moves on
-				if (g.video?.url)
+				const muxId = stegaClean(g.mux?.playbackId)
+				if (muxId || g.video?.url)
 					return (
 						<div key={g._key} className="hp-hero__slide hp-hero__slide--film" data-film="" data-seconds={g.seconds || undefined} aria-hidden="true" inert>
 							<div className="hp-hero__media">
@@ -112,9 +114,13 @@ export default function ({
 									loading="lazy"
 									decoding="async"
 								/>
-								<video className="hp-hero__film" muted playsInline preload="none" aria-hidden="true" tabIndex={-1}>
-									<source src={g.video.url} type={stegaClean(g.video.mimeType) || 'video/mp4'} />
-								</video>
+								{muxId ? (
+									<FilmMux playbackId={muxId} />
+								) : (
+									<video className="hp-hero__film" muted playsInline preload="none" aria-hidden="true" tabIndex={-1}>
+										<source src={g.video!.url} type={stegaClean(g.video!.mimeType) || 'video/mp4'} />
+									</video>
+								)}
 							</div>
 							{(g.heading || gCta?.link) && (
 								<div className="hp-hero__content">

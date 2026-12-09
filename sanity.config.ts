@@ -15,6 +15,7 @@ import {
 } from '@sanity/dashboard'
 import { visionTool } from '@sanity/vision'
 import { media } from 'sanity-plugin-media'
+import { muxInput } from 'sanity-plugin-mux-input'
 import { ROUTES } from './src/lib/env'
 import PortableTextEditorPlugins from './src/sanity/components/portable-text-plugins'
 import { apiVersion, dataset, projectId } from './src/sanity/env'
@@ -44,6 +45,8 @@ export default defineConfig({
 		visionTool({ defaultApiVersion: apiVersion }),
 		codeInput(),
 		media(),
+		// hero videos stream from Mux (Studio: paste the Mux token once in any Mux video field's settings)
+		muxInput({ mp4_support: 'none' }),
 		assist(),
 	],
 	form: {

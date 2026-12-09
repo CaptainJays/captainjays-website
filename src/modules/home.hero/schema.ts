@@ -46,8 +46,14 @@ export default defineModule({
 							validation: (Rule: any) => Rule.required(),
 						}),
 						defineField({
+							name: 'muxVideo',
+							title: 'Video (Mux, recommended)',
+							description: 'Streams from Mux in the right size for each screen, full length and sharp, and does not use the Sanity bandwidth quota. Used instead of the file below when set.',
+							type: 'mux.video',
+						}),
+						defineField({
 							name: 'video',
-							title: 'Video (optional)',
+							title: 'Video file (fallback)',
 							description: 'Fills the whole slide instead of the artwork, plays once from the start each time the slide comes up, and the slide moves on when it ends. MP4, 1080p, silent.',
 							type: 'file',
 							options: { accept: 'video/mp4,video/webm' },
