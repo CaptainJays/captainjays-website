@@ -5,8 +5,8 @@ import { ROUTES } from './src/lib/env'
 import { client } from './src/sanity/lib/client'
 
 const nextConfig: NextConfig = {
-	// self-contained server for the Docker image (Coolify)
-	output: 'standalone',
+	// self-contained server for the Docker image; Vercel's build adapter fails with it
+	output: process.env.VERCEL ? undefined : 'standalone',
 
 	reactCompiler: true,
 
