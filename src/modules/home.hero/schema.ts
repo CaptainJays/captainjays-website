@@ -53,6 +53,13 @@ export default defineModule({
 							options: { accept: 'video/mp4,video/webm' },
 						}),
 						defineField({
+							name: 'seconds',
+							title: 'Seconds on screen (video)',
+							description: 'Leave empty to play the whole video before the next slide. A number cuts the video there and moves on.',
+							type: 'number',
+							validation: (Rule) => Rule.min(3).max(120),
+						}),
+						defineField({
 							name: 'background',
 							description: 'Fill behind the artwork, matching its own background (hex, e.g. #ffffff).',
 							type: 'string',

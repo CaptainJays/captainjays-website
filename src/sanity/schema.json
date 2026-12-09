@@ -2425,6 +2425,13 @@
                   },
                   "optional": true
                 },
+                "seconds": {
+                  "type": "objectAttribute",
+                  "value": {
+                    "type": "number"
+                  },
+                  "optional": true
+                },
                 "background": {
                   "type": "objectAttribute",
                   "value": {

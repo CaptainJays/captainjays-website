@@ -5,14 +5,12 @@ import { useEffect, useRef, useState } from 'react'
 /**
  * Hero slide controller. CSS times each photo or graphic slide (the active segment's fill animation);
  * when it ends we move on. A film slide (data-film) plays its video from the start instead, the
- * segment fills with the video's progress, and the slide moves on at FILM_MAX seconds (or the end); if the
+ * segment fills with the video's progress, and the slide moves on at its Sanity "seconds" (data-seconds)
+ * or, without one, when the video ends; if the
  * video cannot play (reduced motion, autoplay refused) it falls back to the CSS timer.
  * Hover, keyboard focus, the ticker's pause button (.is-paused on [data-hero-media]) and reduced
  * motion all hold the current slide.
  */
-/** A film slide shows at most this long (the source videos run 45-65 s), then the slide moves on. */
-const FILM_MAX = 12
-
 export default function HeroSlides({ count }: { count: number }) {
 	const ref = useRef<HTMLDivElement>(null)
 	const [active, setActive] = useState(0)
@@ -54,12 +52,8 @@ export default function HeroSlides({ count }: { count: number }) {
 			const film = slide.querySelector<HTMLVideoElement>('.hp-hero__film')
 			if (film && i !== active) film.pause()
 		})
-		// warm up the next film while this slide shows, so it starts at once
-		const next = slides[(active + 1) % slides.length]?.querySelector<HTMLVideoElement>('.hp-hero__film')
-		if (next && next.preload !== 'auto') {
-			next.preload = 'auto'
-			next.load()
-		}
+		// no preloading of the next film: video is the heaviest asset and counts against the media quota,
+		// so a film only downloads once its slide is actually showing (its poster covers the start)
 		const film = slides[active]?.querySelector<HTMLVideoElement>('.hp-hero__film')
 		if (!film) return
 		const bar = ref.current?.querySelectorAll<HTMLElement>('.hp-hero__seg i')[active]
@@ -75,8 +69,10 @@ export default function HeroSlides({ count }: { count: number }) {
 			done = true
 			setActive((a) => (a + 1) % count)
 		}
+		// seconds on screen from Sanity; empty plays the whole video
+		const cap = Number(slides[active]?.dataset.seconds) || Infinity
 		const tick = () => {
-			const len = Math.min(film.duration || FILM_MAX, FILM_MAX)
+			const len = Math.min(film.duration || cap, cap)
 			if (bar) bar.style.transform = `scaleX(${Math.min(1, film.currentTime / len)})`
 			if (film.currentTime >= len) return onEnded()
 			frame = requestAnimationFrame(tick)

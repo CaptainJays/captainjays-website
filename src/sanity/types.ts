@@ -421,6 +421,7 @@ export type HomeHero = {
 	graphics?: Array<{
 		image?: HeroGraphicImage
 		video?: HeroGraphicVideo
+		seconds?: number
 		background?: string
 		heading?: string
 		ctas?: Array<
@@ -4309,6 +4310,7 @@ export type PAGE_QUERY_RESULT = {
 						url: string | null
 						mimeType: string | null
 					} | null
+					seconds?: number
 					background?: string
 					heading?: string
 					ctas: Array<{
@@ -7497,6 +7499,7 @@ export type BLOG_POST_QUERY_RESULT = {
 						url: string | null
 						mimeType: string | null
 					} | null
+					seconds?: number
 					background?: string
 					heading?: string
 					ctas: Array<{
@@ -10515,6 +10518,7 @@ export type NOT_FOUND_QUERY_RESULT = {
 						url: string | null
 						mimeType: string | null
 					} | null
+					seconds?: number
 					background?: string
 					heading?: string
 					ctas: Array<{

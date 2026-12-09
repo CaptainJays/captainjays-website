@@ -5,7 +5,7 @@ import type { Cta } from '@/sanity/types'
 import SanityLink, { type SanityLinkType } from '@/ui/sanity-link'
 import HeroSlides from './slides'
 
-type Graphic = { _key: string; image?: any; background?: string; heading?: string; ctas?: Cta[]; video?: { url?: string; mimeType?: string } | null }
+type Graphic = { _key: string; image?: any; background?: string; heading?: string; seconds?: number; ctas?: Cta[]; video?: { url?: string; mimeType?: string } | null }
 
 export default function ({
 	heading,
@@ -100,7 +100,7 @@ export default function ({
 				// video slide: the film fills the slide like the main photo, plays from the start each time, then the slide moves on
 				if (g.video?.url)
 					return (
-						<div key={g._key} className="hp-hero__slide hp-hero__slide--film" data-film="" aria-hidden="true" inert>
+						<div key={g._key} className="hp-hero__slide hp-hero__slide--film" data-film="" data-seconds={g.seconds || undefined} aria-hidden="true" inert>
 							<div className="hp-hero__media">
 								<img
 									src={src(g.image, 1920)}
