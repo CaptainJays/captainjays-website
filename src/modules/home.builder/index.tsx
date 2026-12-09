@@ -21,6 +21,7 @@ export default function ({
 	ctas,
 	note,
 	items,
+	align,
 	...props
 }: {
 	heading?: string
@@ -28,6 +29,7 @@ export default function ({
 	ctas?: Cta[]
 	note?: string
 	items?: Step[]
+	align?: string
 	_key?: string
 	_type?: string
 }) {
@@ -80,7 +82,7 @@ export default function ({
 	return (
 		<Module className="hp-ybwf" aria-labelledby={`${id}-title`} {...props}>
 			<div className="hp-wrap">
-				<div className="hp-ybwf__intro">
+				<div className="hp-ybwf__intro" data-align={stegaClean(align) === 'left' ? 'left' : 'center'}>
 					<h2 className="hp-h2 hp-ybwf__heading" id={`${id}-title`}>
 						<Brush>
 							{trademark ? stegaClean(mark).trim() : heading}

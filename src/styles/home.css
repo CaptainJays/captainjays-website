@@ -833,6 +833,10 @@ body { background: var(--hp-paper); }
 .hp-ybwf__heading .hp-brush { display: block; }
 /* the line under it: one line on desktop; wraps only when the screen is too narrow */
 .hp-ybwf__intro .hp-lead { max-width: none; }
+/* centred (Sanity: Heading position): the stroke hugs the words, all of it in the middle */
+.hp-ybwf__intro[data-align='center'] { text-align: center; }
+.hp-ybwf__intro[data-align='center'] .hp-brush { display: inline-block; }
+.hp-ybwf__intro[data-align='center'] .hp-lead { margin-inline: auto; text-wrap: balance; }
 .hp-brush {
 	position: relative;
 	z-index: 0;

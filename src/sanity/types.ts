@@ -291,6 +291,7 @@ export type HomeBuilder = {
 		} & Cta
 	>
 	note?: string
+	align?: 'center' | 'left'
 	items?: Array<{
 		title?: string
 		joiner?: 'or' | 'and'
@@ -3976,6 +3977,7 @@ export type PAGE_QUERY_RESULT = {
 					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
 				}> | null
 				note?: string
+				align?: 'center' | 'left'
 				items: Array<{
 					title?: string
 					joiner?: 'and' | 'or'
@@ -7163,6 +7165,7 @@ export type BLOG_POST_QUERY_RESULT = {
 					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
 				}> | null
 				note?: string
+				align?: 'center' | 'left'
 				items: Array<{
 					title?: string
 					joiner?: 'and' | 'or'
@@ -10180,6 +10183,7 @@ export type NOT_FOUND_QUERY_RESULT = {
 					theme?: 'action-outline' | 'action' | 'ghost' | 'link'
 				}> | null
 				note?: string
+				align?: 'center' | 'left'
 				items: Array<{
 					title?: string
 					joiner?: 'and' | 'or'

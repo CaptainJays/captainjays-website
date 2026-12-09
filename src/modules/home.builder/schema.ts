@@ -15,6 +15,15 @@ export default defineModule({
 		defineField({ name: 'ctas', title: 'Button', type: 'array', of: [{ type: 'cta' }], validation: (Rule) => Rule.max(1), group: 'content' }),
 		defineField({ name: 'note', title: 'Note beside the button', type: 'string', group: 'content' }),
 		defineField({
+			name: 'align',
+			title: 'Heading position',
+			description: 'Centre: the brush hugs the words, heading and line below centred. Left: the brush runs the full width.',
+			type: 'string',
+			options: { list: [{ title: 'Centre', value: 'center' }, { title: 'Left', value: 'left' }], layout: 'radio', direction: 'horizontal' },
+			initialValue: 'center',
+			group: 'content',
+		}),
+		defineField({
 			name: 'items',
 			title: 'Steps',
 			description:
