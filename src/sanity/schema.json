@@ -2526,6 +2526,14 @@
           },
           "optional": true
         },
+        "muxVideo": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "mux.video"
+          },
+          "optional": true
+        },
         "video": {
           "type": "objectAttribute",
           "value": {

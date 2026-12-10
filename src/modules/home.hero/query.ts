@@ -8,6 +8,7 @@ export const HOME_HERO_QUERY = groq`
 		mobileImage{ ..., asset-> },
 		ctas[]{ ..., link{ ${LINK_QUERY} } },
 		'video': video.asset->{ url, mimeType },
+		'mux': muxVideo.asset->{ playbackId },
 		graphics[]{ ..., image{ ..., asset-> }, 'video': video.asset->{ url, mimeType }, 'mux': muxVideo.asset->{ playbackId }, ctas[]{ ..., link{ ${LINK_QUERY} } } }
 	}
 `

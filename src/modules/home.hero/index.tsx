@@ -4,6 +4,7 @@ import { urlFor } from '@/sanity/lib/image'
 import type { Cta } from '@/sanity/types'
 import SanityLink, { type SanityLinkType } from '@/ui/sanity-link'
 import FilmMux from './film-mux'
+import LoopMux from './loop-mux'
 import HeroSlides from './slides'
 
 type Graphic = { _key: string; image?: any; background?: string; heading?: string; seconds?: number; mux?: { playbackId?: string } | null; ctas?: Cta[]; video?: { url?: string; mimeType?: string } | null }
@@ -15,6 +16,7 @@ export default function ({
 	image,
 	mobileImage,
 	video,
+	mux,
 	graphics,
 	sticker,
 	...props
@@ -25,6 +27,7 @@ export default function ({
 	image?: any
 	mobileImage?: any
 	video?: { url?: string; mimeType?: string } | null
+	mux?: { playbackId?: string } | null
 	graphics?: Graphic[]
 	sticker?: string
 	_key?: string
@@ -41,12 +44,15 @@ export default function ({
 		? { src: src(image, 1920), srcSet: srcSet(image, [828, 1200, 1600, 1920, 2400]), sizes: '100vw' }
 		: null
 
+	// the main slide's loop: Mux when set (off the Sanity bandwidth quota), else the Sanity file
+	const loopMux = stegaClean(mux?.playbackId)
+
 	const slides = (graphics ?? []).filter((g) => g.image?.asset)
 	const count = 1 + slides.length
 
 	return (
 		<Module className="hp-hero" data-hero-media {...props}>
-			<div className="hp-hero__slide is-active" data-has-video={video?.url ? '' : undefined}>
+			<div className="hp-hero__slide is-active" data-has-video={loopMux || video?.url ? '' : undefined}>
 				<div className="hp-hero__media">
 					{desktop && (
 						<picture>
@@ -56,7 +62,9 @@ export default function ({
 							<img {...desktop} alt={alt} width={2400} height={1260} fetchPriority="high" />
 						</picture>
 					)}
-					{video?.url && (
+					{loopMux ? (
+						<LoopMux playbackId={loopMux} poster={desktop?.src} />
+					) : video?.url && (
 						<video
 							className="hp-hero__video"
 							autoPlay

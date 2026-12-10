@@ -109,7 +109,14 @@ export default function HeroSlides({ count }: { count: number }) {
 		if (!hero || !video) return
 		const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 		const onPlaying = () => video.classList.add('is-playing')
+		// a streamed loop (Mux) autoplays on its own once loaded, after the checks below have run:
+		// hold every start to the same rules (reduced motion, global pause, main slide showing)
+		const onPlay = () => {
+			if (reduce.matches || hero.classList.contains('is-paused') || !video.closest('.hp-hero__slide')?.classList.contains('is-active'))
+				video.pause()
+		}
 		video.addEventListener('playing', onPlaying)
+		video.addEventListener('play', onPlay)
 		if (!video.paused) onPlaying()
 		if (reduce.matches) video.pause()
 		const observer = new MutationObserver(() => {
@@ -120,6 +127,7 @@ export default function HeroSlides({ count }: { count: number }) {
 		observer.observe(hero, { attributes: true, attributeFilter: ['class'] })
 		return () => {
 			video.removeEventListener('playing', onPlaying)
+			video.removeEventListener('play', onPlay)
 			observer.disconnect()
 		}
 	}, [])

@@ -498,6 +498,7 @@ body { background: var(--hp-paper); }
 .hp-hero__video.is-playing,
 .hp-hero__film.is-playing { opacity: 1; }
 /* a Mux film is a custom element: its video sits in a shadow root, sized through these properties */
+mux-video.hp-hero__video,
 mux-video.hp-hero__film { display: block; --media-object-fit: cover; --media-object-position: 50% 50%; }
 /* film slide: its still is a frame of the film, so it holds still; the segment follows the film (slides.tsx) */
 .hp-hero__slide--film .hp-hero__media img { animation: none; }

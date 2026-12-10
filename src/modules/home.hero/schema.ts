@@ -22,9 +22,16 @@ export default defineModule({
 		photo('image', { description: 'Full-bleed photo, at least 2400px wide.', validation: (Rule: any) => Rule.required(), group: 'content' }),
 		photo('mobileImage', { description: 'Optional portrait crop for phones.', group: 'content' }),
 		defineField({
+			name: 'muxVideo',
+			title: 'Background video (Mux, recommended)',
+			description: 'Optional silent loop behind the text, streamed from Mux in full quality. It does not use the Sanity bandwidth quota. The photo above is shown while it loads, so use a frame from the video. Used instead of the file below when set.',
+			type: 'mux.video',
+			group: 'content',
+		}),
+		defineField({
 			name: 'video',
-			title: 'Background video',
-			description: 'Optional silent loop behind the text (MP4, 1080p, under 8 MB). The photo above is shown while it loads, so use a frame from the video.',
+			title: 'Background video file (fallback)',
+			description: 'Used only when no Mux video is set above. MP4, 1080p, under 8 MB. Every visitor downloads it from the Sanity CDN, which counts against the Sanity bandwidth quota.',
 			type: 'file',
 			options: { accept: 'video/mp4,video/webm' },
 			group: 'content',

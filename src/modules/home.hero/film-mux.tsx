@@ -16,6 +16,8 @@ export default function FilmMux({ playbackId }: { playbackId: string }) {
 			// start at 1080p (~6 Mbps): the default guess opens at 720p and only steps up after
 			// 5-10 s. A slow connection still drops to a smaller rendition by itself.
 			initialBandwidthEstimateKbps={10000}
+			// don't cap quality to the player's size: phones get the same 1080p as desktop
+			capRenditionToPlayerSize={false}
 			muted
 			playsInline
 			preload="none"
