@@ -28,6 +28,7 @@ import {
 	openStatus,
 	type LocationSummary,
 } from '@/lib/locations'
+import { lookupPlace, type Place } from '@/lib/place-lookup'
 import css from './explorer.module.css'
 
 const LocatorMap = dynamic(() => import('./locator-map'), {
@@ -217,33 +218,61 @@ export default function Explorer({
 		[cities],
 	)
 
-	const results = useMemo(
+	const textMatches = useMemo(
+		() => indexed.filter(({ hay }) => terms.every((t) => hay.includes(t))).length,
+		[indexed, terms],
+	)
+
+	// a ZIP, or a town with no store of its own: list the nearest stores to it instead
+	const [near, setNear] = useState<Place | null>(null)
+	useEffect(() => {
+		const isZip = /^\s*\d{5}\s*$/.test(q)
+		if (!q.trim() || (!isZip && textMatches > 0)) return setNear(null)
+		let live = true
+		lookupPlace(q).then((p) => live && setNear(p))
+		return () => {
+			live = false
+		}
+	}, [q, textMatches])
+
+	const from = origin ?? near
+
+	const sorted = useMemo(
 		() =>
 			indexed
 				.filter(({ l, hay }) => {
 					if (city && l.city !== city) return false
 					if (feature === 'fresh' && !isFreshMarket(l)) return false
 					if (feature === 'ebt' && !l.ebt) return false
-					return terms.every((t) => hay.includes(t))
+					return near || terms.every((t) => hay.includes(t))
 				})
 				.map(({ l }) => ({
 					l,
 					exact: terms.includes(l.storeNumber ?? '-'),
 					distance:
-						origin && l.geo?.lat && l.geo?.lng
-							? distanceMiles(origin, { lat: l.geo.lat, lng: l.geo.lng })
+						from && l.geo?.lat && l.geo?.lng
+							? distanceMiles(from, { lat: l.geo.lat, lng: l.geo.lng })
 							: null,
 				}))
 				.sort(
 					(a, b) =>
 						Number(b.exact) - Number(a.exact) ||
-						(a.distance ?? 0) - (b.distance ?? 0) ||
+						// a store without map coordinates sorts after every measured one
+						(a.distance ?? 1e9) - (b.distance ?? 1e9) ||
 						(cityRank.get(a.l.city ?? '') ?? 99) -
 							(cityRank.get(b.l.city ?? '') ?? 99) ||
 						Number(a.l.storeNumber ?? 999) - Number(b.l.storeNumber ?? 999),
 				),
-		[indexed, terms, city, feature, origin, cityRank],
+		[indexed, terms, city, feature, from, near, cityRank],
 	)
+
+	// ZIP/town search: stores within 10 miles, and never fewer than the closest 5
+	const results = useMemo(() => {
+		if (!near || origin) return sorted
+		const measured = sorted.filter((r) => r.distance !== null)
+		const close = measured.filter((r) => r.distance! <= 10)
+		return close.length >= 5 ? close : measured.slice(0, 5)
+	}, [sorted, near, origin])
 
 	const shownLocations = useMemo(() => results.map((r) => r.l), [results])
 
@@ -434,7 +463,9 @@ export default function Explorer({
 						</strong>
 						{origin
 							? ' nearest you'
-							: city
+							: near
+								? ` nearest ${near.label}`
+								: city
 								? ` in ${city}`
 								: q
 									? ` for “${q}”`
@@ -477,6 +508,14 @@ export default function Explorer({
 							))}
 						</ul>
 					)}
+					{near && !origin && (
+						<p className="px-4 py-3 text-xs opacity-60">
+							ZIP and town locations:{' '}
+							<a href="https://www.geonames.org" target="_blank" rel="noopener" className="underline">
+								GeoNames
+							</a>
+						</p>
+					)}
 				</div>
 			</aside>
 
@@ -485,7 +524,7 @@ export default function Explorer({
 				<LocatorMap
 					locations={shownLocations}
 					active={active}
-					origin={origin}
+					origin={from}
 					onSelect={selectFromMap}
 					orderLabel={orderLabel}
 					fallbackOrderUrl={fallbackOrderUrl}
