@@ -14,8 +14,10 @@ const STROKE = '/brush/ybwf-stroke.webp'
 export default function Brush({ children }: { children: ReactNode }) {
 	// CSS masks fetch in CORS mode, so the preload and the decode check must too (one request)
 	preload(STROKE, { as: 'image', fetchPriority: 'high', crossOrigin: 'anonymous' })
-	const ref = useRef<HTMLSpanElement>(null)
-	const inView = useSeen(ref)
+	// watch the heading around the stroke, not the stroke itself: until it reveals, the stroke is
+	// clipped to nothing, and Chromium counts that clip, so it would never report it in view
+	const watch = useRef<Element | null>(null)
+	const inView = useSeen(watch)
 	const [armed, setArmed] = useState(false)
 	// the words are white, so they only sweep in once the navy stroke behind them is decoded
 	const [ready, setReady] = useState(false)
@@ -30,7 +32,14 @@ export default function Brush({ children }: { children: ReactNode }) {
 		)
 	}, [])
 	return (
-		<span ref={ref} className="hp-brush" data-armed={armed ? '' : undefined} data-in={inView && ready ? '' : undefined}>
+		<span
+			ref={(el) => {
+				watch.current = el?.parentElement ?? null
+			}}
+			className="hp-brush"
+			data-armed={armed ? '' : undefined}
+			data-in={inView && ready ? '' : undefined}
+		>
 			{children}
 		</span>
 	)
