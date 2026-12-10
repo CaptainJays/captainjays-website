@@ -44,6 +44,7 @@ next-env.d.ts
 # claude
 .claude/*
 !.claude/commands/
+!.claude/agents/
 
 # sanity
 .sanity/
