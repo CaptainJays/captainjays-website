@@ -1,3 +1,5 @@
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { VisualEditing } from 'next-sanity/visual-editing'
 import type { Metadata, Viewport } from 'next'
 import { Instrument_Serif, Plus_Jakarta_Sans } from 'next/font/google'
@@ -104,6 +106,9 @@ export default async function RootLayout({
 					)}
 
 					<SanityLive includeDrafts={showDrafts} />
+					{/* Vercel Web Analytics + Speed Insights (real-visitor Core Web Vitals); only report on Vercel */}
+					<Analytics />
+					<SpeedInsights />
 
 					{isDraftMode && (
 						<>
