@@ -52,6 +52,7 @@ Never invent testimonials, review counts, awards, sales figures or prices.
 | Fonts | **Plus Jakarta Sans** (body/nav via `next/font/google`) + a cut ExtraBold display face `src/fonts/jakarta-display.woff2` (`localFont`) + **Instrument Serif** (below the fold only) | CSS vars `--font-brand-sign`, `--font-brand-display`, `--font-instrument`. `font-synthesis-weight: none`. |
 | Video | **Mux** (`@mux/mux-video-react`, `sanity-plugin-mux-input`) | Hero film slides stream adaptive HLS from Mux. See section 7. |
 | Maps | **MapLibre GL** (`ui/locations/locator-map.tsx`, used by `/locations` and `/order`), Leaflet (`ui/locations/map.tsx`, used by `finder.tsx`) | |
+| Analytics | **Vercel Web Analytics** + **Speed Insights** (`<Analytics />`, `<SpeedInsights />` in the frontend layout only) | Their scripts 404 on localhost; they only exist on Vercel. |
 | Motion | `motion` (Framer Motion successor), `rough-notation` (hand-drawn underlines) | No GSAP by default. No bouncy motion. |
 | URL state | `nuqs` | |
 | Studio plugins | structure (custom desk), presentation, dashboard, vision (GROQ), code-input, **media** (asset library), **mux-input**, **assist** (AI) | `sanity.config.ts` |
@@ -95,7 +96,7 @@ src/
       api/draft-mode/*           enable/disable draft mode for Visual Editing
     (studio)/admin/[[...tool]]   embedded Sanity Studio
     robots.ts, sitemap.ts, llms.txt/route.ts, agents.md/route.ts
-    favicon.ico, icon.png, apple-icon.png   ship's wheel on royal blue
+    favicon.ico, icon.png, apple-icon.png   the navbar logo (Sanity site logo), trimmed into a square
   modules/<name>/                one folder per page section (schema.ts + index.tsx + optional query.ts)
   modules/index.tsx              ModulesResolver + MODULES_MAP + <Module> wrapper
   sanity/
@@ -185,8 +186,9 @@ Never put credentials (Cloudflare, cPanel, registrar, Sanity tokens, Mux secret)
 
 ## 7. Mux video
 
+- The main slide's background loop has its own `muxVideo` field ("Background video (Mux, recommended)", `loop-mux.tsx`); the Sanity MP4 `video` field is only the fallback, because every visitor downloaded it (~4.4 MB) against the Sanity bandwidth quota (Free plan: 100 GB/month).
 - Hero "Extra slides" use the `muxVideo` field (`type: 'mux.video'`). The query resolves `muxVideo.asset->{ playbackId }`. The component is `src/modules/home.hero/film-mux.tsx` (`<MuxVideo>` with `streamType="on-demand"`, muted, playsInline, `preload="none"`, `disableTracking`).
-- **`initialBandwidthEstimateKbps={10000}`** makes playback start at **1080p** (the 1080p rendition is about 6.1 Mbps). Without it Mux opened at 720p and stepped up only after 5-10 s. A slow connection still drops down by itself. (`renditionOrder="desc"` was tried and had no effect.)
+- **`initialBandwidthEstimateKbps={10000}`** makes playback start at **1080p** (the 1080p rendition is about 6.1 Mbps). Without it Mux opened at 720p and stepped up only after 5-10 s. A slow connection still drops down by itself. `capRenditionToPlayerSize={false}`: the owner wants phones to get the same 1080p as desktop, never a smaller version. (`renditionOrder="desc"` was tried and had no effect.) Every play of the main loop is held to reduced motion, the global pause and the active slide (`slides.tsx`), because Mux autoplays after the mount checks.
 - Uploads: **Plus** quality, **Public** playback policy, no static renditions (`mp4_support: 'none'`), no captions (the videos are silent), no DRM, no signed URLs. Current assets: "Always fresh" 40 s and "Shop our famous seasoning" 44.8 s, both 1080p30.
 - The Mux API token lives **inside Sanity** (Studio -> any Mux field -> Configure API -> stored in a private secrets document). It is never an env var. The site only needs the public playback ID.
 - The Sanity MP4 fallback stays filled in on each slide. The main hero background video is a Sanity file (`hero-boneless.mp4`).
@@ -230,7 +232,7 @@ Never put credentials (Cloudflare, cPanel, registrar, Sanity tokens, Mux secret)
 - No "boxy" UI in the lower homepage (no bordered white cards, no framed photos): open columns with thin divider lines.
 - Best sellers: 5 Wings, Surf & Turf, Special 20 Wings (manager special). The only price on the site is the hero campaign copy (Wing Dings 10 for $9.49), and it lives in Sanity.
 - The owner rejected image cards in the nav dropdown.
-- Favicon/app icons: the gold ship's wheel from the logo on royal blue.
+- Favicon/app icons: the navbar logo (the one on the live site), not the old WordPress one and not the cropped wheel.
 
 ## 12. Docs that are out of date
 - `DESIGN.md` and parts of `PRODUCT.md` still describe the September palette (Honolulu blue `#0076B6`, Bebas Neue + Inter). **Wrong now**: use section 10.
