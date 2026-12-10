@@ -13,6 +13,9 @@ export default function FilmMux({ playbackId }: { playbackId: string }) {
 			className="hp-hero__film"
 			playbackId={playbackId}
 			streamType="on-demand"
+			// start at 1080p (~6 Mbps): the default guess opens at 720p and only steps up after
+			// 5-10 s. A slow connection still drops to a smaller rendition by itself.
+			initialBandwidthEstimateKbps={10000}
 			muted
 			playsInline
 			preload="none"
